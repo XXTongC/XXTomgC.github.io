@@ -1,11 +1,10 @@
 ---
 title: "并查集（Union-Find）"
+description: "1. 将两个集合合并 2. 询问两个元素是否在一个集合当中"
 date: 2024-01-15
-categories: [算法, 数据结构]
-tags: [union-find, 并查集, 图算法, 数据结构]
+categories: ["算法", "数据结构"]
+tags: ["union-find", "并查集", "图算法", "数据结构"]
 ---
-# 并查集
-
 并查集主要处理两个问题：   
 
 1. 将两个集合合并   

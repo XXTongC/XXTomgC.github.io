@@ -1,11 +1,10 @@
 ---
 title: "SPFA 算法（Shortest Path Faster Algorithm）"
+description: "很多时候我们可以使用spfa算法过掉大部分的图题。"
 date: 2024-08-20
-categories: [算法, 图论]
-tags: [图论, 最短路, spfa, bellman-ford优化, 负权边, 队列优化, shortest-path]
+categories: ["算法", "图论"]
+tags: ["图论", "最短路", "spfa", "bellman-ford优化", "负权边", "队列优化", "shortest-path"]
 ---
-# spfa算法
-
 很多时候我们可以使用spfa算法过掉大部分的图题。
 
 spfa算法实际上是对bellman_ford算法的一个优化，因为bellman_ford算法遍历了邻接矩阵的所有元素，但实际上我们不需要这么做。

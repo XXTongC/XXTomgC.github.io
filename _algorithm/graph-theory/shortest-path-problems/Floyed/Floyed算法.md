@@ -1,11 +1,10 @@
 ---
 title: "Floyd 算法（Floyd-Warshall）"
+description: "问：求任意两个点之间的最短路径 这类问题被称为“多源最短路径问题” 这里我们介绍Floyed算法，此算法可以出现负权边，但如果出现负环将不适用"
 date: 2024-01-01
-categories: [算法, 图论]
-tags: [图论, 最短路, floyd, floyd-warshall, 多源最短路, 动态规划, shortest-path]
+categories: ["算法", "图论"]
+tags: ["图论", "最短路", "floyd", "floyd-warshall", "多源最短路", "动态规划", "shortest-path"]
 ---
-# Floyed算法
-
 时间复杂度O(n) = n^3
 ***
 

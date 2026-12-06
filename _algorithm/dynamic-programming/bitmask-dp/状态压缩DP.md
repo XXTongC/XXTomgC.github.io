@@ -1,11 +1,10 @@
 ---
 title: "状态压缩DP（Bitmask DP）"
+description: "我们从组合数角度想，试想一个问题，一个盘子里一共有10颗糖，我们将它们分给A、B 2个人，那么对于A我们选择3-7分，此时对于B来说，他得到的方案是7-3分，但是我们都知道一共只有11种方案，不会因为两个角色而double了，所以只需要从一个人的角度考虑这个问题就行"
 date: 2024-10-30
-categories: [算法, 动态规划]
-tags: [dp, 动态规划, 状态压缩, bitmask-dp, 位运算, 集合dp]
+categories: ["算法", "动态规划"]
+tags: ["dp", "动态规划", "状态压缩", "bitmask-dp", "位运算", "集合dp"]
 ---
-# 状态压缩DP
-
 ## 题一
 
 ![题一](/algorithm/dynamic-programming/bitmask-dp/pic/Question1.png)

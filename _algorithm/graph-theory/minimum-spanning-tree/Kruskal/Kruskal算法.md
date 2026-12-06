@@ -1,11 +1,10 @@
 ---
 title: "Kruskal 算法"
+description: "1. 初始时，我们有由n个节点（所有节点）单独组成的n棵树 2. 每一轮循环检查一条边，如果边在不会构成回路且是相对最短边，那么我们选中这条边使两个数合并起来，"
 date: 2024-08-10
-categories: [算法, 图论]
-tags: [图论, 最小生成树, kruskal, 并查集, 贪心算法, mst, 边排序]
+categories: ["算法", "图论"]
+tags: ["图论", "最小生成树", "kruskal", "并查集", "贪心算法", "mst", "边排序"]
 ---
-# Kruskal算法
-
 时间复杂度：O(mlogm)
 
 ![Kruskal算法的思想](/algorithm/graph-theory/minimum-spanning-tree/Kruskal/pic/Idea%20of%20Kruskal.png)

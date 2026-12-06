@@ -1,10 +1,10 @@
 ---
 title: "Bellman-Ford 算法"
+description: "这个算法可以随意存边，只需要让我们可以遍历到所有的边就行。 此算法一般用来处理存在有负权边的图，伪代码流程大概如下："
 date: 2023-09-10
-categories: [算法, 图论]
-tags: [图论, 最短路, bellman-ford, 负权边, 负环检测, shortest-path]
+categories: ["算法", "图论"]
+tags: ["图论", "最短路", "bellman-ford", "负权边", "负环检测", "shortest-path"]
 ---
-# Bellman-Ford算法
 ![题一](/algorithm/graph-theory/shortest-path-problems/Bellman-Ford/pic/Question1.png)
 这个算法可以随意存边，只需要让我们可以遍历到所有的边就行。    
 此算法一般用来处理存在有负权边的图，伪代码流程大概如下：    

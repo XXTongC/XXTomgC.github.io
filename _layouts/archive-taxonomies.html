@@ -4,77 +4,52 @@ layout: default
 
 {% include home-header.html %}
 
-<h1>{{ page.title }}</h1>
-
-{% comment %} Check the type of archive {% endcomment %}
+{%- assign docs = site.documents | where_exp: "d", "d.date" | sort: "date" | reverse -%}
 {%- if page.type == 'categories' -%}
-  {%- assign taxonomies = site.categories -%}
+  {%- assign attr = 'categories' -%}
 {%- elsif page.type == 'tags' -%}
-  {%- assign taxonomies = site.tags -%}
-{%- else -%}
-  {%- assign taxonomies = none -%}
+  {%- assign attr = 'tags' -%}
 {%- endif -%}
 
-{% comment %} Calculate the max count of taxonomies {% endcomment %}
-{%- assign max_count = 0 -%}
-{%- for taxonomy in taxonomies -%}
-  {%- assign posts = taxonomy[1] -%}
-  {%- if posts.size > max_count -%}
-    {%- assign max_count = posts.size -%}
+{%- assign taxonomy_names = "" | split: "" -%}
+{%- for doc in docs -%}
+  {%- assign values = doc[attr] -%}
+  {%- if values -%}
+    {%- for value in values -%}
+      {%- assign taxonomy_names = taxonomy_names | push: value -%}
+    {%- endfor -%}
   {%- endif -%}
 {%- endfor -%}
+{%- assign taxonomy_names = taxonomy_names | uniq | sort -%}
+
+<h1>{{ page.title }}</h1>
 
 <div class="taxonomies-wrapper">
   <ul class="taxonomies">
-    {%- for i in (1..max_count) reversed -%}
-      {%- for taxonomy in taxonomies -%}
-        {%- assign taxonomy_name = taxonomy[0] -%}
-        {%- assign slugified_taxonomy_name = taxonomy_name | slugify -%}
-        {%- assign posts = taxonomy[1] -%}
-        {%- if posts.size == i -%}
-          <li>
-            {%- capture link -%}{{ page.permalink }}#{{ slugified_taxonomy_name }}{%- endcapture -%}
-            <a class="taxonomy" href="{{ link | relative_url }}">
-              <span>
-                {%- if page.type == 'tags' -%}
-                  {{ slugified_taxonomy_name }}
-                {%- else -%}
-                  {{ taxonomy_name }}
-                {%- endif -%}
-              </span>
-              <span class="taxonomy-count">{{ posts.size }}</span>
-            </a>
-          </li>
-        {%- endif -%}
-      {%- endfor -%}
+    {%- for name in taxonomy_names -%}
+      {%- assign posts = docs | where_exp: "d", "d[attr] contains name" -%}
+      <li>
+        <a class="taxonomy" href="{{ page.permalink }}#{{ name | slugify }}">
+          <span>{{ name }}</span>
+          <span class="taxonomy-count">{{ posts.size }}</span>
+        </a>
+      </li>
     {%- endfor -%}
   </ul>
 </div>
 
 {% comment %} Show posts by taxonomy {% endcomment %}
-{%- for i in (1..max_count) reversed -%}
-  {%- for taxonomy in taxonomies -%}
-    {%- assign taxonomy_name = taxonomy[0] -%}
-    {%- assign slugified_taxonomy_name = taxonomy_name | slugify -%}
-    {%- assign posts = taxonomy[1] -%}
-    {%- if posts.size == i -%}
-      <h2 id="{{ slugified_taxonomy_name }}">
-        {%- if page.type == 'tags' -%}
-          {{ slugified_taxonomy_name }}
-        {%- else -%}
-          {{ taxonomy_name }}
-        {%- endif -%}
-      </h2>
-      <ul class="post-list-by-taxonomy">
-        {%- for post in posts -%}
-          <li>
-            <time datetime="{{ page.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> &raquo; <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-          </li>
-        {%- endfor -%}
-      </ul>
-      <a href="#" onclick="backToTop()" class="back-to-top">Top &#8648;</a>
-    {%- endif -%}
-  {%- endfor -%}
+{%- for name in taxonomy_names -%}
+  {%- assign posts = docs | where_exp: "d", "d[attr] contains name" -%}
+  <h2 id="{{ name | slugify }}">{{ name }}</h2>
+  <ul class="post-list-by-taxonomy">
+    {%- for post in posts -%}
+      <li>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> &raquo; <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <a href="#" onclick="backToTop()" class="back-to-top">Top &#8648;</a>
 {%- endfor -%}
 
 <script>

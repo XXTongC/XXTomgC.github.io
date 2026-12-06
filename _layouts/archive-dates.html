@@ -4,9 +4,11 @@ layout: default
 
 {% include home-header.html %}
 
+{%- assign docs = site.documents | where_exp: "d", "d.date" | sort: "date" | reverse -%}
+
 <h1>{{ page.title }}</h1>
 
-{%- assign taxonomies = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+{%- assign taxonomies = docs | group_by_exp: "d", "d.date | date: '%Y'" -%}
 
 <div class="taxonomies-wrapper">
   <ul class="taxonomies">
@@ -16,7 +18,7 @@ layout: default
         <a class="taxonomy" href="{{ link | relative_url }}">
             <span>{{ taxonomy.name }}</span>
             <span class="taxonomy-count">{{ taxonomy.size }}</span>
-        </a> 
+        </a>
       </li>
     {%- endfor -%}
   </ul>
@@ -31,7 +33,7 @@ layout: default
     {%- assign posts = taxonomy.items -%}
     {%- for post in posts -%}
       <li>
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> &raquo; <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> &raquo; <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
       </li>
     {%- endfor -%}
   </ul>

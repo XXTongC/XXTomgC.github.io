@@ -2,12 +2,19 @@
 layout: default
 ---
 
-{% include mathjax.html %}
-
 <article class="post">
+  {%- if page.collection == "algorithm" -%}
+  <nav class="breadcrumb">
+    <a href="{{ '/algorithm/' | relative_url }}">算法笔记</a>
+    {%- for category in page.categories offset: 1 -%}
+      <span>/</span><span>{{ category }}</span>
+    {%- endfor -%}
+  </nav>
+  {%- endif -%}
+
   <h1 class="post-title">{{ page.title }}</h1>
   <div class="post-meta">
-    {%- assign date_format = site.date_format | default: "%-d %b %Y" -%}
+    {%- assign date_format = site.date_format | default: "%Y-%m-%d" -%}
     <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: date_format }}</time>
     {%- if page.last_modified_at -%}
       <span> ~ </span>
@@ -24,7 +31,7 @@ layout: default
         </span>
         {%- if forloop.last == false %}, {% endif -%}
       {% endfor %}
-    {%- endif -%}
+    {%- endif %}
   </div>
 
   {{ content }}
@@ -38,15 +45,28 @@ layout: default
   {% endif %}
 </article>
 
-{% if site.related_posts != empty %}
+{%- assign related = "" | split: "" -%}
+{%- for p in site.documents -%}
+  {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
+  {%- if p.tags and page.tags -%}
+    {%- assign has_shared = false -%}
+    {%- for t in p.tags -%}
+      {%- if page.tags contains t -%}{%- assign has_shared = true -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if has_shared -%}{%- assign related = related | push: p -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign related = related | sort: "date" | reverse -%}
+
+{% if related.size > 0 %}
 <aside class="related">
-  <h2>Related posts</h2>
+  <h2>相关笔记</h2>
   <ul class="related-posts">
-    {% for post in site.related_posts limit:3 %}
+    {% for post in related limit:3 %}
       <li>
         <a href="{{ post.url | relative_url }}">
           {{ post.title }}
-          <small><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date_to_string }}</time></small>
+          <small><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time></small>
         </a>
       </li>
     {% endfor %}

@@ -1,11 +1,10 @@
 ---
 title: "Dijkstra 求最短路（正权边）"
+description: "此题需要首先理解图论的Dijkstra算法后再来理解代码，这里直接贴代码"
 date: 2024-09-05
-categories: [算法, 图论]
-tags: [图论, 最短路, dijkstra, 正权边, 堆优化, shortest-path, 优先队列]
+categories: ["算法", "图论"]
+tags: ["图论", "最短路", "dijkstra", "正权边", "堆优化", "shortest-path", "优先队列"]
 ---
-# Dijkstra求最短路（正权边）
-
 ## 题一
 
 ![题一](/algorithm/graph-theory/shortest-path-problems/Dijkstra/pic/Question1.png)

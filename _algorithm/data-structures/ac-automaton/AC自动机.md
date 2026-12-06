@@ -1,11 +1,10 @@
 ---
 title: "AC自动机（Aho-Corasick Automaton）"
+description: "AC自动机其实就是Trie 树与KMP 的结合。对于KMP，处理的字符串是以线性结构存储，而对于AC自动机是处理树形存储的字符串的匹配问题。"
 date: 2023-11-25
-categories: [算法, 字符串算法]
-tags: [字符串, AC自动机, 多模式匹配, 自动机, Trie树, KMP, 字符串匹配]
+categories: ["算法", "字符串算法"]
+tags: ["字符串", "AC自动机", "多模式匹配", "自动机", "Trie树", "kmp", "字符串匹配"]
 ---
-# AC自动机
-
 AC自动机其实就是Trie 树与KMP 的结合。对于KMP，处理的字符串是以线性结构存储，而对于AC自动机是处理树形存储的字符串的匹配问题。
 
 ## Trie树

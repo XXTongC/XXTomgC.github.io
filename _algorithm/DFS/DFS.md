@@ -1,14 +1,13 @@
 ---
 title: "DFS"
+description: "树是一种特殊的图，所以我们一并使用图的思路来做。而图的深搜有一定的框架："
 date: 2023-09-05
-categories: [算法, 图算法]
-tags: [DFS, 搜索]
+categories: ["算法", "图论"]
+tags: ["dfs", "搜索"]
 ---
-# DFS
-
 ## 题一
 
-![题一](./pic/Question1.png)
+![题一](/algorithm/DFS/pic/Question1.png)
 
 ```cpp
 #include <iostream>
@@ -49,7 +48,7 @@ int main()
 }
 ```
 
-![题二](./pic/Question2.png)
+![题二](/algorithm/DFS/pic/Question2.png)
 
 和树很像
 
@@ -149,7 +148,7 @@ int main()
 
 ## 树与图的深度优先遍历
 
-![题三](./pic/Question3.png)
+![题三](/algorithm/DFS/pic/Question3.png)
 
 树是一种特殊的图，所以我们一并使用图的思路来做。而图的深搜有一定的框架：
 
@@ -168,7 +167,7 @@ void dfs(int u)
 
 现在我们回到题目，题目让我们求得值是什么意思呢？比如当我们把书画出来后，我们将4删除得话就只剩下 1-7-2-8-5、3-9和6是连在一起的，此时他们个数的最大值是5，也就是第一个连通块，我们要求的就是最小的这个最大值。
 
-![题三-1](./pic/Question3-1.png)
+![题三-1](/algorithm/DFS/pic/Question3-1.png)
 
 ```cpp
 #include <cstring>
@@ -236,7 +235,7 @@ int main()
 
 ## 题四
 
-![Question4](./pic/Question4.png)
+![Question4](/algorithm/DFS/pic/Question4.png)
 
 此题来源于牛客多校第五场
 

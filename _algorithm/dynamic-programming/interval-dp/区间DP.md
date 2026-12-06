@@ -1,11 +1,10 @@
 ---
 title: "区间DP（Interval DP）"
+description: "此题我们需要发现，我们的合并是相邻两个区间的合并，所以最后，我们一定是左边的一个大区间与右边的一个大区间合并成最终的区间"
 date: 2024-05-22
-categories: [算法, 动态规划]
-tags: [dp, 动态规划, 区间dp, interval-dp, 区间动态规划]
+categories: ["算法", "动态规划"]
+tags: ["dp", "动态规划", "区间dp", "interval-dp", "区间动态规划"]
 ---
-# 区间DP
-
 ## 题一
 
 ![题一](/algorithm/dynamic-programming/interval-dp/pic/Question1.png)

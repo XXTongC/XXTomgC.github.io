@@ -1,10 +1,16 @@
 ---
 layout: default
-title: "404: Page not found"
+title: "404：页面不存在"
 permalink: 404.html
 ---
 
 <div class="page">
-  <h1 class="page-title">404: Page not found</h1>
-  <p class="lead">Sorry, we've misplaced that URL or it's pointing to something that doesn't exist. <a href="{{ "/" | relative_url }}">Head back home</a> to try finding it again.</p>
+  <h1 class="page-title">404：页面不存在</h1>
+  <p class="lead">这个地址走丢了，可能是链接写错，也可能是文章改过路径。</p>
+  <p>可以试试：</p>
+  <ul>
+    <li><a href="{{ "/" | relative_url }}">回到首页</a></li>
+    <li>浏览 <a href="{{ "/algorithm/" | relative_url }}">算法笔记</a> 的全部目录</li>
+    <li>在 <a href="{{ "/tags/" | relative_url }}">标签</a> 或 <a href="{{ "/dates/" | relative_url }}">日期归档</a> 里找找</li>
+  </ul>
 </div>

@@ -1,10 +1,10 @@
 ---
 title: "Prim 算法"
+description: "Prim算法的基础思想： 种一颗从1个节点增长到n个节点的树 1. 初始时树只有一个节点，"
 date: 2024-08-10
-categories: [算法, 图论]
-tags: [图论, 最小生成树, prim, 贪心算法, mst, 堆优化, 优先队列]
+categories: ["算法", "图论"]
+tags: ["图论", "最小生成树", "prim", "贪心算法", "mst", "堆优化", "优先队列"]
 ---
-# Prim算法
 ![Prim算法的思想](/algorithm/graph-theory/minimum-spanning-tree/Prim/pic/Idea%20of%20Prim.png)
 Prim算法的基础思想：   
 **种一颗从1个节点增长到n个节点的树**
