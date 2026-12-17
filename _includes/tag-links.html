@@ -1,0 +1,10 @@
+<div class="tag-browser">
+  <input type="search" aria-label="筛选标签" placeholder="筛选标签…" class="enhanced">
+  <div class="tags">
+    {% for tag in include.tags %}
+      {% unless tag == '' %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag | escape }}</a>{% endunless %}
+    {% endfor %}
+  </div>
+  <button class="enhanced" hidden>展开全部标签 ↓</button>
+  <p role="status" hidden>没有匹配的标签</p>
+</div>

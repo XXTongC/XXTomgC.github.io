@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#53ffd2" opacity=".15"/><circle r="1.8" fill="#b8ffed" opacity=".5"/></pattern>
+<radialGradient id="glow"><stop stop-color="#53ffd2" stop-opacity=".27"/><stop offset="1" stop-color="#53ffd2" stop-opacity="0"/></radialGradient>
+<linearGradient id="face" x2="1" y2="1"><stop stop-color="#53ffd2" stop-opacity=".76"/><stop offset="1" stop-color="#53ffd2" stop-opacity=".08"/></linearGradient>
+<g id="cube" stroke="#53ffd2" stroke-width="1.65" stroke-linejoin="round">
+<path d="M0-50 43-25V25L0 50-43 25V-25Z" fill="#082122" fill-opacity=".72"/>
+<path d="M0-50 43-25 0 0-43-25Z" fill="url(#face)"/>
+<path d="M-43-25 0 0V50L-43 25Z" fill="url(#face)" opacity=".75"/>
+<path d="M43-25 0 0V50L43 25Z" fill="#53ffd2" fill-opacity=".1"/>
+<path d="M0-50V0M-43 25 0 0 43 25" stroke-dasharray="3 4" opacity=".6" fill="none"/>
+<path d="M-43-25 0 0 43-25M0 0V50" stroke="#b8ffed" fill="none"/></g>
+</defs>
+<path fill="#082122" d="M0 0h300v180H0z"/><path fill="url(#grid)" d="M0 0h300v180H0z"/>
+<ellipse cx="150" cy="90" rx="140" ry="110" fill="url(#glow)"/>
+<path fill="none" stroke="#53ffd2" stroke-width="1.4" opacity="0.55" d="M-10 52h68l40 24h27M-4 63h53l40 24h32M-5 115h63l40-24M190 82h25l45-26h50M187 92h31l44 25h50M185 102h30l44 25h60M150 0v180"/><circle cx="58" cy="52" r="6" fill="#53ffd2" opacity=".16"/><circle cx="58" cy="52" r="3" fill="#b8ffed"/><circle cx="58" cy="115" r="6" fill="#53ffd2" opacity=".16"/><circle cx="58" cy="115" r="3" fill="#b8ffed"/><circle cx="260" cy="56" r="6" fill="#53ffd2" opacity=".16"/><circle cx="260" cy="56" r="3" fill="#b8ffed"/><circle cx="262" cy="117" r="6" fill="#53ffd2" opacity=".16"/><circle cx="262" cy="117" r="3" fill="#b8ffed"/><path d="m74 93 76 43 76-43-76-43Z" fill="#53ffd2" fill-opacity=".04" stroke="#53ffd2" stroke-dasharray="4 5"/><use href="#cube" transform="translate(150 91) scale(1.18)"/><use href="#cube" transform="translate(150 91) scale(0.6)"/><circle cx="150" cy="32" r="6" fill="#53ffd2" opacity=".16"/><circle cx="150" cy="32" r="3" fill="#b8ffed"/><circle cx="201" cy="61" r="6" fill="#53ffd2" opacity=".16"/><circle cx="201" cy="61" r="3" fill="#b8ffed"/><circle cx="99" cy="120" r="6" fill="#53ffd2" opacity=".16"/><circle cx="99" cy="120" r="3" fill="#b8ffed"/>
+</svg>

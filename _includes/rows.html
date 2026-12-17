@@ -1,0 +1,5 @@
+<ul class="rows">
+  {% for post in include.posts %}
+  <li><a href="{{ post.url | prepend: site.baseurl }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>{{ post.title | escape }}</a></li>
+  {% endfor %}
+</ul>

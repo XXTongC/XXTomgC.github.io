@@ -1,0 +1,6 @@
+<h1>文章归档</h1>
+<nav class="tabs" aria-label="归档方式">
+  {% for link in site.data.archive %}
+    <a href="{{ link.url | relative_url }}"{% if link.url == page.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+  {% endfor %}
+</nav>

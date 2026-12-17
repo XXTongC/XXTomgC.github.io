@@ -1,6 +1,8 @@
-- title: Blog
+- title: 首页
   url: /
-- title: About
-  url: /about/
-- title: "Algorithm"
+- title: 算法笔记
   url: /algorithm/
+- title: 归档
+  url: /dates/
+- title: 关于
+  url: /about/

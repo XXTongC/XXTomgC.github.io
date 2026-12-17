@@ -1,0 +1,11 @@
+---
+layout: null
+sitemap: false
+---
+{% assign notes = site.documents | where_exp: "d", "d.date" | sort: 'date' | reverse %}
+[
+{% for note in notes %}
+  {% capture topic %}{% include topic.html doc=note %}{% endcapture %}
+  {"title":{{ note.title | jsonify }},"topic":{{ topic | jsonify }},"tags":{{ note.tags | concat: note.categories | jsonify }},"url":{{ note.url | prepend: site.baseurl | jsonify }}}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+]

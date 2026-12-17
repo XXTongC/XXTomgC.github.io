@@ -1,60 +1,28 @@
 ---
 layout: default
 ---
-
-{% include home-header.html %}
-
-{%- assign docs = site.documents | where_exp: "d", "d.date" | sort: "date" | reverse -%}
-{%- if page.type == 'categories' -%}
-  {%- assign attr = 'categories' -%}
-{%- elsif page.type == 'tags' -%}
-  {%- assign attr = 'tags' -%}
-{%- endif -%}
-
-{%- assign taxonomy_names = "" | split: "" -%}
-{%- for doc in docs -%}
-  {%- assign values = doc[attr] -%}
-  {%- if values -%}
-    {%- for value in values -%}
-      {%- assign taxonomy_names = taxonomy_names | push: value -%}
-    {%- endfor -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- assign taxonomy_names = taxonomy_names | uniq | sort -%}
-
-<h1>{{ page.title }}</h1>
-
-<div class="taxonomies-wrapper">
-  <ul class="taxonomies">
-    {%- for name in taxonomy_names -%}
-      {%- assign posts = docs | where_exp: "d", "d[attr] contains name" -%}
-      <li>
-        <a class="taxonomy" href="{{ page.permalink }}#{{ name | slugify }}">
-          <span>{{ name }}</span>
-          <span class="taxonomy-count">{{ posts.size }}</span>
-        </a>
-      </li>
-    {%- endfor -%}
-  </ul>
+<div class="archive">
+  {% include archive-nav.html %}
+  {% assign docs = site.documents | where_exp: "d", "d.date" | sort: "date" | reverse %}
+  {% if page.type == 'categories' %}
+    {% assign groups = docs | group_by_exp: 'doc', "doc.categories.first | default: doc.tags.first | default: '随笔'" %}
+    {% for group in groups %}
+      <details id="{{ group.name | slugify }}">
+        <summary><span>{{ group.name | escape }}</span> <small>{{ group.size }} 篇</small></summary>
+        {% include rows.html posts=group.items %}
+      </details>
+    {% endfor %}
+  {% else %}
+    {% assign tags = docs | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
+    {% include tag-links.html tags=tags %}
+    {% for tag in tags %}
+      {% unless tag == '' %}
+        {% assign posts = docs | where_exp: 'd', 'd.tags contains tag' %}
+        <section class="tag-results" id="{{ tag | slugify }}">
+          <h2>{{ tag | escape }} <small>{{ posts.size }} 篇</small></h2>
+          {% include rows.html posts=posts %}
+        </section>
+      {% endunless %}
+    {% endfor %}
+  {% endif %}
 </div>
-
-{% comment %} Show posts by taxonomy {% endcomment %}
-{%- for name in taxonomy_names -%}
-  {%- assign posts = docs | where_exp: "d", "d[attr] contains name" -%}
-  <h2 id="{{ name | slugify }}">{{ name }}</h2>
-  <ul class="post-list-by-taxonomy">
-    {%- for post in posts -%}
-      <li>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time> &raquo; <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
-      </li>
-    {%- endfor -%}
-  </ul>
-  <a href="#" onclick="backToTop()" class="back-to-top">Top &#8648;</a>
-{%- endfor -%}
-
-<script>
-  function backToTop() {
-    const main = document.getElementById("site-main");
-    main.scrollTop = 0;
-  }
-</script>

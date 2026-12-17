@@ -9,7 +9,7 @@
 ## 技术栈
 
 - [Jekyll](https://jekyllrb.com/) 3.x + kramdown（GFM）
-- 主题：[not-pure-poole](https://github.com/vszhub/not-pure-poole)，基于 Poole 与 PureCSS
+- 主题：基于 [not-pure-poole](https://github.com/vszhub/not-pure-poole) 改版，使用原生 CSS、JavaScript 和 Canvas
 - 公式：MathJax 3
 - 代码高亮：Rouge
 - 部署：GitHub Pages + 自定义域名（`CNAME`）
@@ -28,9 +28,10 @@
 │   └── winter-daily/     # 寒假每日一题
 ├── _layouts/            # 页面布局
 ├── _includes/           # 公共片段（head、MathJax、目录等）
-├── _sass/               # 样式
+├── _sass/               # Rouge 高亮主题与原主题样式
 ├── _data/               # 导航、归档、分类名称映射
-├── assets/              # 站点样式与图片资源
+├── assets/              # blog.css、blog.js、terrain.js 和文章封面
+├── search.json          # 由 Jekyll 生成搜索索引
 ├── algorithm.md         # /algorithm/ 索引页
 ├── tags.md dates.md categories.md
 └── _config.yml
@@ -38,7 +39,7 @@
 
 ## 本地运行
 
-需要 Ruby 3.x 与 Bundler：
+当前锁文件中的 listen 3.2.1 要求 Ruby 2.x。本地构建已使用 Ruby 2.7.8 和 Bundler 验证。
 
 ```bash
 bundle install
@@ -51,6 +52,16 @@ bundle exec jekyll serve
 ```bash
 bundle exec jekyll build
 ```
+
+## 首页与归档
+
+首页按时间合并 `_posts` 和 `_algorithm`。算法笔记按目录对应到 `_data/algorithm_categories.yml` 中的专题。普通文章优先识别「设计模式」标签，其余使用第一个分类、首个标签或「随笔」。如需单独设置首页摘要，在 `_data/summaries.yml` 中以文章标题为键添加文本。未设置时使用文章描述或摘录。
+
+搜索框支持 Ctrl / Cmd + K，按空格分词匹配标题、分类和标签。索引只在打开搜索框时请求。文章链接直接拼接 `site.baseurl` 与 Jekyll 的文档路径，以保留文件名中的全角括号。
+
+## 检查改版
+
+构建后执行 `python scripts/check-site.py`，检查首页、搜索索引、归档及专题的文章链接。要验证交互，可在一个终端执行 `python -m http.server 4107 --bind 127.0.0.1 --directory _site`，在另一个能加载 Playwright 的 Node 环境执行 `node scripts/ui-test.cjs`。默认使用 Chromium，可用环境变量 `BROWSER_CHANNEL=msedge` 指定 Edge。
 
 ## 写一篇笔记
 

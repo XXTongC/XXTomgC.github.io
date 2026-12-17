@@ -1,45 +1,58 @@
 ---
 layout: default
 ---
-
-{% include home-header.html %}
-
-<div class="posts">
-  {% for post in site.posts %}
-  <section class="post-entry">
-    <h2 class="post-title">
-      <a href="{{ post.url | relative_url }}">
-        {{ post.title }}
-      </a>
-    </h2>
-
-    <div class="post-meta">
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
-      {%- if jekyll.environment == "production" and site.disqus -%}
-        <span> • </span>
-        <a class="comment-count" href="{{ post.url | relative_url }}#disqus_thread">
-          <span class="disqus-comment-count" data-disqus-url="{{ post.url | absolute_url }}"></span>
-        </a>
-      {%- endif -%}
+<section class="hero">
+  <canvas id="terrain" aria-hidden="true"></canvas>
+  <div class="wrap intro">
+    <div class="eyebrow"><span>&gt;_</span> HELLO, WORLD!</div>
+    <h1>XXTongC<span>'s</span> Blog<span class="cursor">_</span></h1>
+    <p>记录算法、C++ 与软件设计中的思考和实践。</p>
+    <div class="social">
+      <a href="{{ site.author.url }}">{% include icon.html name="github" %}GitHub</a>
+      <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}RSS 订阅</a>
     </div>
+  </div>
+</section>
+<script defer src="{{ '/assets/terrain.js' | relative_url }}"></script>
 
-    <p>{{ post.excerpt | strip_html }}</p>
-  </section>
+{% assign notes = site.documents | where_exp: "d", "d.date" | sort: "date" | reverse %}
+{% assign topics = "" | split: "" %}
+{% capture entries %}
+  {% for note in notes %}
+    {% capture topic %}{% include topic.html doc=note %}{% endcapture %}
+    {% assign topics = topics | push: topic %}
+    {% assign group = note.path | split: '/' | slice: 1, 1 | first %}
+    {% assign summary = site.data.summaries[note.title] | default: note.description | default: note.excerpt %}
+    <article data-topic="{{ topic }}">
+      <a class="entry" href="{{ note.url | prepend: site.baseurl }}">
+        <img width="180" height="108" alt="" loading="lazy" src="{{ '/assets/covers/' | relative_url }}{% include cover.html note=note topic=topic group=group %}.svg">
+        <div class="info">
+          <div class="meta">
+            <span>{{ topic }}{% if note.collection == 'algorithm' %} / {{ site.data.algorithm_categories[group] | default: group }}{% endif %}</span>
+            <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y-%m-%d" }}</time>
+          </div>
+          <h3>{{ note.title | escape }}</h3>
+          <p>{{ summary | strip_html | strip_newlines | truncate: 120 | escape }}</p>
+        </div>
+        {% include icon.html name="arrow" %}
+      </a>
+    </article>
   {% endfor %}
-  {%- if jekyll.environment == "production" and site.disqus -%}
-    <script id="dsq-count-scr" src="//{{ site.disqus }}.disqus.com/count.js" async></script>
-  {%- endif -%}
-</div>
-
-<!-- <div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ paginator.next_page_path | relative_url }}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    <a class="pagination-item newer" href="{{ paginator.previous_page_path | prepend: relative_url }}">Newer</a>
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
-  {% endif %}
-</div> -->
+{% endcapture %}
+<section class="wrap catalogue" id="posts">
+  <div class="toolbar">
+    <h2>最新文章</h2>
+    <div class="filters enhanced" role="group" aria-label="按分类筛选">
+      <button aria-pressed="true" data-topic="">全部</button>
+      {% assign unique_topics = topics | uniq %}
+      {% for topic in unique_topics %}<button aria-pressed="false" data-topic="{{ topic }}">{{ topic }}</button>{% endfor %}
+    </div>
+    <div class="views enhanced" role="group" aria-label="文章视图">
+      <button aria-label="列表视图" aria-pressed="true">{% include icon.html name="list" %}</button>
+      <button aria-label="网格视图" aria-pressed="false">{% include icon.html name="grid" %}</button>
+    </div>
+  </div>
+  <span class="sr" id="count" role="status"></span>
+  <div class="entries">{{ entries }}</div>
+  <button id="more" hidden>加载更多 ↓</button>
+</section>

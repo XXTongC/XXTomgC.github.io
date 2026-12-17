@@ -1,0 +1,7 @@
+{%- if include.doc.collection == 'algorithm' -%}
+  算法笔记
+{%- elsif include.doc.tags contains '设计模式' -%}
+  设计模式
+{%- else -%}
+  {{- include.doc.categories.first | default: include.doc.tags.first | default: '随笔' | escape -}}
+{%- endif -%}

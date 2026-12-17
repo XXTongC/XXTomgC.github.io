@@ -2,6 +2,7 @@
 layout: default
 ---
 
+<div class="reader">
 <article class="post">
   {%- if page.collection == "algorithm" -%}
   <nav class="breadcrumb">
@@ -34,7 +35,7 @@ layout: default
     {%- endif %}
   </div>
 
-  {{ content }}
+  <div class="prose">{{ content }}</div>
 
   {% if page.tags %}
     {% include post-tags.html %}
@@ -45,6 +46,8 @@ layout: default
   {% endif %}
 </article>
 
+{% include sidebar-right.html %}
+</div>
 {%- assign related = "" | split: "" -%}
 {%- for p in site.documents -%}
   {%- if p.url == page.url -%}{%- continue -%}{%- endif -%}
@@ -64,7 +67,7 @@ layout: default
   <ul class="related-posts">
     {% for post in related limit:3 %}
       <li>
-        <a href="{{ post.url | relative_url }}">
+        <a href="{{ post.url | prepend: site.baseurl }}">
           {{ post.title }}
           <small><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time></small>
         </a>

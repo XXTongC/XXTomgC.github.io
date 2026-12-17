@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 180">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#71ffc3" opacity=".15"/><circle r="1.8" fill="#c9faff" opacity=".5"/></pattern>
+<radialGradient id="glow"><stop stop-color="#71ffc3" stop-opacity=".27"/><stop offset="1" stop-color="#71ffc3" stop-opacity="0"/></radialGradient>
+<linearGradient id="face" x2="1" y2="1"><stop stop-color="#71ffc3" stop-opacity=".76"/><stop offset="1" stop-color="#71ffc3" stop-opacity=".08"/></linearGradient>
+
+</defs>
+<path fill="#092621" d="M0 0h300v180H0z"/><path fill="url(#grid)" d="M0 0h300v180H0z"/>
+<ellipse cx="150" cy="90" rx="140" ry="110" fill="url(#glow)"/>
+<path d="M150 36 98 90 55 139M98 90l28 49M150 36l52 54 43 49M202 90l-28 49" fill="none" stroke="#71ffc3" stroke-width="2"/>
+<g fill="url(#face)" stroke="#aeffda" stroke-width="2">
+<circle cx="150" cy="36" r="12"/>
+<circle cx="98" cy="90" r="12"/>
+<circle cx="202" cy="90" r="12"/>
+<circle cx="55" cy="139" r="12"/>
+<circle cx="126" cy="139" r="12"/>
+<circle cx="174" cy="139" r="12"/>
+<circle cx="245" cy="139" r="12"/>
+</g></svg>

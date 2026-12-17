@@ -1,0 +1,15 @@
+{%- if include.note.collection == 'algorithm' -%}
+  {%- case include.group -%}
+    {%- when 'dynamic-programming', 'LCIS' -%}matrix
+    {%- when 'contests', 'lanqiao', 'winter-daily' -%}template
+    {%- when 'graph-theory', 'DFS', 'BFS', 'topological-sort' -%}
+      {%- if include.note.tags contains '树' or include.note.tags contains '最小生成树' -%}tree
+      {%- else -%}graph{%- endif -%}
+    {%- when 'data-structures', 'DSU' -%}tree
+    {%- when 'number-theory' -%}shared
+    {%- else -%}layers
+  {%- endcase -%}
+{%- elsif include.topic == 'C++' -%}template
+{%- else -%}
+  {%- cycle 'proxy', 'shared', 'layers', 'template', 'graph', 'layers' -%}
+{%- endif -%}
