@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>斐波那契数列（Fibonacci Sequence）</title>
+<desc>相邻斐波那契数作为正方形边长，四分之一圆弧连成螺线。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#124049"/><stop offset="1" stop-color="#061a24"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#edffee"/><stop offset=".45" stop-color="#7bebb2"/><stop offset="1" stop-color="#cff65e"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#7bebb2" stop-opacity=".8"/><stop offset="1" stop-color="#cff65e" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<ellipse cx="180" cy="90" rx="85" ry="44" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="115" ry="57" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="145" ry="70" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="175" ry="83" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="205" ry="96" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="235" ry="109" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<circle cx="0.1" cy="80.2" r="0.4" fill="#edffee" opacity="0.4"/>
+<circle cx="170.6" cy="19" r="1.3" fill="#7bebb2" opacity="0.4"/>
+<circle cx="109.9" cy="47.6" r="0.8" fill="#edffee" opacity="0.4"/>
+<circle cx="288" cy="142.5" r="1" fill="#7bebb2" opacity="0.4"/>
+<circle cx="258.2" cy="124.9" r="1.2" fill="#edffee" opacity="0.4"/>
+<circle cx="343.9" cy="159.5" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="283.5" cy="49.5" r="1" fill="#edffee" opacity="0.4"/>
+<circle cx="234.7" cy="154.8" r="1.2" fill="#7bebb2" opacity="0.4"/>
+<circle cx="166.4" cy="147.5" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="15.1" cy="69.1" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="218.1" cy="62.6" r="1.5" fill="#edffee" opacity="0.4"/>
+<circle cx="117.3" cy="12.2" r="0.5" fill="#7bebb2" opacity="0.4"/>
+<circle cx="359.7" cy="11.5" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="324.6" cy="18.9" r="0.6" fill="#7bebb2" opacity="0.4"/>
+<circle cx="147.7" cy="164.6" r="1.6" fill="#edffee" opacity="0.4"/>
+<circle cx="202.2" cy="171" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="130.6" cy="69.1" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="147.2" cy="117.2" r="1" fill="#7bebb2" opacity="0.4"/>
+<circle cx="217.4" cy="28.6" r="1.5" fill="#edffee" opacity="0.4"/>
+<circle cx="354.7" cy="99.2" r="1.7" fill="#7bebb2" opacity="0.4"/>
+<circle cx="118.1" cy="129.9" r="0.8" fill="#edffee" opacity="0.4"/>
+<circle cx="227.7" cy="62.2" r="0.7" fill="#7bebb2" opacity="0.4"/>
+<g id="illustration">
+<g transform="translate(76 26) rotate(0) scale(1)">
+<rect x="0" y="0" width="128" height="128" rx="0" fill="url(#f)" stroke="#edffee" stroke-width="2"/>
+<rect x="128" y="0" width="80" height="80" rx="0" fill="#061a24" stroke="#7bebb2" stroke-width="2"/>
+<rect x="160" y="80" width="48" height="48" rx="0" fill="#124049" stroke="#edffee" stroke-width="2"/>
+<rect x="128" y="96" width="32" height="32" rx="0" fill="#061a24" stroke="#7bebb2" stroke-width="2"/>
+<rect x="128" y="80" width="16" height="16" rx="0" fill="#124049" stroke="#edffee" stroke-width="2"/>
+<rect x="144" y="80" width="16" height="16" rx="0" fill="#061a24" stroke="#edffee" stroke-width="2"/>
+<path d="M0 128A128 128 0 0 1 128 0A80 80 0 0 1 208 80A48 48 0 0 1 160 128A32 32 0 0 1 128 96A16 16 0 0 1 144 80A16 16 0 0 1 160 96" fill="none" stroke="#cff65e" stroke-width="4"/>
+<text x="70" y="93" text-anchor="middle" font-size="30" font-weight="700" fill="#edffee">8</text>
+<text x="158" y="49" text-anchor="middle" font-size="23" font-weight="700" fill="#edffee">5</text>
+<text x="181" y="101" text-anchor="middle" font-size="17" font-weight="700" fill="#edffee">3</text>
+</g>
+</g>
+</svg>

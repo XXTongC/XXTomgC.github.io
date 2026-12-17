@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>代理模式</title>
+<desc>从客户端到服务器的请求由中间的代理控制。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#0c4146"/><stop offset="1" stop-color="#061621"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#d3fff6"/><stop offset=".45" stop-color="#31f3cc"/><stop offset="1" stop-color="#6db9ff"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#31f3cc" stop-opacity=".8"/><stop offset="1" stop-color="#6db9ff" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<ellipse cx="180" cy="90" rx="85" ry="44" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="115" ry="57" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="145" ry="70" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="175" ry="83" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="205" ry="96" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="235" ry="109" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<circle cx="0.1" cy="94.4" r="1.4" fill="#d3fff6" opacity="0.4"/>
+<circle cx="94.8" cy="67.7" r="0.7" fill="#31f3cc" opacity="0.4"/>
+<circle cx="351.3" cy="92.2" r="1.1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="92.6" cy="19.3" r="1.5" fill="#31f3cc" opacity="0.4"/>
+<circle cx="324.2" cy="81.4" r="0.7" fill="#d3fff6" opacity="0.4"/>
+<circle cx="89.1" cy="33.9" r="0.8" fill="#31f3cc" opacity="0.4"/>
+<circle cx="37.2" cy="145.3" r="1.1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="304" cy="132.7" r="0.5" fill="#31f3cc" opacity="0.4"/>
+<circle cx="194" cy="23.6" r="1.5" fill="#d3fff6" opacity="0.4"/>
+<circle cx="167.3" cy="85" r="1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="84.1" cy="2.2" r="0.4" fill="#d3fff6" opacity="0.4"/>
+<circle cx="357.7" cy="164.8" r="1.4" fill="#31f3cc" opacity="0.4"/>
+<circle cx="205.5" cy="138.5" r="1.2" fill="#d3fff6" opacity="0.4"/>
+<circle cx="123.9" cy="67.6" r="0.7" fill="#31f3cc" opacity="0.4"/>
+<circle cx="126.6" cy="115.4" r="0.9" fill="#d3fff6" opacity="0.4"/>
+<circle cx="19" cy="95.2" r="0.6" fill="#31f3cc" opacity="0.4"/>
+<circle cx="163.4" cy="59.3" r="0.7" fill="#d3fff6" opacity="0.4"/>
+<circle cx="23.3" cy="177.6" r="1.1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="32.1" cy="178.8" r="1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="252.6" cy="33.6" r="1.1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="358.4" cy="34.2" r="1.3" fill="#d3fff6" opacity="0.4"/>
+<circle cx="143.8" cy="79" r="1.4" fill="#31f3cc" opacity="0.4"/>
+<g id="illustration">
+<path d="M0 28H41L114 74H245L321 28H360" fill="none" stroke="#6db9ff" stroke-width="1.7" opacity="0.5"/>
+<path d="M0 58H41L114 82H245L321 58H360" fill="none" stroke="#31f3cc" stroke-width="1.7" opacity="0.5"/>
+<path d="M0 88H41L114 90H245L321 88H360" fill="none" stroke="#6db9ff" stroke-width="1.7" opacity="0.5"/>
+<path d="M0 118H41L114 98H245L321 118H360" fill="none" stroke="#31f3cc" stroke-width="1.7" opacity="0.5"/>
+<path d="M0 148H41L114 106H245L321 148H360" fill="none" stroke="#6db9ff" stroke-width="1.7" opacity="0.5"/>
+<rect x="38" y="70" width="49" height="33" rx="4" fill="#061621" stroke="#6db9ff" stroke-width="2.6"/>
+<path d="M33 109H92M55 79l7 6-7 6m12 0h9" fill="none" stroke="#d3fff6" stroke-width="2.8"/>
+<rect x="276" y="58" width="48" height="18" rx="4" fill="#061621" stroke="#31f3cc" stroke-width="1.7"/>
+<circle cx="285" cy="67" r="2.4" fill="#31f3cc"/>
+<path d="M297 67L316 67" fill="none" stroke="#d3fff6" stroke-width="2"/>
+<rect x="276" y="80" width="48" height="18" rx="4" fill="#061621" stroke="#31f3cc" stroke-width="1.7"/>
+<circle cx="285" cy="89" r="2.4" fill="#31f3cc"/>
+<path d="M297 89L316 89" fill="none" stroke="#d3fff6" stroke-width="2"/>
+<rect x="276" y="102" width="48" height="18" rx="4" fill="#061621" stroke="#31f3cc" stroke-width="1.7"/>
+<circle cx="285" cy="111" r="2.4" fill="#31f3cc"/>
+<path d="M297 111L316 111" fill="none" stroke="#d3fff6" stroke-width="2"/>
+<path d="M95 89L113 89" fill="none" stroke="#d3fff6" stroke-width="3"/>
+<g transform="translate(113 89) rotate(0) scale(1)" opacity="1">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#d3fff6" stroke-width="3"/>
+</g>
+<path d="M246 89L267 89" fill="none" stroke="#d3fff6" stroke-width="3"/>
+<g transform="translate(267 89) rotate(0) scale(1)" opacity="1">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#d3fff6" stroke-width="3"/>
+</g>
+<path d="M180 21Q207 40 237 42V83Q236 130 180 159Q124 130 123 83V42Q154 41 180 21Z" fill="#061621" stroke="#31f3cc" stroke-width="13" opacity="0.14"/>
+<path d="M180 21Q207 40 237 42V83Q236 130 180 159Q124 130 123 83V42Q154 41 180 21Z" fill="url(#f)" stroke="#d3fff6" stroke-width="2.4"/>
+<path d="M180 34 Q206 49 226 51V86Q223 122 180 146Q137 122 134 86V51Q154 50 180 34Z" fill="#061621" stroke="#31f3cc" stroke-width="2" opacity="0.84"/>
+<path d="M180 35V145Q222 122 225 85V51Z" fill="url(#f)" opacity="0.53"/>
+<circle cx="180" cy="79" r="15" fill="url(#g)"/>
+<path d="M175 87h10l6 28h-22Z" fill="#31f3cc"/>
+<g transform="translate(218 38) rotate(0) scale(1.2)" opacity="1">
+<path d="M0-10 Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#d3fff6"/>
+</g>
+<g transform="translate(131 121) rotate(0) scale(0.7)" opacity="1">
+<path d="M0-10 Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#d3fff6"/>
+</g>
+</g>
+</svg>

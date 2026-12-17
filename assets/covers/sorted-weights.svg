@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>排序不等式（Rearrangement Inequality）</title>
+<desc>把两组数按相同顺序配对。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#27255c"/><stop offset="1" stop-color="#100f2a"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#edeaff"/><stop offset=".45" stop-color="#a4a1ff"/><stop offset="1" stop-color="#fb77ff"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#a4a1ff" stop-opacity=".8"/><stop offset="1" stop-color="#fb77ff" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-5 0L365 -47" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 18L365 -29" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 36L365 -11" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 54L365 7" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 72L365 25" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 90L365 43" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 108L365 61" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 126L365 79" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 144L365 97" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 162L365 115" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 180L365 133" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M-5 198L365 151" fill="none" stroke="#a4a1ff" stroke-width="1" opacity="0.07"/>
+<path d="M0 0L0 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M18 0L18 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M36 0L36 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M54 0L54 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M72 0L72 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M90 0L90 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M108 0L108 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M126 0L126 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M144 0L144 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M162 0L162 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M180 0L180 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M198 0L198 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M216 0L216 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M234 0L234 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M252 0L252 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M270 0L270 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M288 0L288 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M306 0L306 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M324 0L324 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M342 0L342 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M360 0L360 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M378 0L378 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M396 0L396 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<path d="M414 0L414 180" fill="none" stroke="#fb77ff" stroke-width="1" opacity="0.06"/>
+<circle cx="0.2" cy="146.3" r="1.2" fill="#edeaff" opacity="0.4"/>
+<circle cx="262.6" cy="125.2" r="1.3" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="54.7" cy="87.1" r="1.1" fill="#edeaff" opacity="0.4"/>
+<circle cx="224.8" cy="125" r="1.4" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="242.9" cy="56.9" r="1.2" fill="#edeaff" opacity="0.4"/>
+<circle cx="176.4" cy="174.1" r="1.1" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="248" cy="86.1" r="1.7" fill="#edeaff" opacity="0.4"/>
+<circle cx="5" cy="83.1" r="0.8" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="249.5" cy="54.8" r="0.6" fill="#edeaff" opacity="0.4"/>
+<circle cx="292.5" cy="157" r="1.7" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="356.9" cy="12.1" r="1.2" fill="#edeaff" opacity="0.4"/>
+<circle cx="64.8" cy="57.1" r="1.7" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="139.2" cy="122.3" r="0.9" fill="#edeaff" opacity="0.4"/>
+<circle cx="172" cy="99.3" r="1.5" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="150.6" cy="85.5" r="1.2" fill="#edeaff" opacity="0.4"/>
+<circle cx="313.2" cy="57.5" r="0.8" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="97.8" cy="43.1" r="0.9" fill="#edeaff" opacity="0.4"/>
+<circle cx="2.9" cy="167.6" r="0.9" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="25.5" cy="28.1" r="1.2" fill="#edeaff" opacity="0.4"/>
+<circle cx="51.5" cy="165" r="0.5" fill="#a4a1ff" opacity="0.4"/>
+<circle cx="220.2" cy="144.5" r="1.2" fill="#edeaff" opacity="0.4"/>
+<circle cx="135.1" cy="18.9" r="0.5" fill="#a4a1ff" opacity="0.4"/>
+<g id="illustration">
+<rect x="50" y="78" width="28" height="14" rx="4" fill="url(#g)"/>
+<rect x="50" y="100" width="28" height="10" rx="4" fill="#fb77ff"/>
+<circle cx="64" cy="96" r="2" fill="#edeaff"/>
+<rect x="96" y="68" width="28" height="24" rx="4" fill="url(#g)"/>
+<rect x="96" y="100" width="28" height="18" rx="4" fill="#fb77ff"/>
+<circle cx="110" cy="96" r="2" fill="#edeaff"/>
+<rect x="142" y="58" width="28" height="34" rx="4" fill="url(#g)"/>
+<rect x="142" y="100" width="28" height="26" rx="4" fill="#fb77ff"/>
+<circle cx="156" cy="96" r="2" fill="#edeaff"/>
+<rect x="188" y="48" width="28" height="44" rx="4" fill="url(#g)"/>
+<rect x="188" y="100" width="28" height="34" rx="4" fill="#fb77ff"/>
+<circle cx="202" cy="96" r="2" fill="#edeaff"/>
+<rect x="234" y="38" width="28" height="54" rx="4" fill="url(#g)"/>
+<rect x="234" y="100" width="28" height="42" rx="4" fill="#fb77ff"/>
+<circle cx="248" cy="96" r="2" fill="#edeaff"/>
+<rect x="280" y="28" width="28" height="64" rx="4" fill="url(#g)"/>
+<rect x="280" y="100" width="28" height="50" rx="4" fill="#fb77ff"/>
+<circle cx="294" cy="96" r="2" fill="#edeaff"/>
+<path d="M34 96L326 96" fill="none" stroke="#edeaff" stroke-width="1"/>
+</g>
+</svg>

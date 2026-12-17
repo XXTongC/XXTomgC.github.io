@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>中国剩余定理（Chinese Remainder Theorem）</title>
+<desc>同一个数 23 对 3、5、7 取模，余数分别为 2、3、2。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#124049"/><stop offset="1" stop-color="#061a24"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#edffee"/><stop offset=".45" stop-color="#7bebb2"/><stop offset="1" stop-color="#cff65e"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#7bebb2" stop-opacity=".8"/><stop offset="1" stop-color="#cff65e" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<ellipse cx="180" cy="90" rx="85" ry="44" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="115" ry="57" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="145" ry="70" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="175" ry="83" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="205" ry="96" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="235" ry="109" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<circle cx="0.1" cy="80.2" r="0.4" fill="#edffee" opacity="0.4"/>
+<circle cx="170.6" cy="19" r="1.3" fill="#7bebb2" opacity="0.4"/>
+<circle cx="109.9" cy="47.6" r="0.8" fill="#edffee" opacity="0.4"/>
+<circle cx="288" cy="142.5" r="1" fill="#7bebb2" opacity="0.4"/>
+<circle cx="258.2" cy="124.9" r="1.2" fill="#edffee" opacity="0.4"/>
+<circle cx="343.9" cy="159.5" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="283.5" cy="49.5" r="1" fill="#edffee" opacity="0.4"/>
+<circle cx="234.7" cy="154.8" r="1.2" fill="#7bebb2" opacity="0.4"/>
+<circle cx="166.4" cy="147.5" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="15.1" cy="69.1" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="218.1" cy="62.6" r="1.5" fill="#edffee" opacity="0.4"/>
+<circle cx="117.3" cy="12.2" r="0.5" fill="#7bebb2" opacity="0.4"/>
+<circle cx="359.7" cy="11.5" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="324.6" cy="18.9" r="0.6" fill="#7bebb2" opacity="0.4"/>
+<circle cx="147.7" cy="164.6" r="1.6" fill="#edffee" opacity="0.4"/>
+<circle cx="202.2" cy="171" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="130.6" cy="69.1" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="147.2" cy="117.2" r="1" fill="#7bebb2" opacity="0.4"/>
+<circle cx="217.4" cy="28.6" r="1.5" fill="#edffee" opacity="0.4"/>
+<circle cx="354.7" cy="99.2" r="1.7" fill="#7bebb2" opacity="0.4"/>
+<circle cx="118.1" cy="129.9" r="0.8" fill="#edffee" opacity="0.4"/>
+<circle cx="227.7" cy="62.2" r="0.7" fill="#7bebb2" opacity="0.4"/>
+<g id="illustration">
+<circle cx="72" cy="83" r="41" fill="#061a24" stroke="#7bebb2" stroke-width="2"/>
+<g transform="translate(72 83) rotate(0) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(72 83) rotate(120) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(72 83) rotate(240) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#cff65e"/>
+</g>
+<g transform="translate(72 83) rotate(240) scale(1)">
+<path d="M0 0L0 -25" fill="none" stroke="#cff65e" stroke-width="2.5"/>
+<g transform="translate(0 -25) rotate(-90) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#cff65e" stroke-width="2.5"/>
+</g>
+</g>
+<circle cx="72" cy="83" r="8" fill="#7bebb2" opacity="0.17"/>
+<circle cx="72" cy="83" r="4" fill="#7bebb2"/>
+<circle cx="72" cy="83" r="2" fill="#edffee"/>
+<text x="72" y="149" text-anchor="middle" font-size="17" font-weight="700" fill="#edffee">mod 3</text>
+<circle cx="180" cy="83" r="41" fill="#061a24" stroke="#7bebb2" stroke-width="2"/>
+<g transform="translate(180 83) rotate(0) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(180 83) rotate(72) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(180 83) rotate(144) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(180 83) rotate(216) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#cff65e"/>
+</g>
+<g transform="translate(180 83) rotate(288) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(180 83) rotate(216) scale(1)">
+<path d="M0 0L0 -25" fill="none" stroke="#cff65e" stroke-width="2.5"/>
+<g transform="translate(0 -25) rotate(-90) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#cff65e" stroke-width="2.5"/>
+</g>
+</g>
+<circle cx="180" cy="83" r="8" fill="#7bebb2" opacity="0.17"/>
+<circle cx="180" cy="83" r="4" fill="#7bebb2"/>
+<circle cx="180" cy="83" r="2" fill="#edffee"/>
+<text x="180" y="149" text-anchor="middle" font-size="17" font-weight="700" fill="#edffee">mod 5</text>
+<circle cx="288" cy="83" r="41" fill="#061a24" stroke="#7bebb2" stroke-width="2"/>
+<g transform="translate(288 83) rotate(0) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(288 83) rotate(51.4) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(288 83) rotate(102.9) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#cff65e"/>
+</g>
+<g transform="translate(288 83) rotate(154.3) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(288 83) rotate(205.7) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(288 83) rotate(257.1) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(288 83) rotate(308.6) scale(1)">
+<circle cx="0" cy="-33" r="5" fill="#7bebb2"/>
+</g>
+<g transform="translate(288 83) rotate(102.9) scale(1)">
+<path d="M0 0L0 -25" fill="none" stroke="#cff65e" stroke-width="2.5"/>
+<g transform="translate(0 -25) rotate(-90) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#cff65e" stroke-width="2.5"/>
+</g>
+</g>
+<circle cx="288" cy="83" r="8" fill="#7bebb2" opacity="0.17"/>
+<circle cx="288" cy="83" r="4" fill="#7bebb2"/>
+<circle cx="288" cy="83" r="2" fill="#edffee"/>
+<text x="288" y="149" text-anchor="middle" font-size="17" font-weight="700" fill="#edffee">mod 7</text>
+<text x="180" y="26" text-anchor="middle" font-size="22" font-weight="700" fill="#cff65e">23</text>
+</g>
+</svg>

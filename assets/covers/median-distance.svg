@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>绝对值不等式</title>
+<desc>所有点到中位数的绝对距离之和最小。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#462161"/><stop offset="1" stop-color="#160e2c"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#faeaff"/><stop offset=".45" stop-color="#c69aff"/><stop offset="1" stop-color="#ff84bb"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#c69aff" stop-opacity=".8"/><stop offset="1" stop-color="#ff84bb" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-100 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M-60 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M-20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M60 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M100 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M140 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M180 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M220 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M260 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M300 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M340 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<circle cx="0.1" cy="118.1" r="1" fill="#faeaff" opacity="0.4"/>
+<circle cx="259.9" cy="163.6" r="0.9" fill="#c69aff" opacity="0.4"/>
+<circle cx="8.3" cy="34.4" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="69" cy="88.3" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="263.3" cy="87.6" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="279.8" cy="154.7" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="175.3" cy="157.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="191.2" cy="58.7" r="0.4" fill="#c69aff" opacity="0.4"/>
+<circle cx="138.7" cy="118.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="42.7" cy="159.8" r="0.6" fill="#c69aff" opacity="0.4"/>
+<circle cx="51.8" cy="139.4" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="14.8" cy="117.3" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="73.2" cy="94.6" r="1.2" fill="#faeaff" opacity="0.4"/>
+<circle cx="255.4" cy="112.1" r="0.7" fill="#c69aff" opacity="0.4"/>
+<circle cx="26.8" cy="71" r="0.4" fill="#faeaff" opacity="0.4"/>
+<circle cx="45.2" cy="28.9" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="261.6" cy="137.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="195.3" cy="40.4" r="1.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="161.4" cy="28.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="215.7" cy="17.3" r="1.2" fill="#c69aff" opacity="0.4"/>
+<circle cx="324" cy="125" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="258.6" cy="76.6" r="0.7" fill="#c69aff" opacity="0.4"/>
+<g id="illustration">
+<path d="M26 132L334 132" fill="none" stroke="#faeaff" stroke-width="2"/>
+<path d="M43 132Q43 2 172 132" fill="none" stroke="#c69aff" stroke-width="2.5"/>
+<circle cx="43" cy="132" r="10" fill="#c69aff" opacity="0.17"/>
+<circle cx="43" cy="132" r="5" fill="#c69aff"/>
+<circle cx="43" cy="132" r="2.5" fill="#faeaff"/>
+<path d="M71 132Q71 30 172 132" fill="none" stroke="#c69aff" stroke-width="2.5"/>
+<circle cx="71" cy="132" r="10" fill="#c69aff" opacity="0.17"/>
+<circle cx="71" cy="132" r="5" fill="#c69aff"/>
+<circle cx="71" cy="132" r="2.5" fill="#faeaff"/>
+<path d="M113 132Q113 72 172 132" fill="none" stroke="#c69aff" stroke-width="2.5"/>
+<circle cx="113" cy="132" r="10" fill="#c69aff" opacity="0.17"/>
+<circle cx="113" cy="132" r="5" fill="#c69aff"/>
+<circle cx="113" cy="132" r="2.5" fill="#faeaff"/>
+<path d="M172 132Q172 131 172 132" fill="none" stroke="#ff84bb" stroke-width="2.5"/>
+<circle cx="172" cy="132" r="10" fill="#ff84bb" opacity="0.17"/>
+<circle cx="172" cy="132" r="5" fill="#ff84bb"/>
+<circle cx="172" cy="132" r="2.5" fill="#faeaff"/>
+<path d="M213 132Q213 90 172 132" fill="none" stroke="#ff84bb" stroke-width="2.5"/>
+<circle cx="213" cy="132" r="10" fill="#ff84bb" opacity="0.17"/>
+<circle cx="213" cy="132" r="5" fill="#ff84bb"/>
+<circle cx="213" cy="132" r="2.5" fill="#faeaff"/>
+<path d="M268 132Q268 35 172 132" fill="none" stroke="#ff84bb" stroke-width="2.5"/>
+<circle cx="268" cy="132" r="10" fill="#ff84bb" opacity="0.17"/>
+<circle cx="268" cy="132" r="5" fill="#ff84bb"/>
+<circle cx="268" cy="132" r="2.5" fill="#faeaff"/>
+<path d="M315 132Q315 -12 172 132" fill="none" stroke="#ff84bb" stroke-width="2.5"/>
+<circle cx="315" cy="132" r="10" fill="#ff84bb" opacity="0.17"/>
+<circle cx="315" cy="132" r="5" fill="#ff84bb"/>
+<circle cx="315" cy="132" r="2.5" fill="#faeaff"/>
+<path d="M172 63L172 129" fill="none" stroke="#faeaff" stroke-width="2.5"/>
+<circle cx="172" cy="42" r="21" fill="#faeaff" opacity="0.13"/>
+<circle cx="172" cy="42" r="17" fill="#160e2c" stroke="#faeaff" stroke-width="2.5"/>
+<text x="172" y="48.3" text-anchor="middle" font-size="20.06" font-weight="700" fill="#faeaff">M</text>
+</g>
+</svg>

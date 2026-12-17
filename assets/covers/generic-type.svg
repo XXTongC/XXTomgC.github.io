@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>模板编程（Template Programming）</title>
+<desc>模板参数 T 与不同的具体化类型。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#0c4146"/><stop offset="1" stop-color="#061621"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#d3fff6"/><stop offset=".45" stop-color="#31f3cc"/><stop offset="1" stop-color="#6db9ff"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#31f3cc" stop-opacity=".8"/><stop offset="1" stop-color="#6db9ff" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<circle cx="180" cy="90" r="0" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="180" cy="90" r="22" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="180" cy="90" r="44" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="180" cy="90" r="66" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="180" cy="90" r="88" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="180" cy="90" r="110" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="180" cy="90" r="132" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="180" cy="90" r="154" fill="none" stroke="#31f3cc" stroke-width="1" opacity="0.105"/>
+<circle cx="0.1" cy="127.5" r="1.1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="140.8" cy="30.8" r="0.6" fill="#31f3cc" opacity="0.4"/>
+<circle cx="143.7" cy="112" r="1.2" fill="#d3fff6" opacity="0.4"/>
+<circle cx="241" cy="100.5" r="1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="136.5" cy="137.4" r="1.3" fill="#d3fff6" opacity="0.4"/>
+<circle cx="5.3" cy="41.2" r="0.9" fill="#31f3cc" opacity="0.4"/>
+<circle cx="199.5" cy="73.6" r="0.8" fill="#d3fff6" opacity="0.4"/>
+<circle cx="9.1" cy="6.8" r="1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="55.6" cy="157.2" r="1.3" fill="#d3fff6" opacity="0.4"/>
+<circle cx="126" cy="38.9" r="1.4" fill="#31f3cc" opacity="0.4"/>
+<circle cx="153.5" cy="157" r="0.9" fill="#d3fff6" opacity="0.4"/>
+<circle cx="151.4" cy="97.2" r="1.4" fill="#31f3cc" opacity="0.4"/>
+<circle cx="95.2" cy="103.8" r="1.1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="227.6" cy="107.8" r="0.5" fill="#31f3cc" opacity="0.4"/>
+<circle cx="308" cy="75.8" r="0.7" fill="#d3fff6" opacity="0.4"/>
+<circle cx="254.5" cy="38.4" r="0.6" fill="#31f3cc" opacity="0.4"/>
+<circle cx="327" cy="46.3" r="0.5" fill="#d3fff6" opacity="0.4"/>
+<circle cx="131.2" cy="22.8" r="0.4" fill="#31f3cc" opacity="0.4"/>
+<circle cx="116.1" cy="88.5" r="1.5" fill="#d3fff6" opacity="0.4"/>
+<circle cx="281" cy="66.5" r="0.5" fill="#31f3cc" opacity="0.4"/>
+<circle cx="49.4" cy="131.5" r="0.8" fill="#d3fff6" opacity="0.4"/>
+<circle cx="97.4" cy="57.4" r="0.7" fill="#31f3cc" opacity="0.4"/>
+<g id="illustration">
+<g transform="translate(180 90) rotate(-11) scale(1)" opacity="1">
+<ellipse cx="0" cy="0" rx="137" ry="53" fill="none" stroke="#31f3cc" stroke-width="1.5" opacity="0.7"/>
+<circle cx="137" cy="0" r="6.9" fill="#31f3cc" opacity="0.1"/>
+<circle cx="137" cy="0" r="4.5" fill="#31f3cc" opacity="0.2"/>
+<circle cx="137" cy="0" r="3" fill="#31f3cc"/>
+<circle cx="137" cy="0" r="1.5" fill="#d3fff6"/>
+</g>
+<g transform="translate(180 90) rotate(19) scale(1)" opacity="1">
+<ellipse cx="0" cy="0" rx="125" ry="54" fill="none" stroke="#6db9ff" stroke-width="1.5" opacity="0.7"/>
+<circle cx="125" cy="0" r="6.9" fill="#6db9ff" opacity="0.1"/>
+<circle cx="125" cy="0" r="4.5" fill="#6db9ff" opacity="0.2"/>
+<circle cx="125" cy="0" r="3" fill="#6db9ff"/>
+<circle cx="125" cy="0" r="1.5" fill="#d3fff6"/>
+</g>
+<text x="180" y="112" text-anchor="middle" font-size="76" font-weight="700" fill="url(#g)">&lt;T&gt;</text>
+<rect x="52" y="40" width="50" height="26" rx="6" fill="#061621" stroke="#6db9ff" stroke-width="2"/>
+<text x="77" y="58.2" text-anchor="middle" font-size="15.079999999999998" font-weight="700" fill="#6db9ff">int</text>
+<rect x="239" y="116" width="72" height="26" rx="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<text x="275" y="134.2" text-anchor="middle" font-size="15.079999999999998" font-weight="700" fill="#31f3cc">float</text>
+<g transform="translate(268 43) rotate(0) scale(1.1)" opacity="1">
+<path d="M0-10 Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#d3fff6"/>
+</g>
+<g transform="translate(98 126) rotate(0) scale(0.7)" opacity="1">
+<path d="M0-10 Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#d3fff6"/>
+</g>
+</g>
+</svg>

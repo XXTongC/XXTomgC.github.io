@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>Dijkstra 求最短路（正权边）</title>
+<desc>在正权图上找到从 S 到 T 的最低代价路径。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#653124"/><stop offset="1" stop-color="#211321"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#fff7d6"/><stop offset=".45" stop-color="#ffba54"/><stop offset="1" stop-color="#ff725c"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#ffba54" stop-opacity=".8"/><stop offset="1" stop-color="#ff725c" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-8 135 Q90 60 176 135T370 135" fill="none" stroke="#ffba54" stroke-width="1" opacity="0.22"/>
+<path d="M-8 141 Q90 69 176 139T370 138" fill="none" stroke="#ff725c" stroke-width="1" opacity="0.22"/>
+<path d="M-8 147 Q90 78 176 143T370 141" fill="none" stroke="#ffba54" stroke-width="1" opacity="0.22"/>
+<path d="M-8 153 Q90 87 176 147T370 144" fill="none" stroke="#ff725c" stroke-width="1" opacity="0.22"/>
+<path d="M-8 159 Q90 96 176 151T370 147" fill="none" stroke="#ffba54" stroke-width="1" opacity="0.22"/>
+<path d="M-8 165 Q90 105 176 155T370 150" fill="none" stroke="#ff725c" stroke-width="1" opacity="0.22"/>
+<path d="M-8 171 Q90 114 176 159T370 153" fill="none" stroke="#ffba54" stroke-width="1" opacity="0.22"/>
+<path d="M-8 177 Q90 123 176 163T370 156" fill="none" stroke="#ff725c" stroke-width="1" opacity="0.22"/>
+<path d="M-8 183 Q90 132 176 167T370 159" fill="none" stroke="#ffba54" stroke-width="1" opacity="0.22"/>
+<path d="M-8 189 Q90 141 176 171T370 162" fill="none" stroke="#ff725c" stroke-width="1" opacity="0.22"/>
+<circle cx="0.1" cy="32.8" r="1.1" fill="#fff7d6" opacity="0.4"/>
+<circle cx="200.4" cy="7.2" r="0.8" fill="#ffba54" opacity="0.4"/>
+<circle cx="76" cy="163.2" r="1.6" fill="#fff7d6" opacity="0.4"/>
+<circle cx="335" cy="4.4" r="0.9" fill="#ffba54" opacity="0.4"/>
+<circle cx="19.9" cy="112.5" r="1.1" fill="#fff7d6" opacity="0.4"/>
+<circle cx="322.5" cy="97.9" r="0.9" fill="#ffba54" opacity="0.4"/>
+<circle cx="7.4" cy="25.5" r="1.2" fill="#fff7d6" opacity="0.4"/>
+<circle cx="100.2" cy="122.7" r="1.3" fill="#ffba54" opacity="0.4"/>
+<circle cx="277.1" cy="137.8" r="0.8" fill="#fff7d6" opacity="0.4"/>
+<circle cx="264.3" cy="99.4" r="1.6" fill="#ffba54" opacity="0.4"/>
+<circle cx="282.6" cy="148.2" r="0.8" fill="#fff7d6" opacity="0.4"/>
+<circle cx="83.1" cy="107.3" r="1" fill="#ffba54" opacity="0.4"/>
+<circle cx="264.2" cy="99.2" r="1.2" fill="#fff7d6" opacity="0.4"/>
+<circle cx="61.5" cy="109.9" r="0.6" fill="#ffba54" opacity="0.4"/>
+<circle cx="347.4" cy="73.4" r="1.2" fill="#fff7d6" opacity="0.4"/>
+<circle cx="149.8" cy="123.6" r="1.2" fill="#ffba54" opacity="0.4"/>
+<circle cx="294.3" cy="92" r="0.4" fill="#fff7d6" opacity="0.4"/>
+<circle cx="163.2" cy="31.6" r="1.6" fill="#ffba54" opacity="0.4"/>
+<circle cx="318.8" cy="148.7" r="1.5" fill="#fff7d6" opacity="0.4"/>
+<circle cx="68.3" cy="131.9" r="1.5" fill="#ffba54" opacity="0.4"/>
+<circle cx="186.7" cy="128.3" r="0.7" fill="#fff7d6" opacity="0.4"/>
+<circle cx="358" cy="67" r="0.7" fill="#ffba54" opacity="0.4"/>
+<g id="illustration">
+<path d="M45 100L118 44" fill="none" stroke="#ffba54" stroke-width="2" opacity="0.75"/>
+<path d="M118 44L114 135" fill="none" stroke="#ffba54" stroke-width="2" opacity="0.75"/>
+<path d="M118 44L197 91" fill="none" stroke="#ffba54" stroke-width="2" opacity="0.75"/>
+<path d="M118 44L250 40" fill="none" stroke="#ffba54" stroke-width="2" opacity="0.75"/>
+<path d="M250 40L305 119" fill="none" stroke="#ffba54" stroke-width="2" opacity="0.75"/>
+<path d="M45 100L114 135L197 91L305 119" fill="none" stroke="#ff725c" stroke-width="5"/>
+<circle cx="118" cy="44" r="12" fill="#ffba54" opacity="0.17"/>
+<circle cx="118" cy="44" r="6" fill="#ffba54"/>
+<circle cx="118" cy="44" r="3" fill="#fff7d6"/>
+<circle cx="114" cy="135" r="12" fill="#ff725c" opacity="0.17"/>
+<circle cx="114" cy="135" r="6" fill="#ff725c"/>
+<circle cx="114" cy="135" r="3" fill="#fff7d6"/>
+<circle cx="197" cy="91" r="12" fill="#ff725c" opacity="0.17"/>
+<circle cx="197" cy="91" r="6" fill="#ff725c"/>
+<circle cx="197" cy="91" r="3" fill="#fff7d6"/>
+<circle cx="250" cy="40" r="12" fill="#ffba54" opacity="0.17"/>
+<circle cx="250" cy="40" r="6" fill="#ffba54"/>
+<circle cx="250" cy="40" r="3" fill="#fff7d6"/>
+<circle cx="45" cy="100" r="23" fill="#ff725c" opacity="0.13"/>
+<circle cx="45" cy="100" r="19" fill="#211321" stroke="#ff725c" stroke-width="2.5"/>
+<text x="45" y="107" text-anchor="middle" font-size="22.419999999999998" font-weight="700" fill="#ff725c">S</text>
+<circle cx="305" cy="119" r="23" fill="#ff725c" opacity="0.13"/>
+<circle cx="305" cy="119" r="19" fill="#211321" stroke="#ff725c" stroke-width="2.5"/>
+<text x="305" y="126" text-anchor="middle" font-size="22.419999999999998" font-weight="700" fill="#ff725c">T</text>
+<text x="70" y="145" text-anchor="middle" font-size="20" font-weight="700" fill="#fff7d6">2</text>
+<text x="153" y="100" text-anchor="middle" font-size="20" font-weight="700" fill="#fff7d6">1</text>
+<text x="251" y="97" text-anchor="middle" font-size="20" font-weight="700" fill="#fff7d6">3</text>
+<text x="77" y="57" text-anchor="middle" font-size="17" font-weight="700" fill="#ffba54">8</text>
+<text x="191" y="33" text-anchor="middle" font-size="17" font-weight="700" fill="#ffba54">7</text>
+<text x="101" y="95" text-anchor="middle" font-size="17" font-weight="700" fill="#ffba54">4</text>
+<text x="171" y="60" text-anchor="middle" font-size="17" font-weight="700" fill="#ffba54">6</text>
+<text x="292" y="72" text-anchor="middle" font-size="17" font-weight="700" fill="#ffba54">2</text>
+</g>
+</svg>

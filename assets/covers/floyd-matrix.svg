@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>Floyd 算法（Floyd-Warshall）</title>
+<desc>经中间点 k 松弛 i 到 j 的距离，同时更新距离矩阵。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#462161"/><stop offset="1" stop-color="#160e2c"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#faeaff"/><stop offset=".45" stop-color="#c69aff"/><stop offset="1" stop-color="#ff84bb"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#c69aff" stop-opacity=".8"/><stop offset="1" stop-color="#ff84bb" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-100 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M-60 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M-20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M60 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M100 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M140 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M180 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M220 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M260 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M300 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M340 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<circle cx="0.1" cy="118.1" r="1" fill="#faeaff" opacity="0.4"/>
+<circle cx="259.9" cy="163.6" r="0.9" fill="#c69aff" opacity="0.4"/>
+<circle cx="8.3" cy="34.4" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="69" cy="88.3" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="263.3" cy="87.6" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="279.8" cy="154.7" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="175.3" cy="157.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="191.2" cy="58.7" r="0.4" fill="#c69aff" opacity="0.4"/>
+<circle cx="138.7" cy="118.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="42.7" cy="159.8" r="0.6" fill="#c69aff" opacity="0.4"/>
+<circle cx="51.8" cy="139.4" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="14.8" cy="117.3" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="73.2" cy="94.6" r="1.2" fill="#faeaff" opacity="0.4"/>
+<circle cx="255.4" cy="112.1" r="0.7" fill="#c69aff" opacity="0.4"/>
+<circle cx="26.8" cy="71" r="0.4" fill="#faeaff" opacity="0.4"/>
+<circle cx="45.2" cy="28.9" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="261.6" cy="137.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="195.3" cy="40.4" r="1.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="161.4" cy="28.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="215.7" cy="17.3" r="1.2" fill="#c69aff" opacity="0.4"/>
+<circle cx="324" cy="125" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="258.6" cy="76.6" r="0.7" fill="#c69aff" opacity="0.4"/>
+<g id="illustration">
+<path d="M57 129L178 129" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.6"/>
+<path d="M57 129L118 50L178 129" fill="none" stroke="#ff84bb" stroke-width="4"/>
+<circle cx="57" cy="129" r="20" fill="#c69aff" opacity="0.13"/>
+<circle cx="57" cy="129" r="16" fill="#160e2c" stroke="#c69aff" stroke-width="2.5"/>
+<text x="57" y="134.9" text-anchor="middle" font-size="18.88" font-weight="700" fill="#c69aff">i</text>
+<circle cx="118" cy="50" r="20" fill="#ff84bb" opacity="0.13"/>
+<circle cx="118" cy="50" r="16" fill="#160e2c" stroke="#ff84bb" stroke-width="2.5"/>
+<text x="118" y="55.9" text-anchor="middle" font-size="18.88" font-weight="700" fill="#ff84bb">k</text>
+<circle cx="178" cy="129" r="20" fill="#c69aff" opacity="0.13"/>
+<circle cx="178" cy="129" r="16" fill="#160e2c" stroke="#c69aff" stroke-width="2.5"/>
+<text x="178" y="134.9" text-anchor="middle" font-size="18.88" font-weight="700" fill="#c69aff">j</text>
+<rect x="222" y="43" width="28" height="28" rx="4" fill="url(#f)" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="254" y="43" width="28" height="28" rx="4" fill="url(#f)" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="286" y="43" width="28" height="28" rx="4" fill="url(#g)" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="222" y="75" width="28" height="28" rx="4" fill="#160e2c" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="254" y="75" width="28" height="28" rx="4" fill="#160e2c" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="286" y="75" width="28" height="28" rx="4" fill="url(#f)" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="222" y="107" width="28" height="28" rx="4" fill="#160e2c" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="254" y="107" width="28" height="28" rx="4" fill="#160e2c" stroke="#c69aff" stroke-width="1.4"/>
+<rect x="286" y="107" width="28" height="28" rx="4" fill="url(#f)" stroke="#c69aff" stroke-width="1.4"/>
+</g>
+</svg>

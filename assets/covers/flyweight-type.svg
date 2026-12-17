@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>享元模式</title>
+<desc>多个文本位置引用同一份共享的字符和样式。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#462161"/><stop offset="1" stop-color="#160e2c"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#faeaff"/><stop offset=".45" stop-color="#c69aff"/><stop offset="1" stop-color="#ff84bb"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#c69aff" stop-opacity=".8"/><stop offset="1" stop-color="#ff84bb" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-100 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M-60 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M-20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M60 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M100 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M140 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M180 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M220 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M260 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M300 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M340 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<circle cx="0.1" cy="118.1" r="1" fill="#faeaff" opacity="0.4"/>
+<circle cx="259.9" cy="163.6" r="0.9" fill="#c69aff" opacity="0.4"/>
+<circle cx="8.3" cy="34.4" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="69" cy="88.3" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="263.3" cy="87.6" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="279.8" cy="154.7" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="175.3" cy="157.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="191.2" cy="58.7" r="0.4" fill="#c69aff" opacity="0.4"/>
+<circle cx="138.7" cy="118.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="42.7" cy="159.8" r="0.6" fill="#c69aff" opacity="0.4"/>
+<circle cx="51.8" cy="139.4" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="14.8" cy="117.3" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="73.2" cy="94.6" r="1.2" fill="#faeaff" opacity="0.4"/>
+<circle cx="255.4" cy="112.1" r="0.7" fill="#c69aff" opacity="0.4"/>
+<circle cx="26.8" cy="71" r="0.4" fill="#faeaff" opacity="0.4"/>
+<circle cx="45.2" cy="28.9" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="261.6" cy="137.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="195.3" cy="40.4" r="1.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="161.4" cy="28.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="215.7" cy="17.3" r="1.2" fill="#c69aff" opacity="0.4"/>
+<circle cx="324" cy="125" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="258.6" cy="76.6" r="0.7" fill="#c69aff" opacity="0.4"/>
+<g id="illustration">
+<path d="M180 76V86Q180 99 58 111V126" fill="none" stroke="#ff84bb" stroke-width="2.4" opacity="0.85"/>
+<rect x="37" y="113" width="42" height="42" rx="7" fill="#160e2c" stroke="#ff84bb" stroke-width="1.8"/>
+<text x="58" y="146" text-anchor="middle" font-size="33" font-weight="700" fill="#ff84bb">A</text>
+<path d="M180 76V86Q180 99 119 111V126" fill="none" stroke="#c69aff" stroke-width="2.4" opacity="0.85"/>
+<rect x="98" y="113" width="42" height="42" rx="7" fill="#160e2c" stroke="#c69aff" stroke-width="1.8"/>
+<text x="119" y="146" text-anchor="middle" font-size="33" font-weight="700" fill="#c69aff">A</text>
+<path d="M180 76V86Q180 99 180 111V126" fill="none" stroke="#ff84bb" stroke-width="2.4" opacity="0.85"/>
+<rect x="159" y="113" width="42" height="42" rx="7" fill="#160e2c" stroke="#ff84bb" stroke-width="1.8"/>
+<text x="180" y="146" text-anchor="middle" font-size="33" font-weight="700" fill="#ff84bb">A</text>
+<path d="M180 76V86Q180 99 241 111V126" fill="none" stroke="#c69aff" stroke-width="2.4" opacity="0.85"/>
+<rect x="220" y="113" width="42" height="42" rx="7" fill="#160e2c" stroke="#c69aff" stroke-width="1.8"/>
+<text x="241" y="146" text-anchor="middle" font-size="33" font-weight="700" fill="#c69aff">A</text>
+<path d="M180 76V86Q180 99 302 111V126" fill="none" stroke="#ff84bb" stroke-width="2.4" opacity="0.85"/>
+<rect x="281" y="113" width="42" height="42" rx="7" fill="#160e2c" stroke="#ff84bb" stroke-width="1.8"/>
+<text x="302" y="146" text-anchor="middle" font-size="33" font-weight="700" fill="#ff84bb">A</text>
+<circle cx="180" cy="56" r="52" fill="#c69aff" opacity="0.12"/>
+<rect x="134" y="17" width="92" height="74" rx="14" fill="#160e2c" stroke="#c69aff" stroke-width="2.5"/>
+<text x="180" y="76" text-anchor="middle" font-size="70" font-weight="800" fill="url(#g)">A</text>
+<path d="M65 40L111 40" fill="0.6" stroke="#ff84bb" stroke-width="3"/>
+<path d="M248 40L296 40" fill="0.6" stroke="#c69aff" stroke-width="3"/>
+<path d="M73 51L111 51" fill="0.6" stroke="#ff84bb" stroke-width="3"/>
+<path d="M248 51L288 51" fill="0.6" stroke="#c69aff" stroke-width="3"/>
+<path d="M81 62L111 62" fill="0.6" stroke="#ff84bb" stroke-width="3"/>
+<path d="M248 62L280 62" fill="0.6" stroke="#c69aff" stroke-width="3"/>
+<g transform="translate(227 21) rotate(0) scale(1)" opacity="1">
+<path d="M0-10 Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#faeaff"/>
+</g>
+<g transform="translate(121 80) rotate(0) scale(0.7)" opacity="1">
+<path d="M0-10 Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#faeaff"/>
+</g>
+</g>
+</svg>

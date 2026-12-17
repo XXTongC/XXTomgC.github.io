@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>依赖背包问题（Dependent Knapsack Problem）</title>
+<desc>有依赖的背包，选择子物品必须先选中父物品。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#462161"/><stop offset="1" stop-color="#160e2c"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#faeaff"/><stop offset=".45" stop-color="#c69aff"/><stop offset="1" stop-color="#ff84bb"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#c69aff" stop-opacity=".8"/><stop offset="1" stop-color="#ff84bb" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-100 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M-60 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M-20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M20 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M60 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M100 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M140 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M180 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M220 180l130-180" fill="none" stroke="#c69aff" stroke-width="12" opacity="0.055"/>
+<path d="M260 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M300 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<path d="M340 180l130-180" fill="none" stroke="#c69aff" stroke-width="1" opacity="0.055"/>
+<circle cx="0.1" cy="118.1" r="1" fill="#faeaff" opacity="0.4"/>
+<circle cx="259.9" cy="163.6" r="0.9" fill="#c69aff" opacity="0.4"/>
+<circle cx="8.3" cy="34.4" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="69" cy="88.3" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="263.3" cy="87.6" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="279.8" cy="154.7" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="175.3" cy="157.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="191.2" cy="58.7" r="0.4" fill="#c69aff" opacity="0.4"/>
+<circle cx="138.7" cy="118.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="42.7" cy="159.8" r="0.6" fill="#c69aff" opacity="0.4"/>
+<circle cx="51.8" cy="139.4" r="0.8" fill="#faeaff" opacity="0.4"/>
+<circle cx="14.8" cy="117.3" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="73.2" cy="94.6" r="1.2" fill="#faeaff" opacity="0.4"/>
+<circle cx="255.4" cy="112.1" r="0.7" fill="#c69aff" opacity="0.4"/>
+<circle cx="26.8" cy="71" r="0.4" fill="#faeaff" opacity="0.4"/>
+<circle cx="45.2" cy="28.9" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="261.6" cy="137.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="195.3" cy="40.4" r="1.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="161.4" cy="28.8" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="215.7" cy="17.3" r="1.2" fill="#c69aff" opacity="0.4"/>
+<circle cx="324" cy="125" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="258.6" cy="76.6" r="0.7" fill="#c69aff" opacity="0.4"/>
+<g id="illustration">
+<g transform="translate(275 94) rotate(0) scale(1)">
+<path d="M-15-35V-43Q-13-56 0-56Q13-56 15-43V-35" fill="none" stroke="#faeaff" stroke-width="4"/>
+<rect x="-42" y="-38" width="84" height="91" rx="22" fill="url(#f)" stroke="#faeaff" stroke-width="2.6"/>
+<rect x="-49" y="9" width="14" height="32" rx="6" fill="#462161" stroke="#c69aff" stroke-width="2"/>
+<rect x="35" y="9" width="14" height="32" rx="6" fill="#462161" stroke="#c69aff" stroke-width="2"/>
+<rect x="-32" y="6" width="64" height="39" rx="9" fill="#160e2c" stroke="#c69aff" stroke-width="2"/>
+<path d="M-31 16H31M-23 16V24" fill="none" stroke="#faeaff" stroke-width="2.8"/>
+<rect x="-10" y="-24" width="20" height="16" rx="4" fill="url(#g)"/>
+</g>
+<path d="M173 90L207 90" fill="none" stroke="#faeaff" stroke-width="3"/>
+<g transform="translate(207 90) rotate(0) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#faeaff" stroke-width="3"/>
+</g>
+<path d="M74 128L119 48 164 128" fill="none" stroke="#c69aff" stroke-width="3"/>
+<rect x="95" y="26" width="48" height="43" rx="8" fill="url(#f)" stroke="#faeaff" stroke-width="2"/>
+<path d="M109 47v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#faeaff" stroke-width="3"/>
+<rect x="104" y="45" width="30" height="19" rx="4" fill="#ff84bb"/>
+<g transform="translate(74 128) rotate(0) scale(1.1)">
+<path d="M-18-5L-10-15H10L18-5L0 16Z" fill="url(#g)" stroke="#faeaff" stroke-width="1.7"/>
+<path d="M-18-5H18M-8-5L0 16L8-5" fill="none" stroke="#160e2c" stroke-width="1.25"/>
+</g>
+<g transform="translate(164 128) rotate(0) scale(1.1)">
+<path d="M-18-5L-10-15H10L18-5L0 16Z" fill="#ff84bb" stroke="#faeaff" stroke-width="1.7"/>
+<path d="M-18-5H18M-8-5L0 16L8-5" fill="none" stroke="#160e2c" stroke-width="1.25"/>
+</g>
+</g>
+</svg>

@@ -25,7 +25,7 @@ layout: default
     {% assign summary = site.data.summaries[note.title] | default: note.description | default: note.excerpt %}
     <article data-topic="{{ topic }}">
       <a class="entry" href="{{ note.url | prepend: site.baseurl }}">
-        <img width="180" height="108" alt="" loading="lazy" src="{{ '/assets/covers/' | relative_url }}{% include cover.html note=note topic=topic group=group %}.svg">
+        {% include cover.html note=note %}
         <div class="info">
           <div class="meta">
             <span>{{ topic }}{% if note.collection == 'algorithm' %} / {{ site.data.algorithm_categories[group] | default: group }}{% endif %}</span>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>蓝桥杯专项训练 第一章 递归与递推：练习题</title>
+<desc>练习题按升序枚举组合，从四个数字里选两个。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#124049"/><stop offset="1" stop-color="#061a24"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#edffee"/><stop offset=".45" stop-color="#7bebb2"/><stop offset="1" stop-color="#cff65e"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#7bebb2" stop-opacity=".8"/><stop offset="1" stop-color="#cff65e" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<ellipse cx="180" cy="90" rx="85" ry="44" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="115" ry="57" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="145" ry="70" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="175" ry="83" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="205" ry="96" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="235" ry="109" fill="none" stroke="#cff65e" stroke-width="1" opacity="0.13"/>
+<circle cx="0.1" cy="80.2" r="0.4" fill="#edffee" opacity="0.4"/>
+<circle cx="170.6" cy="19" r="1.3" fill="#7bebb2" opacity="0.4"/>
+<circle cx="109.9" cy="47.6" r="0.8" fill="#edffee" opacity="0.4"/>
+<circle cx="288" cy="142.5" r="1" fill="#7bebb2" opacity="0.4"/>
+<circle cx="258.2" cy="124.9" r="1.2" fill="#edffee" opacity="0.4"/>
+<circle cx="343.9" cy="159.5" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="283.5" cy="49.5" r="1" fill="#edffee" opacity="0.4"/>
+<circle cx="234.7" cy="154.8" r="1.2" fill="#7bebb2" opacity="0.4"/>
+<circle cx="166.4" cy="147.5" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="15.1" cy="69.1" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="218.1" cy="62.6" r="1.5" fill="#edffee" opacity="0.4"/>
+<circle cx="117.3" cy="12.2" r="0.5" fill="#7bebb2" opacity="0.4"/>
+<circle cx="359.7" cy="11.5" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="324.6" cy="18.9" r="0.6" fill="#7bebb2" opacity="0.4"/>
+<circle cx="147.7" cy="164.6" r="1.6" fill="#edffee" opacity="0.4"/>
+<circle cx="202.2" cy="171" r="0.9" fill="#7bebb2" opacity="0.4"/>
+<circle cx="130.6" cy="69.1" r="1.1" fill="#edffee" opacity="0.4"/>
+<circle cx="147.2" cy="117.2" r="1" fill="#7bebb2" opacity="0.4"/>
+<circle cx="217.4" cy="28.6" r="1.5" fill="#edffee" opacity="0.4"/>
+<circle cx="354.7" cy="99.2" r="1.7" fill="#7bebb2" opacity="0.4"/>
+<circle cx="118.1" cy="129.9" r="0.8" fill="#edffee" opacity="0.4"/>
+<circle cx="227.7" cy="62.2" r="0.7" fill="#7bebb2" opacity="0.4"/>
+<g id="illustration">
+<rect x="89.8" y="15.3" width="40.4" height="41.4" rx="4" fill="url(#g)" stroke="#edffee" stroke-width="1.2"/>
+<text x="110" y="44.5" text-anchor="middle" font-size="25.380000000000003" font-weight="700" fill="#061a24">1</text>
+<rect x="136.8" y="15.3" width="40.4" height="41.4" rx="4" fill="url(#g)" stroke="#edffee" stroke-width="1.2"/>
+<text x="157" y="44.5" text-anchor="middle" font-size="25.380000000000003" font-weight="700" fill="#061a24">2</text>
+<rect x="183.8" y="15.3" width="40.4" height="41.4" rx="4" fill="#124049" stroke="#7bebb2" stroke-width="1.2" opacity="0.8"/>
+<text x="204" y="44.5" text-anchor="middle" font-size="25.380000000000003" font-weight="700" fill="#edffee">3</text>
+<rect x="230.8" y="15.3" width="40.4" height="41.4" rx="4" fill="#124049" stroke="#7bebb2" stroke-width="1.2" opacity="0.8"/>
+<text x="251" y="44.5" text-anchor="middle" font-size="25.380000000000003" font-weight="700" fill="#edffee">4</text>
+<path d="M180 64L55 112" fill="none" stroke="#7bebb2" stroke-width="1.7" opacity="0.8"/>
+<rect x="35" y="115.5" width="40" height="35" rx="6" fill="#061a24" stroke="#7bebb2" stroke-width="2"/>
+<text x="55" y="139.7" text-anchor="middle" font-size="20.299999999999997" font-weight="700" fill="#7bebb2">12</text>
+<path d="M180 64L105 112" fill="none" stroke="#7bebb2" stroke-width="1.7" opacity="0.8"/>
+<rect x="85" y="115.5" width="40" height="35" rx="6" fill="#061a24" stroke="#cff65e" stroke-width="2"/>
+<text x="105" y="139.7" text-anchor="middle" font-size="20.299999999999997" font-weight="700" fill="#cff65e">13</text>
+<path d="M180 64L155 112" fill="none" stroke="#7bebb2" stroke-width="1.7" opacity="0.8"/>
+<rect x="135" y="115.5" width="40" height="35" rx="6" fill="#061a24" stroke="#cff65e" stroke-width="2"/>
+<text x="155" y="139.7" text-anchor="middle" font-size="20.299999999999997" font-weight="700" fill="#cff65e">14</text>
+<path d="M180 64L205 112" fill="none" stroke="#7bebb2" stroke-width="1.7" opacity="0.8"/>
+<rect x="185" y="115.5" width="40" height="35" rx="6" fill="#061a24" stroke="#cff65e" stroke-width="2"/>
+<text x="205" y="139.7" text-anchor="middle" font-size="20.299999999999997" font-weight="700" fill="#cff65e">23</text>
+<path d="M180 64L255 112" fill="none" stroke="#7bebb2" stroke-width="1.7" opacity="0.8"/>
+<rect x="235" y="115.5" width="40" height="35" rx="6" fill="#061a24" stroke="#cff65e" stroke-width="2"/>
+<text x="255" y="139.7" text-anchor="middle" font-size="20.299999999999997" font-weight="700" fill="#cff65e">24</text>
+<path d="M180 64L305 112" fill="none" stroke="#7bebb2" stroke-width="1.7" opacity="0.8"/>
+<rect x="285" y="115.5" width="40" height="35" rx="6" fill="#061a24" stroke="#cff65e" stroke-width="2"/>
+<text x="305" y="139.7" text-anchor="middle" font-size="20.299999999999997" font-weight="700" fill="#cff65e">34</text>
+</g>
+</svg>

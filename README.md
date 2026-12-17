@@ -59,6 +59,10 @@ bundle exec jekyll build
 
 搜索框支持 Ctrl / Cmd + K，按空格分词匹配标题、分类和标签。索引只在打开搜索框时请求。文章链接直接拼接 `site.baseurl` 与 Jekyll 的文档路径，以保留文件名中的全角括号。
 
+### 文章封面
+
+已有文章的封面按标题在 `_data/covers.yml` 中绑定，列表排序和分类变化不会影响配图。改标题时同步更新映射与 SVG 的 `<title>`。新文章也可以在 front matter 里直接指定 `cover: /assets/covers/my-note.svg`，优先于标题映射。建议使用 2:1 的横图，主体在手机缩略图上也应清晰可辨。未配图时首页显示文字占位，发布前检查会提醒补图。
+
 ## 检查改版
 
 构建后执行 `python scripts/check-site.py`，检查首页、搜索索引、归档及专题的文章链接。要验证交互，可在一个终端执行 `python -m http.server 4107 --bind 127.0.0.1 --directory _site`，在另一个能加载 Playwright 的 Node 环境执行 `node scripts/ui-test.cjs`。默认使用 Chromium，可用环境变量 `BROWSER_CHANNEL=msedge` 指定 Edge。

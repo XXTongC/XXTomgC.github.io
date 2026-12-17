@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>牛客多校暑期集训 训练赛二</title>
+<desc>训练赛二 B 题，分别求不同子图的生成树。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#462161"/><stop offset="1" stop-color="#160e2c"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#faeaff"/><stop offset=".45" stop-color="#c69aff"/><stop offset="1" stop-color="#ff84bb"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#c69aff" stop-opacity=".8"/><stop offset="1" stop-color="#ff84bb" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<ellipse cx="180" cy="90" rx="85" ry="44" fill="none" stroke="#ff84bb" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="115" ry="57" fill="none" stroke="#ff84bb" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="145" ry="70" fill="none" stroke="#ff84bb" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="175" ry="83" fill="none" stroke="#ff84bb" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="205" ry="96" fill="none" stroke="#ff84bb" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="235" ry="109" fill="none" stroke="#ff84bb" stroke-width="1" opacity="0.13"/>
+<circle cx="0.2" cy="37.4" r="1.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="38" cy="52.9" r="0.8" fill="#c69aff" opacity="0.4"/>
+<circle cx="105.5" cy="93.7" r="1.1" fill="#faeaff" opacity="0.4"/>
+<circle cx="154.3" cy="152.1" r="0.9" fill="#c69aff" opacity="0.4"/>
+<circle cx="60.3" cy="75.6" r="1.4" fill="#faeaff" opacity="0.4"/>
+<circle cx="28.4" cy="176.5" r="1.1" fill="#c69aff" opacity="0.4"/>
+<circle cx="302.1" cy="122.2" r="0.7" fill="#faeaff" opacity="0.4"/>
+<circle cx="26.7" cy="41.1" r="0.6" fill="#c69aff" opacity="0.4"/>
+<circle cx="83.4" cy="159.3" r="1" fill="#faeaff" opacity="0.4"/>
+<circle cx="278.8" cy="21.6" r="0.5" fill="#c69aff" opacity="0.4"/>
+<circle cx="260.1" cy="63.7" r="0.9" fill="#faeaff" opacity="0.4"/>
+<circle cx="116.1" cy="94.6" r="1.7" fill="#c69aff" opacity="0.4"/>
+<circle cx="102.5" cy="170.8" r="0.9" fill="#faeaff" opacity="0.4"/>
+<circle cx="206.5" cy="52.7" r="1.4" fill="#c69aff" opacity="0.4"/>
+<circle cx="211" cy="132.3" r="1.2" fill="#faeaff" opacity="0.4"/>
+<circle cx="31.7" cy="38.6" r="1.6" fill="#c69aff" opacity="0.4"/>
+<circle cx="32.3" cy="98.8" r="1.3" fill="#faeaff" opacity="0.4"/>
+<circle cx="158.8" cy="116" r="0.7" fill="#c69aff" opacity="0.4"/>
+<circle cx="53.5" cy="118" r="0.5" fill="#faeaff" opacity="0.4"/>
+<circle cx="300.9" cy="116" r="0.7" fill="#c69aff" opacity="0.4"/>
+<circle cx="117.3" cy="57" r="0.6" fill="#faeaff" opacity="0.4"/>
+<circle cx="119.6" cy="11.7" r="1.2" fill="#c69aff" opacity="0.4"/>
+<g id="illustration">
+<ellipse cx="108" cy="89" rx="86" ry="71" fill="none" stroke="#c69aff" stroke-width="1.6" opacity="0.78"/>
+<ellipse cx="245" cy="90" rx="86" ry="71" fill="none" stroke="#ff84bb" stroke-width="1.6" opacity="0.8"/>
+<path d="M53 75L116 42" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.4"/>
+<path d="M116 42L105 129" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.4"/>
+<path d="M105 129L176 91" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.4"/>
+<path d="M176 91L252 47" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.4"/>
+<path d="M252 47L305 107" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.4"/>
+<path d="M305 107L228 138" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.4"/>
+<path d="M176 91L228 138" fill="none" stroke="#faeaff" stroke-width="1.5" opacity="0.4"/>
+<path d="M53 75L105 129L116 42L176 91" fill="none" stroke="#c69aff" stroke-width="4"/>
+<path d="M252 47L176 91L228 138L305 107" fill="none" stroke="#ff84bb" stroke-width="4"/>
+<circle cx="53" cy="75" r="13.8" fill="#c69aff" opacity="0.1"/>
+<circle cx="53" cy="75" r="9" fill="#c69aff" opacity="0.2"/>
+<circle cx="53" cy="75" r="6" fill="#c69aff"/>
+<circle cx="53" cy="75" r="3" fill="#faeaff"/>
+<circle cx="116" cy="42" r="13.8" fill="#c69aff" opacity="0.1"/>
+<circle cx="116" cy="42" r="9" fill="#c69aff" opacity="0.2"/>
+<circle cx="116" cy="42" r="6" fill="#c69aff"/>
+<circle cx="116" cy="42" r="3" fill="#faeaff"/>
+<circle cx="105" cy="129" r="13.8" fill="#c69aff" opacity="0.1"/>
+<circle cx="105" cy="129" r="9" fill="#c69aff" opacity="0.2"/>
+<circle cx="105" cy="129" r="6" fill="#c69aff"/>
+<circle cx="105" cy="129" r="3" fill="#faeaff"/>
+<circle cx="176" cy="91" r="13.8" fill="#c69aff" opacity="0.1"/>
+<circle cx="176" cy="91" r="9" fill="#c69aff" opacity="0.2"/>
+<circle cx="176" cy="91" r="6" fill="#c69aff"/>
+<circle cx="176" cy="91" r="3" fill="#faeaff"/>
+<circle cx="252" cy="47" r="13.8" fill="#ff84bb" opacity="0.1"/>
+<circle cx="252" cy="47" r="9" fill="#ff84bb" opacity="0.2"/>
+<circle cx="252" cy="47" r="6" fill="#ff84bb"/>
+<circle cx="252" cy="47" r="3" fill="#faeaff"/>
+<circle cx="305" cy="107" r="13.8" fill="#ff84bb" opacity="0.1"/>
+<circle cx="305" cy="107" r="9" fill="#ff84bb" opacity="0.2"/>
+<circle cx="305" cy="107" r="6" fill="#ff84bb"/>
+<circle cx="305" cy="107" r="3" fill="#faeaff"/>
+<circle cx="228" cy="138" r="13.8" fill="#ff84bb" opacity="0.1"/>
+<circle cx="228" cy="138" r="9" fill="#ff84bb" opacity="0.2"/>
+<circle cx="228" cy="138" r="6" fill="#ff84bb"/>
+<circle cx="228" cy="138" r="3" fill="#faeaff"/>
+</g>
+</svg>

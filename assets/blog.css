@@ -81,7 +81,8 @@ kbd { font: 12px var(--mono); padding: 3px 5px; border: 1px solid var(--line); b
 .views .icon { width: 18px }
 .entries article { min-width: 0; border-bottom: 1px solid var(--line) }
 .entry { display: flex; align-items: center; gap: 28px; padding-block: 25px }
-.entry img { display: block; width: 180px; height: auto; border-radius: 10px; outline: 1px solid #ffffff13; outline-offset: -1px }
+.entry :is(img, .cover-fallback) { display: block; flex-shrink: 0; width: 196px; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 10px; outline: 1px solid #ffffff13; outline-offset: -1px }
+.entry .cover-fallback { display: grid; place-items: center; text-align: center; padding: 10px; color: var(--accent); background: var(--wash); font-weight: 600; overflow-wrap: anywhere }
 .info { min-width: 0; flex: 1 }
 .meta { flex-wrap: wrap; color: var(--muted); font: 14px var(--mono); gap: 12px }
 .meta span { font: 500 13px/1.6 "Microsoft YaHei", sans-serif; color: var(--accent) }
@@ -92,7 +93,7 @@ kbd { font: 12px var(--mono); padding: 3px 5px; border: 1px solid var(--line); b
 .entry:hover > .icon { color: var(--accent); transform: translate(3px,-3px) }
 .entries.grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 30px }
 .grid .entry { flex-direction: column; align-items: stretch; gap: 18px }
-.grid img { width: 100%; aspect-ratio: 2; object-fit: cover }
+.grid .entry :is(img, .cover-fallback) { width: 100% }
 .grid .entry > .icon { display: none }
 #more { display: block; margin: 34px auto 0; padding: 8px 24px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px }
 .footer { margin-top: 76px; padding-block: 28px; gap: 22px; color: var(--muted); border-top: 1px solid var(--line); font-size: 14px }
@@ -166,8 +167,7 @@ figure { margin: 1em 0 }
   #terrain { left: 38%; width: 78% }
   .toolbar { gap: 18px }
   .entry { gap: 20px }
-  .entry img { width: 150px }
-  .grid img { width: 100% }
+  .entry :is(img, .cover-fallback) { width: 164px }
 }
 @media (max-width: 760px) {
   .bar { height: 64px }
@@ -190,14 +190,13 @@ figure { margin: 1em 0 }
   .filters { order: 3; width: 100%; gap: 2px }
   .filters button { padding: 5px 12px }
   .entry { padding-block: 20px; gap: 15px }
-  .entry img { width: 27%; min-height: 72px; object-fit: cover; border-radius: 7px }
+  .entry :is(img, .cover-fallback) { width: 33%; border-radius: 7px }
   .info h3 { font-size: 18px; margin: 4px 0 }
   .info p { font-size: 13px; -webkit-line-clamp: 1 }
   .meta, .meta span { font-size: 12px; gap: 4px }
   .entry > .icon { display: none }
   .entries.grid { gap: 14px }
   .grid .entry { gap: 10px; padding-block: 12px }
-  .grid .entry img { width: 100% }
   .grid .meta { flex-wrap: wrap; gap: 5px }
   .grid .meta time::before { margin-right: 5px }
   .grid h3 { font-size: 16px }

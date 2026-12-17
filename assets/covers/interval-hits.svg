@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>区间问题（Interval Problems）</title>
+<desc>在数轴上选尽可能少的点，让每个区间至少覆盖一个点。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#0c4146"/><stop offset="1" stop-color="#061621"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#d3fff6"/><stop offset=".45" stop-color="#31f3cc"/><stop offset="1" stop-color="#6db9ff"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#31f3cc" stop-opacity=".8"/><stop offset="1" stop-color="#6db9ff" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<ellipse cx="180" cy="90" rx="85" ry="44" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="115" ry="57" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="145" ry="70" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="175" ry="83" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="205" ry="96" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<ellipse cx="180" cy="90" rx="235" ry="109" fill="none" stroke="#6db9ff" stroke-width="1" opacity="0.13"/>
+<circle cx="0.1" cy="94.4" r="1.4" fill="#d3fff6" opacity="0.4"/>
+<circle cx="94.8" cy="67.7" r="0.7" fill="#31f3cc" opacity="0.4"/>
+<circle cx="351.3" cy="92.2" r="1.1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="92.6" cy="19.3" r="1.5" fill="#31f3cc" opacity="0.4"/>
+<circle cx="324.2" cy="81.4" r="0.7" fill="#d3fff6" opacity="0.4"/>
+<circle cx="89.1" cy="33.9" r="0.8" fill="#31f3cc" opacity="0.4"/>
+<circle cx="37.2" cy="145.3" r="1.1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="304" cy="132.7" r="0.5" fill="#31f3cc" opacity="0.4"/>
+<circle cx="194" cy="23.6" r="1.5" fill="#d3fff6" opacity="0.4"/>
+<circle cx="167.3" cy="85" r="1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="84.1" cy="2.2" r="0.4" fill="#d3fff6" opacity="0.4"/>
+<circle cx="357.7" cy="164.8" r="1.4" fill="#31f3cc" opacity="0.4"/>
+<circle cx="205.5" cy="138.5" r="1.2" fill="#d3fff6" opacity="0.4"/>
+<circle cx="123.9" cy="67.6" r="0.7" fill="#31f3cc" opacity="0.4"/>
+<circle cx="126.6" cy="115.4" r="0.9" fill="#d3fff6" opacity="0.4"/>
+<circle cx="19" cy="95.2" r="0.6" fill="#31f3cc" opacity="0.4"/>
+<circle cx="163.4" cy="59.3" r="0.7" fill="#d3fff6" opacity="0.4"/>
+<circle cx="23.3" cy="177.6" r="1.1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="32.1" cy="178.8" r="1" fill="#d3fff6" opacity="0.4"/>
+<circle cx="252.6" cy="33.6" r="1.1" fill="#31f3cc" opacity="0.4"/>
+<circle cx="358.4" cy="34.2" r="1.3" fill="#d3fff6" opacity="0.4"/>
+<circle cx="143.8" cy="79" r="1.4" fill="#31f3cc" opacity="0.4"/>
+<g id="illustration">
+<path d="M43 39L123 39" fill="none" stroke="#31f3cc" stroke-width="5"/>
+<circle cx="43" cy="39" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<circle cx="123" cy="39" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<path d="M94 69L184 69" fill="none" stroke="#31f3cc" stroke-width="5"/>
+<circle cx="94" cy="69" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<circle cx="184" cy="69" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<path d="M135 99L274 99" fill="none" stroke="#31f3cc" stroke-width="5"/>
+<circle cx="135" cy="99" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<circle cx="274" cy="99" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<path d="M202 129L311 129" fill="none" stroke="#31f3cc" stroke-width="5"/>
+<circle cx="202" cy="129" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<circle cx="311" cy="129" r="6" fill="#061621" stroke="#31f3cc" stroke-width="2"/>
+<path d="M117 21L117 150" fill="none" stroke="#6db9ff" stroke-width="3"/>
+<circle cx="117" cy="150" r="12" fill="#6db9ff" opacity="0.17"/>
+<circle cx="117" cy="150" r="6" fill="#6db9ff"/>
+<circle cx="117" cy="150" r="3" fill="#d3fff6"/>
+<path d="M258 21L258 150" fill="none" stroke="#6db9ff" stroke-width="3"/>
+<circle cx="258" cy="150" r="12" fill="#6db9ff" opacity="0.17"/>
+<circle cx="258" cy="150" r="6" fill="#6db9ff"/>
+<circle cx="258" cy="150" r="3" fill="#d3fff6"/>
+<path d="M32 150L328 150" fill="none" stroke="#d3fff6" stroke-width="1.5"/>
+</g>
+</svg>

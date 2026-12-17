@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>牛客多校暑期集训 训练赛三</title>
+<desc>训练赛三，受船容量与体力限制的渡河问题。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#113e69"/><stop offset="1" stop-color="#07172f"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#ddf9ff"/><stop offset=".45" stop-color="#51ccff"/><stop offset="1" stop-color="#8781ff"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#51ccff" stop-opacity=".8"/><stop offset="1" stop-color="#8781ff" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-8 135 Q90 60 176 135T370 135" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 141 Q90 69 176 139T370 138" fill="none" stroke="#8781ff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 147 Q90 78 176 143T370 141" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 153 Q90 87 176 147T370 144" fill="none" stroke="#8781ff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 159 Q90 96 176 151T370 147" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 165 Q90 105 176 155T370 150" fill="none" stroke="#8781ff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 171 Q90 114 176 159T370 153" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 177 Q90 123 176 163T370 156" fill="none" stroke="#8781ff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 183 Q90 132 176 167T370 159" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.22"/>
+<path d="M-8 189 Q90 141 176 171T370 162" fill="none" stroke="#8781ff" stroke-width="1" opacity="0.22"/>
+<circle cx="0.2" cy="13.7" r="0.6" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="232.9" cy="137" r="0.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="88.6" cy="151.5" r="1.5" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="177.8" cy="83.1" r="1.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="121.2" cy="69.4" r="1.3" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="197.8" cy="55.7" r="1.1" fill="#51ccff" opacity="0.4"/>
+<circle cx="164" cy="110.2" r="1.4" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="139.4" cy="115.1" r="0.7" fill="#51ccff" opacity="0.4"/>
+<circle cx="138.8" cy="64.5" r="0.8" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="43.3" cy="126.7" r="0.9" fill="#51ccff" opacity="0.4"/>
+<circle cx="292.4" cy="106.5" r="0.5" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="99" cy="142.1" r="1.2" fill="#51ccff" opacity="0.4"/>
+<circle cx="234.7" cy="34.6" r="0.9" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="75" cy="8.2" r="1.4" fill="#51ccff" opacity="0.4"/>
+<circle cx="310.9" cy="176.7" r="1.6" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="5.5" cy="104.9" r="0.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="294.1" cy="20.2" r="1.6" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="346.9" cy="73.2" r="1.7" fill="#51ccff" opacity="0.4"/>
+<circle cx="284.1" cy="88" r="1.1" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="337.8" cy="132.4" r="0.6" fill="#51ccff" opacity="0.4"/>
+<circle cx="151.6" cy="146.2" r="1.2" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="4.8" cy="14.1" r="0.5" fill="#51ccff" opacity="0.4"/>
+<g id="illustration">
+<circle cx="274" cy="53" r="28" fill="#8781ff"/>
+<path d="M0 82L58 33L115 91L204 106L261 76L299 86L360 48V118H0Z" fill="#113e69"/>
+<path d="M0 115q23-11 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#51ccff" stroke-width="2" opacity="0.7"/>
+<path d="M0 128q23-11 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#51ccff" stroke-width="2" opacity="0.7"/>
+<path d="M0 141q23-11 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#51ccff" stroke-width="2" opacity="0.7"/>
+<path d="M0 154q23-11 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#51ccff" stroke-width="2" opacity="0.7"/>
+<path d="M0 167q23-11 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#51ccff" stroke-width="2" opacity="0.7"/>
+<circle cx="133" cy="70" r="11" fill="#ddf9ff"/>
+<rect x="119" y="84" width="28" height="24" rx="11" fill="url(#f)" stroke="#ddf9ff" stroke-width="1.8"/>
+<circle cx="170" cy="70" r="11" fill="#ddf9ff"/>
+<rect x="156" y="84" width="28" height="24" rx="11" fill="url(#f)" stroke="#ddf9ff" stroke-width="1.8"/>
+<circle cx="207" cy="70" r="11" fill="#ddf9ff"/>
+<rect x="193" y="84" width="28" height="24" rx="11" fill="url(#f)" stroke="#ddf9ff" stroke-width="1.8"/>
+<path d="M81 98H269L237 130H114Z" fill="url(#g)" stroke="#ddf9ff" stroke-width="2"/>
+<path d="M179 85l52 56" fill="none" stroke="#8781ff" stroke-width="6"/>
+<g transform="translate(86 54) rotate(0) scale(0.7)" opacity="1">
+<path d="M0-10 Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10" fill="#ddf9ff"/>
+</g>
+</g>
+</svg>

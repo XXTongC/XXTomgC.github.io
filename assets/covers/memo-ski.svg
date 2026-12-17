@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>记忆化搜索（Memoization Search）</title>
+<desc>记忆化搜索滑雪题，沿雪坡从高处滑向低处，复用已经算出的路径长度。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#113e69"/><stop offset="1" stop-color="#07172f"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#ddf9ff"/><stop offset=".45" stop-color="#51ccff"/><stop offset="1" stop-color="#8781ff"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#51ccff" stop-opacity=".8"/><stop offset="1" stop-color="#8781ff" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-100 180l130-180" fill="none" stroke="#51ccff" stroke-width="12" opacity="0.055"/>
+<path d="M-60 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M-20 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M20 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M60 180l130-180" fill="none" stroke="#51ccff" stroke-width="12" opacity="0.055"/>
+<path d="M100 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M140 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M180 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M220 180l130-180" fill="none" stroke="#51ccff" stroke-width="12" opacity="0.055"/>
+<path d="M260 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M300 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M340 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<circle cx="0.1" cy="141.8" r="0.7" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="65" cy="79.5" r="1.2" fill="#51ccff" opacity="0.4"/>
+<circle cx="25.2" cy="156.6" r="1.6" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="45.5" cy="157.3" r="1.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="202.5" cy="93.8" r="0.9" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="110.5" cy="95.5" r="0.8" fill="#51ccff" opacity="0.4"/>
+<circle cx="313.3" cy="169.4" r="0.9" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="78.5" cy="164.7" r="1.6" fill="#51ccff" opacity="0.4"/>
+<circle cx="83.3" cy="33.3" r="0.5" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="278.1" cy="54.7" r="1.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="19.5" cy="96.6" r="1.1" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="31.8" cy="69.8" r="1" fill="#51ccff" opacity="0.4"/>
+<circle cx="301" cy="50.8" r="1.2" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="27" cy="156.5" r="0.7" fill="#51ccff" opacity="0.4"/>
+<circle cx="286.9" cy="26.6" r="1.3" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="71.3" cy="142.5" r="1.6" fill="#51ccff" opacity="0.4"/>
+<circle cx="359.7" cy="36.4" r="1.3" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="7.3" cy="83.2" r="0.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="290.8" cy="58.7" r="0.9" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="178.9" cy="0.9" r="1.3" fill="#51ccff" opacity="0.4"/>
+<circle cx="289.7" cy="35.8" r="1.3" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="13.5" cy="74.2" r="1.4" fill="#51ccff" opacity="0.4"/>
+<g id="illustration">
+<circle cx="261" cy="49" r="30" fill="#ffd58a"/>
+<path d="M0 114L91 25L169 99L211 53L305 125L360 69V180H0Z" fill="url(#f)" stroke="#51ccff" stroke-width="2"/>
+<path d="M48 67L91 25L137 69L112 58L91 72L77 54ZM190 78L211 53L237 83L212 73Z" fill="#ddf9ff"/>
+<path d="M0 69C113 90 163 127 360 160V180H0Z" fill="#07172f" stroke="#ddf9ff" stroke-width="2"/>
+<path d="M99 47C194 90 72 81 164 113S288 130 315 158" fill="none" stroke="#8781ff" stroke-width="4"/>
+<circle cx="99" cy="47" r="8" fill="#8781ff" opacity="0.17"/>
+<circle cx="99" cy="47" r="4" fill="#8781ff"/>
+<circle cx="99" cy="47" r="2" fill="#ddf9ff"/>
+<circle cx="128" cy="80" r="8" fill="#8781ff" opacity="0.17"/>
+<circle cx="128" cy="80" r="4" fill="#8781ff"/>
+<circle cx="128" cy="80" r="2" fill="#ddf9ff"/>
+<circle cx="164" cy="113" r="8" fill="#8781ff" opacity="0.17"/>
+<circle cx="164" cy="113" r="4" fill="#8781ff"/>
+<circle cx="164" cy="113" r="2" fill="#ddf9ff"/>
+<circle cx="315" cy="158" r="8" fill="#8781ff" opacity="0.17"/>
+<circle cx="315" cy="158" r="4" fill="#8781ff"/>
+<circle cx="315" cy="158" r="2" fill="#ddf9ff"/>
+<path d="M99 47V12L130 24L100 31" fill="#8781ff" stroke="#ddf9ff" stroke-width="2"/>
+</g>
+</svg>

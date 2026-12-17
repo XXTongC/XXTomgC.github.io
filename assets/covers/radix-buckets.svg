@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round" font-family="Consolas, monospace">
+<title>基数排序（Radix Sort）</title>
+<desc>以个位为关键字，将数值稳定地分配到对应的桶。</desc>
+<defs>
+<radialGradient id="sky" r=".7"><stop stop-color="#113e69"/><stop offset="1" stop-color="#07172f"/></radialGradient>
+<linearGradient id="g" x2=".85" y2="1"><stop stop-color="#ddf9ff"/><stop offset=".45" stop-color="#51ccff"/><stop offset="1" stop-color="#8781ff"/></linearGradient>
+<linearGradient id="f" x2=".3" y2="1"><stop stop-color="#51ccff" stop-opacity=".8"/><stop offset="1" stop-color="#8781ff" stop-opacity=".1"/></linearGradient>
+</defs>
+<path d="M0 0H360V180H0Z" fill="url(#sky)"/>
+<path d="M-100 180l130-180" fill="none" stroke="#51ccff" stroke-width="12" opacity="0.055"/>
+<path d="M-60 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M-20 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M20 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M60 180l130-180" fill="none" stroke="#51ccff" stroke-width="12" opacity="0.055"/>
+<path d="M100 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M140 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M180 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M220 180l130-180" fill="none" stroke="#51ccff" stroke-width="12" opacity="0.055"/>
+<path d="M260 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M300 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<path d="M340 180l130-180" fill="none" stroke="#51ccff" stroke-width="1" opacity="0.055"/>
+<circle cx="0.1" cy="141.8" r="0.7" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="65" cy="79.5" r="1.2" fill="#51ccff" opacity="0.4"/>
+<circle cx="25.2" cy="156.6" r="1.6" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="45.5" cy="157.3" r="1.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="202.5" cy="93.8" r="0.9" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="110.5" cy="95.5" r="0.8" fill="#51ccff" opacity="0.4"/>
+<circle cx="313.3" cy="169.4" r="0.9" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="78.5" cy="164.7" r="1.6" fill="#51ccff" opacity="0.4"/>
+<circle cx="83.3" cy="33.3" r="0.5" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="278.1" cy="54.7" r="1.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="19.5" cy="96.6" r="1.1" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="31.8" cy="69.8" r="1" fill="#51ccff" opacity="0.4"/>
+<circle cx="301" cy="50.8" r="1.2" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="27" cy="156.5" r="0.7" fill="#51ccff" opacity="0.4"/>
+<circle cx="286.9" cy="26.6" r="1.3" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="71.3" cy="142.5" r="1.6" fill="#51ccff" opacity="0.4"/>
+<circle cx="359.7" cy="36.4" r="1.3" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="7.3" cy="83.2" r="0.5" fill="#51ccff" opacity="0.4"/>
+<circle cx="290.8" cy="58.7" r="0.9" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="178.9" cy="0.9" r="1.3" fill="#51ccff" opacity="0.4"/>
+<circle cx="289.7" cy="35.8" r="1.3" fill="#ddf9ff" opacity="0.4"/>
+<circle cx="13.5" cy="74.2" r="1.4" fill="#51ccff" opacity="0.4"/>
+<g id="illustration">
+<path d="M39 83l5 48h48l5-48" fill="url(#f)" stroke="#ddf9ff" stroke-width="2"/>
+<text x="68" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ddf9ff">10</text>
+<text x="68" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#8781ff">0</text>
+<path d="M68 40L68 79" fill="none" stroke="#51ccff" stroke-width="2"/>
+<g transform="translate(68 79) rotate(90) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#51ccff" stroke-width="2"/>
+</g>
+<text x="68" y="30" text-anchor="middle" font-size="23" font-weight="700" fill="url(#g)">10</text>
+<path d="M114 83l5 48h48l5-48" fill="url(#f)" stroke="#ddf9ff" stroke-width="2"/>
+<text x="143" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ddf9ff">21</text>
+<text x="143" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#8781ff">1</text>
+<path d="M218 40L143 79" fill="none" stroke="#8781ff" stroke-width="2"/>
+<g transform="translate(143 79) rotate(152.5) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#8781ff" stroke-width="2"/>
+</g>
+<text x="143" y="30" text-anchor="middle" font-size="23" font-weight="700" fill="url(#g)">42</text>
+<path d="M189 83l5 48h48l5-48" fill="url(#f)" stroke="#ddf9ff" stroke-width="2"/>
+<text x="218" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ddf9ff">42</text>
+<text x="218" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#8781ff">2</text>
+<path d="M293 40L218 79" fill="none" stroke="#51ccff" stroke-width="2"/>
+<g transform="translate(218 79) rotate(152.5) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#51ccff" stroke-width="2"/>
+</g>
+<text x="218" y="30" text-anchor="middle" font-size="23" font-weight="700" fill="url(#g)">13</text>
+<path d="M264 83l5 48h48l5-48" fill="url(#f)" stroke="#ddf9ff" stroke-width="2"/>
+<text x="293" y="116" text-anchor="middle" font-size="21" font-weight="700" fill="#ddf9ff">13</text>
+<text x="293" y="158" text-anchor="middle" font-size="18" font-weight="700" fill="#8781ff">3</text>
+<path d="M143 40L293 79" fill="none" stroke="#8781ff" stroke-width="2"/>
+<g transform="translate(293 79) rotate(14.6) scale(1)">
+<path d="M-9-5 0 0-9 5" fill="none" stroke="#8781ff" stroke-width="2"/>
+</g>
+<text x="293" y="30" text-anchor="middle" font-size="23" font-weight="700" fill="url(#g)">21</text>
+</g>
+</svg>

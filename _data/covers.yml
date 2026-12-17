@@ -1,0 +1,93 @@
+"适配器模式": /assets/covers/adapter-plug.svg
+"图论（Graph Theory）": /assets/covers/adjacency-matrix.svg
+"AC自动机（Aho-Corasick Automaton）": /assets/covers/aho-corasick.svg
+"最近公共祖先（Lowest Common Ancestor - LCA）": /assets/covers/ancestor-paths.svg
+"扩展欧几里得算法（Extended Euclidean Algorithm）": /assets/covers/bezout.svg
+"BFS": /assets/covers/bfs-wave.svg
+"求组合数（Combinatorial Number / Binomial Coefficient）": /assets/covers/binomial-pascal.svg
+"染色法判断二分图（Bipartite Graph Coloring）": /assets/covers/bipartite-colors.svg
+"状态压缩DP（Bitmask DP）": /assets/covers/bitmask.svg
+"桥接模式": /assets/covers/bridge-span.svg
+"Codeforces Round 905 (Div. 3)": /assets/covers/cf905-double.svg
+"Codeforces Round 909 (Div. 3)": /assets/covers/cf909-pairs.svg
+"LCS、LIS与LCIS算法": /assets/covers/common-subsequence.svg
+"适配器模式、桥接模式、装饰器模式和观察者模式对比": /assets/covers/compare-patterns.svg
+"组合模式": /assets/covers/composite-neurons.svg
+"竞赛代码 std 模板": /assets/covers/contest-code.svg
+"推公式技巧": /assets/covers/cow-risk.svg
+"大数相减（Big Number Subtraction）": /assets/covers/decimal-borrow.svg
+"装饰器模式": /assets/covers/decorator-circle.svg
+"DFS": /assets/covers/dfs-queens.svg
+"数位统计（Digit Statistics）": /assets/covers/digit-position.svg
+"Dijkstra 求最短路（正权边）": /assets/covers/dijkstra-route.svg
+"约数（Divisors）": /assets/covers/divisor-pairs.svg
+"高斯消元（Gaussian Elimination）": /assets/covers/echelon-form.svg
+"表达式求值": /assets/covers/expression-stack.svg
+"外观模式": /assets/covers/facade-cinema.svg
+"斐波那契数列（Fibonacci Sequence）": /assets/covers/fibonacci-spiral.svg
+"Floyd 算法（Floyd-Warshall）": /assets/covers/floyd-matrix.svg
+"享元模式": /assets/covers/flyweight-type.svg
+"模板编程（Template Programming）": /assets/covers/generic-type.svg
+"数字三角形模型（Digital Triangle Model）": /assets/covers/grid-best-path.svg
+"哈希（Hash）": /assets/covers/hash-collision.svg
+"杭电多校题目选补": /assets/covers/hdu-cat-game.svg
+"哈夫曼树（Huffman Tree）": /assets/covers/huffman-weights.svg
+"匈牙利算法（Hungarian Algorithm）": /assets/covers/hungarian-match.svg
+"容斥原理（Inclusion-Exclusion Principle）": /assets/covers/inclusion-exclusion.svg
+"计数类DP（Counting DP）": /assets/covers/integer-partitions.svg
+"区间问题（Interval Problems）": /assets/covers/interval-hits.svg
+"区间DP（Interval DP）": /assets/covers/interval-merge.svg
+"01背包问题（0/1Knapsack Problem）": /assets/covers/knapsack-binary.svg
+"多重背包问题（Multiple Knapsack Problem）": /assets/covers/knapsack-capped.svg
+"分组背包问题（Group Knapsack Problem）": /assets/covers/knapsack-groups.svg
+"完全背包问题（Complete Knapsack Problem）": /assets/covers/knapsack-infinite.svg
+"混合背包问题（Mixed Knapsack Problem）": /assets/covers/knapsack-mixed.svg
+"依赖背包问题（Dependent Knapsack Problem）": /assets/covers/knapsack-parent.svg
+"Kruskal 算法": /assets/covers/kruskal-merge.svg
+"蓝桥杯专项训练 第一章 递归与递推：练习题": /assets/covers/lanqiao-combinations.svg
+"蓝桥杯专项训练 第二章 二分与前缀和：例题": /assets/covers/lanqiao-halves.svg
+"蓝桥杯专项训练 第一章 递归与递推：例题": /assets/covers/lanqiao-recursion.svg
+"线性DP（Linear DP）": /assets/covers/linear-triangle.svg
+"最长上升子序列（Longest Increasing Subsequence, LIS）": /assets/covers/lis-skyline.svg
+"Lowbit运算": /assets/covers/lowbit-mask.svg
+"绝对值不等式": /assets/covers/median-distance.svg
+"记忆化搜索（Memoization Search）": /assets/covers/memo-ski.svg
+"归并排序（Merge Sort）": /assets/covers/merge-streams.svg
+"堆排序（Heap Sort）": /assets/covers/min-heap.svg
+"Bellman-Ford 算法": /assets/covers/negative-edge.svg
+"博弈论（Game Theory）": /assets/covers/nim-stones.svg
+"南邮 ICPC 校队选拔赛 第四次": /assets/covers/njupt-conflict.svg
+"南邮 ICPC 校队选拔赛 第三次": /assets/covers/njupt-digit.svg
+"南邮 ICPC 校队选拔赛 第二次": /assets/covers/njupt-flip.svg
+"南邮 ICPC 校队选拔赛 第一次": /assets/covers/njupt-window.svg
+"牛客多校暑期集训 训练赛六": /assets/covers/nowcoder-cake.svg
+"牛客多校暑期集训 训练赛三": /assets/covers/nowcoder-crossing.svg
+"牛客多校暑期集训 训练赛五": /assets/covers/nowcoder-duel.svg
+"牛客多校暑期集训 训练赛九": /assets/covers/nowcoder-rescale.svg
+"牛客多校暑期集训 训练赛四": /assets/covers/nowcoder-rings.svg
+"牛客多校暑期集训 训练赛二": /assets/covers/nowcoder-subgraphs.svg
+"牛客多校暑期集训 训练赛十": /assets/covers/nowcoder-vote.svg
+"快速幂（Fast Power / Exponentiation by Squaring）": /assets/covers/power-squaring.svg
+"Prim 算法": /assets/covers/prim-frontier.svg
+"质数（Prime Numbers）": /assets/covers/prime-sieve.svg
+"代理模式": /assets/covers/proxy-gate.svg
+"快速排序（Quick Sort）": /assets/covers/quicksort-pivot.svg
+"基数排序（Radix Sort）": /assets/covers/radix-buckets.svg
+"离散化（Discretization）": /assets/covers/rank-compression.svg
+"中国剩余定理（Chinese Remainder Theorem）": /assets/covers/remainder-dials.svg
+"线段树（Segment Tree）": /assets/covers/segment-intervals.svg
+"最短路相关问题（Shortest Path Problems）": /assets/covers/shortest-paths.svg
+"排序不等式（Rearrangement Inequality）": /assets/covers/sorted-weights.svg
+"最小生成树问题（Minimum Spanning Tree - MST）": /assets/covers/spanning-network.svg
+"SPFA 算法（Shortest Path Faster Algorithm）": /assets/covers/spfa-queue.svg
+"状态机模型（State Machine Model）": /assets/covers/state-machine.svg
+"拓扑排序（Topological Sort）": /assets/covers/topological-dag.svg
+"欧拉函数（Euler's Totient Function）": /assets/covers/totient-ring.svg
+"树形DP（Tree DP）": /assets/covers/tree-aggregate.svg
+"双指针算法（Two Pointers）": /assets/covers/two-pointers.svg
+"并查集（Union-Find）": /assets/covers/union-find.svg
+"无权图的最短路问题（Unweighted Shortest Path）": /assets/covers/unweighted-hops.svg
+"可变模板参数（Variadic Templates）": /assets/covers/variadic-expand.svg
+"有权图的最短路问题（Weighted Shortest Path）": /assets/covers/weighted-detour.svg
+"个人赛杂题：数论相关": /assets/covers/wilson-theorem.svg
+"寒假每日一题 Week 1": /assets/covers/winter-pairs.svg

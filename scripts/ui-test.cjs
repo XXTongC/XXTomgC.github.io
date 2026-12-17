@@ -14,6 +14,13 @@ async function check(browser) {
   const fits = async () => assert.ok(await page.evaluate(() =>
     document.documentElement.scrollWidth <= innerWidth), 'overflow on ' + page.url())
   await open('/')
+  const covers = page.locator('main article img')
+  await covers.evaluateAll(images => Promise.all(images.map(async image => {
+    image.loading = 'eager'
+    await image.decode()
+  })))
+  assert.equal(await covers.evaluateAll(images => new Set(images.map(i => i.src)).size),
+    await page.locator('main article').count(), 'Every article must have its own image')
   assert.ok(await button(/^算法笔记/).count(), 'Home must let readers filter algorithm notes')
   await button(/^C\+\+/).click()
   const visible = page.locator('main article:visible')
@@ -25,8 +32,6 @@ async function check(browser) {
   await button('加载更多').click()
   assert.ok(await visible.count() > count)
   await button('网格视图').click()
-  assert.ok(await visible.locator('img').evaluateAll(images => new Set(images.map(i => i.src)).size > 1),
-    'Different algorithm topics should be visually distinct')
   const first = await visible.first().boundingBox()
   const second = await visible.nth(1).boundingBox()
   assert.ok(second.x > first.x && second.y === first.y)
