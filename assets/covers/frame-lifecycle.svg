@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" stroke-linejoin="round" stroke-linecap="round">
+  <title>一帧的生命周期</title>
+  <desc>一次鼠标点击经过错开执行的游戏线程、渲染线程和 GPU，最终在屏幕上呈现。</desc>
+  <defs>
+    <radialGradient id="sky" r=".7"><stop stop-color="#103e4b"/><stop offset="1" stop-color="#071324"/></radialGradient>
+    <linearGradient id="frame" x2="1" y2=".6"><stop stop-color="#62f7c1"/><stop offset="1" stop-color="#53c8ff"/></linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 0H20V20" fill="none" stroke="#8ac6fb" opacity=".13"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H360V180H0Z"/>
+  <path fill="url(#grid)" d="M0 0H360V180H0Z"/>
+  <g id="illustration">
+    <g fill="none" stroke="#60eec2" stroke-width="2.5">
+      <rect x="21" y="36" width="39" height="58" rx="19" fill="#092235"/>
+      <path d="M40 36V59H21M40 59H60M11 26l7 6m9-18 3 10M5 45h8"/>
+      <path d="M24 56V54A17 17 0 0 1 37 39V56Z" fill="#60eec2" stroke="none"/>
+      <path d="M66 45H90M83 39l7 6-7 6"/>
+    </g>
+    <g stroke="#a7e9ff" opacity=".32" stroke-dasharray="3 5">
+      <path d="M99 21V147M146 21V147M193 21V147M240 21V147"/>
+    </g>
+    <g fill="url(#frame)">
+      <rect x="99" y="34" width="44" height="22" rx="4"/>
+      <rect x="146" y="73" width="44" height="22" rx="4"/>
+      <rect x="193" y="112" width="44" height="22" rx="4"/>
+    </g>
+    <g fill="#81aeff" opacity=".34">
+      <rect x="146" y="34" width="44" height="22" rx="4"/>
+      <rect x="193" y="34" width="44" height="22" rx="4"/>
+      <rect x="99" y="73" width="44" height="22" rx="4"/>
+      <rect x="193" y="73" width="44" height="22" rx="4"/>
+      <rect x="146" y="112" width="44" height="22" rx="4"/>
+      <rect x="99" y="112" width="44" height="22" rx="4"/>
+    </g>
+    <g fill="none" stroke="#dbfff5" stroke-width="2">
+      <path d="M133 57l18 14m-9 0h9v-8M180 96l18 14m-9 0h9v-8M238 123h13V82h14m-7-6 7 6-7 6"/>
+      <rect x="269" y="56" width="76" height="51" rx="5" fill="#071324"/>
+      <path d="M307 108v12m-19 0h38M28 150h307m-7-5 7 5-7 5"/>
+    </g>
+    <path fill="url(#frame)" d="M276 101V89L289 75L301 88L317 68L338 91V101Z"/>
+    <circle cx="300" cy="70" r="5" fill="#ffcd76"/>
+    <circle cx="41" cy="150" r="4" fill="#62f7c1"/>
+    <circle cx="307" cy="150" r="4" fill="#53c8ff"/>
+  </g>
+</svg>
