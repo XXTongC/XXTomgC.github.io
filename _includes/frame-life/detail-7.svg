@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="508" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">07b</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">提交忽快忽慢，屏幕为什么还能每 10 ms 换图？</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<line x1="170" y1="150" x2="170" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="170" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">10</text>
+<line x1="260" y1="150" x2="260" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="260" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">15</text>
+<line x1="350" y1="150" x2="350" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="350" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">20</text>
+<line x1="440" y1="150" x2="440" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="440" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">25</text>
+<line x1="530" y1="150" x2="530" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="530" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">30</text>
+<line x1="620" y1="150" x2="620" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="620" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">35</text>
+<line x1="710" y1="150" x2="710" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="710" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">40</text>
+<line x1="800" y1="150" x2="800" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="800" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">45</text>
+<line x1="890" y1="150" x2="890" y2="365" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="890" y="130" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">50 ms</text>
+<text x="61" y="190" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">F1</text>
+<rect x="170" y="160" width="360" height="46" rx="8" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<circle cx="170" cy="183" r="8" fill="#22579c"/>
+<circle cx="530" cy="183" r="8" fill="#006d65"/>
+<text x="156" y="191" fill="#22579c" font-size="22" font-weight="700" text-anchor="end">10</text>
+<text x="544" y="191" fill="#006d65" font-size="22" font-weight="700" text-anchor="start">30</text>
+<text x="350" y="191" fill="#006d65" font-size="22" font-weight="700" text-anchor="middle">相隔 20 ms</text>
+<text x="61" y="273" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">F2</text>
+<rect x="494" y="243" width="216" height="46" rx="8" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<circle cx="494" cy="266" r="8" fill="#22579c"/>
+<circle cx="710" cy="266" r="8" fill="#006d65"/>
+<text x="480" y="274" fill="#22579c" font-size="22" font-weight="700" text-anchor="end">28</text>
+<text x="724" y="274" fill="#006d65" font-size="22" font-weight="700" text-anchor="start">40</text>
+<text x="602" y="274" fill="#006d65" font-size="22" font-weight="700" text-anchor="middle">相隔 12 ms</text>
+<text x="61" y="356" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">F3</text>
+<rect x="602" y="326" width="288" height="46" rx="8" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<circle cx="602" cy="349" r="8" fill="#22579c"/>
+<circle cx="890" cy="349" r="8" fill="#006d65"/>
+<text x="588" y="357" fill="#22579c" font-size="22" font-weight="700" text-anchor="end">34</text>
+<text x="904" y="357" fill="#006d65" font-size="22" font-weight="700" text-anchor="start">50</text>
+<text x="746" y="357" fill="#006d65" font-size="22" font-weight="700" text-anchor="middle">相隔 16 ms</text>
+<rect x="37" y="406" width="926" height="72" rx="8" fill="#eef4f8" stroke="none" stroke-width="2"/>
+<text x="265" y="451" fill="#122e48" font-size="26" font-weight="700" text-anchor="middle">18 + (12 − 20) = 10</text>
+<text x="739" y="451" fill="#122e48" font-size="26" font-weight="700" text-anchor="middle">6 + (16 − 12) = 10</text>
+<line x1="500" y1="418" x2="500" y2="466" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+</svg>

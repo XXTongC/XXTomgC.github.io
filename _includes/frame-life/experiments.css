@@ -1,0 +1,77 @@
+.lab {font-variant-numeric:tabular-nums}
+.lab h4 {line-height:1.55}
+.lab .controls label {display:block;min-width:min(100%,205px)}
+.lab .controls:has(label:nth-child(4)) label {flex-basis:40%}
+.lab .controls output {float:right}
+.lab .presets {display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.lab .presets button {font-size:13px;line-height:1.55}
+.lab .metric div {min-width:104px}
+.lab .metric b {font-size:18px}
+.lab .live {margin:13px 0 0;border-top:1px solid #bfddd6;padding-top:11px}
+.lab .live p {margin:0 0 .55em}
+.lab .live p:last-child {margin:0}
+.lab .live strong {color:#00695d}
+.lab .slots {margin:4px 0 12px}
+.lab .slots .slot {padding:6px 0;line-height:1.65}
+.lab .slots b {font-size:1.1em}
+.lab .slots .focus {box-shadow:inset 0 0 0 2px var(--accent)}
+.lab .plot {margin:12px 0;overflow-x:auto;border:1px solid #d4e5e1;background:white;border-radius:10px}
+.lab .plot svg {display:block;width:100%;max-width:none;font-family:inherit}
+.lab .plot text {font-variant-numeric:tabular-nums}
+.lab .note {font-size:.82em;color:var(--g)}
+.lab .window {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin:6px 0 14px}
+.lab .window span {background:#e2edf5;text-align:center;border-radius:4px;padding:6px 0;font-size:13px}
+.lab .window span:first-child {color:#fff;background:var(--accent)}
+.lab .window span:last-child {color:#843108;background:#ffe5ce}
+.lab .window span small {display:block;line-height:1;font-size:10px}
+.lab .track-title {font-weight:bold;color:var(--navy);margin-bottom:4px}
+.lab .plot svg#dtplot {cursor:crosshair}
+.lab .plot:has(#dtplot) {scrollbar-width:thin}
+.lab button:focus-visible,.lab input:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.lab a {color:var(--accent)}
+.experiments {margin:1em 0;font-size:.92em}
+.experiments a {display:inline-block;margin-right:1em}
+.lab .controls input {margin-inline:0}
+@media(max-width:620px) {
+  .lab .slots {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lab .slots .slot {font-size:12px}
+  .lab .metric div {min-width:82px}
+  .lab .metric b {font-size:15px}
+  .lab .window {grid-template-columns:repeat(5,minmax(0,1fr))}
+  .lab .window span {font-size:12px}
+  .lab .controls label {min-width:100%;font-size:14px}
+  .lab .plot svg {min-width:470px}
+  .lab .plot {overscroll-behavior-inline:contain}
+  header select {min-width:0}
+}
+@media(max-width:560px){
+  .lab .plot::after {content:"左右滑动查看整张图";display:block;padding:3px 10px;color:#536b7d;font-size:12px;position:sticky;left:0}
+}
+@media print{.experiments{display:none}}
+
+#areaBars {background:#fff;border:1px solid #d4e5e1;border-radius:10px;padding:10px 14px;font-size:14px}
+#areaBars>div {display:grid;align-items:center;grid-template-columns:10em 1fr 6.5em;gap:8px;margin:7px 0}
+#areaBars b {text-align:right;color:var(--navy)}
+#areaBars .bar {background:#f0f5f7;border-radius:4px;overflow:hidden}
+#areaBars i {display:block;height:15px;background:var(--accent)}
+#areaBars div:nth-child(2) i {background:#376ab2}
+#areaBars div:last-child i {background:#bf5b22}
+.lab .probe {display:flex;gap:26px;align-items:center;justify-content:center;margin:20px 0}
+#pixelGrid {position:relative;flex:none;width:142px;height:110px;border:2px solid #688296;touch-action:none;cursor:crosshair;user-select:none;background:linear-gradient(to right,#333,#999)}
+#pixelGrid::before {content:"";position:absolute;inset:0;background:linear-gradient(to right,#666,#fff);mask-image:linear-gradient(transparent,black)}
+#pixelGrid i {position:absolute;transform:translate(-50%,-50%);background:#ae410f;color:white;line-height:24px;text-align:center;font-weight:bold;font-size:14px;width:24px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px white;font-style:normal}
+#sampleWeights {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(280px,100%);gap:5px;font-size:14px;text-align:center}
+#sampleWeights span {background:white;color:var(--g);border-radius:6px;border:1px solid #d4e5e1;padding:3px 0}
+#sampleWeights b {display:block;color:var(--accent);font-size:16px}
+#upscale h5 {font-size:1em;color:var(--navy);margin:19px 0 4px}
+@media(max-width:620px) {
+  #areaBars>div {grid-template-columns:1fr max-content;gap:2px}
+  #areaBars .bar {grid-area:2/1/3/3}
+  .lab .probe {flex-direction:column}
+  .lab .probe #pixelGrid {margin-top:8px}
+}
+
+@media(max-width:620px){
+  #resolutionStats {display:grid;grid-template-columns:1fr}
+  #resolutionStats div {display:flex;justify-content:space-between;align-items:center;gap:8px}
+}

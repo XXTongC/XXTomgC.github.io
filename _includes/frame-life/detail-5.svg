@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="528" viewBox="0 0 1000 528" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="526" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">05b</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">哪一段缩短，光照才会提前开始？</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<line x1="176" y1="150" x2="176" y2="408" stroke="#cddce5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="176" y="134" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">0</text>
+<line x1="302" y1="150" x2="302" y2="408" stroke="#cddce5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="302" y="134" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">3</text>
+<line x1="428" y1="150" x2="428" y2="408" stroke="#cddce5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="428" y="134" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">6</text>
+<line x1="554" y1="150" x2="554" y2="408" stroke="#cddce5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="554" y="134" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">9</text>
+<line x1="680" y1="150" x2="680" y2="408" stroke="#cddce5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="680" y="134" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">12</text>
+<line x1="806" y1="150" x2="806" y2="408" stroke="#cddce5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="806" y="134" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">15</text>
+<line x1="932" y1="150" x2="932" y2="408" stroke="#cddce5" stroke-width="2" stroke-dasharray="4 5"/>
+<text x="932" y="134" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">18 ms</text>
+<text x="42" y="199" fill="#122e48" font-size="23" font-weight="700" text-anchor="start">原始记录</text>
+<rect x="176" y="164" width="124" height="54" rx="5" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="239" y="200" fill="#22579c" font-size="23" font-weight="700" text-anchor="middle">3</text>
+<rect x="302" y="164" width="82" height="54" rx="5" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="344" y="200" fill="#22579c" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="386" y="164" width="418" height="54" rx="5" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="596" y="200" fill="#ae410f" font-size="23" font-weight="700" text-anchor="middle">等 10 ms</text>
+<rect x="806" y="164" width="82" height="54" rx="5" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="848" y="200" fill="#006d65" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="890" y="164" width="40" height="54" rx="5" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="911" y="200" fill="#006d65" font-size="23" font-weight="700" text-anchor="middle">1</text>
+<line x1="806" y1="156" x2="806" y2="226" stroke="#ae410f" stroke-width="3" stroke-dasharray=""/>
+<text x="939" y="199" fill="#122e48" font-size="22" font-weight="700" text-anchor="start">18</text>
+<text x="42" y="289" fill="#122e48" font-size="23" font-weight="700" text-anchor="start">缩短绘制</text>
+<rect x="176" y="254" width="40" height="54" rx="5" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="197" y="290" fill="#22579c" font-size="23" font-weight="700" text-anchor="middle">1</text>
+<rect x="218" y="254" width="82" height="54" rx="5" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="260" y="290" fill="#22579c" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="302" y="254" width="502" height="54" rx="5" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="554" y="290" fill="#ae410f" font-size="23" font-weight="700" text-anchor="middle">等 12 ms</text>
+<rect x="806" y="254" width="82" height="54" rx="5" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="848" y="290" fill="#006d65" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="890" y="254" width="40" height="54" rx="5" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="911" y="290" fill="#006d65" font-size="23" font-weight="700" text-anchor="middle">1</text>
+<line x1="806" y1="246" x2="806" y2="316" stroke="#ae410f" stroke-width="3" stroke-dasharray=""/>
+<text x="939" y="289" fill="#122e48" font-size="22" font-weight="700" text-anchor="start">18</text>
+<text x="42" y="379" fill="#122e48" font-size="23" font-weight="700" text-anchor="start">依赖早到</text>
+<rect x="176" y="344" width="40" height="54" rx="5" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="197" y="380" fill="#22579c" font-size="23" font-weight="700" text-anchor="middle">1</text>
+<rect x="218" y="344" width="82" height="54" rx="5" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="260" y="380" fill="#22579c" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="302" y="344" width="418" height="54" rx="5" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="512" y="380" fill="#ae410f" font-size="23" font-weight="700" text-anchor="middle">等 10 ms</text>
+<rect x="722" y="344" width="82" height="54" rx="5" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="764" y="380" fill="#006d65" font-size="23" font-weight="700" text-anchor="middle">2</text>
+<rect x="806" y="344" width="40" height="54" rx="5" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="827" y="380" fill="#006d65" font-size="23" font-weight="700" text-anchor="middle">1</text>
+<line x1="722" y1="336" x2="722" y2="406" stroke="#ae410f" stroke-width="3" stroke-dasharray=""/>
+<text x="855" y="379" fill="#122e48" font-size="22" font-weight="700" text-anchor="start">16</text>
+<rect x="52" y="453" width="20" height="20" rx="4" fill="#22579c" stroke="none" stroke-width="2"/>
+<text x="84" y="472" fill="#22579c" font-size="22" font-weight="700" text-anchor="start">Base 与阴影</text>
+<rect x="305" y="453" width="20" height="20" rx="4" fill="#ae410f" stroke="none" stroke-width="2"/>
+<text x="337" y="472" fill="#ae410f" font-size="22" font-weight="700" text-anchor="start">等待依赖</text>
+<rect x="535" y="453" width="20" height="20" rx="4" fill="#006d65" stroke="none" stroke-width="2"/>
+<text x="567" y="472" fill="#006d65" font-size="22" font-weight="700" text-anchor="start">光照与后期</text>
+<text x="952" y="472" fill="#476079" font-size="22" font-weight="400" text-anchor="end">单位为 ms</text>
+</svg>

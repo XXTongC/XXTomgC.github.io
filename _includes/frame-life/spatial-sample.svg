@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="610" viewBox="0 0 1000 610" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="608" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">03d</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">放大到 4K，一个新像素从哪里来？</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<text x="233" y="135" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">1440p 中相邻的四个采样点</text>
+<line x1="101" y1="197" x2="365" y2="197" stroke="#476079" stroke-width="2" stroke-dasharray=""/>
+<line x1="101" y1="413" x2="365" y2="413" stroke="#476079" stroke-width="2" stroke-dasharray=""/>
+<line x1="101" y1="197" x2="101" y2="413" stroke="#476079" stroke-width="2" stroke-dasharray=""/>
+<line x1="365" y1="197" x2="365" y2="413" stroke="#476079" stroke-width="2" stroke-dasharray=""/>
+<line x1="167" y1="197" x2="167" y2="413" stroke="#006d65" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="101" y1="305" x2="365" y2="305" stroke="#006d65" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="101" cy="197" r="31" fill="rgb(72,72,72)"/>
+<text x="101" y="205" fill="white" font-size="22" font-weight="700" text-anchor="middle">0.2</text>
+<text x="101" y="259" fill="#006d65" font-size="21" font-weight="700" text-anchor="middle">37.5%</text>
+<circle cx="365" cy="197" r="31" fill="rgb(152,152,152)"/>
+<text x="365" y="205" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">0.6</text>
+<text x="365" y="259" fill="#006d65" font-size="21" font-weight="700" text-anchor="middle">12.5%</text>
+<circle cx="101" cy="413" r="31" fill="rgb(112,112,112)"/>
+<text x="101" y="421" fill="white" font-size="22" font-weight="700" text-anchor="middle">0.4</text>
+<text x="101" y="475" fill="#006d65" font-size="21" font-weight="700" text-anchor="middle">37.5%</text>
+<circle cx="365" cy="413" r="31" fill="rgb(232,232,232)"/>
+<text x="365" y="421" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">1.0</text>
+<text x="365" y="475" fill="#006d65" font-size="21" font-weight="700" text-anchor="middle">12.5%</text>
+<circle cx="167" cy="305" r="10" fill="#ae410f"/>
+<text x="192" y="294" fill="#ae410f" font-size="23" font-weight="700" text-anchor="middle">P</text>
+<text x="256" y="360" fill="#476079" font-size="22" font-weight="400" text-anchor="middle">x = ¼　y = ½</text>
+<line x1="465" y1="138" x2="465" y2="476" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<text x="714" y="135" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">先沿水平方向插值</text>
+<rect x="497" y="166" width="434" height="56" rx="8" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="714" y="202" fill="#22579c" font-size="22" font-weight="700" text-anchor="middle">上　0.2 × ¾ + 0.6 × ¼ = 0.30</text>
+<rect x="497" y="237" width="434" height="56" rx="8" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="714" y="273" fill="#22579c" font-size="22" font-weight="700" text-anchor="middle">下　0.4 × ¾ + 1.0 × ¼ = 0.55</text>
+<text x="714" y="346" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">再沿竖直方向插值</text>
+<rect x="497" y="374" width="434" height="81" rx="8" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="714" y="426" fill="#ae410f" font-size="23" font-weight="700" text-anchor="middle">P = (0.30 + 0.55) ÷ 2 = 0.425</text>
+<rect x="36" y="509" width="928" height="70" rx="8" fill="#eef4f8" stroke="none" stroke-width="2"/>
+<text x="500" y="553" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">圆内是单通道样本值，绿色是权重。四项权重相加等于 100%。</text>
+</svg>

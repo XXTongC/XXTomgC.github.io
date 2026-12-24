@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="758" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">03</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">从车身到准星，一帧要换几次尺寸？</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<rect x="35" y="120" width="40" height="34" rx="7" fill="#006d65" stroke="none" stroke-width="2"/>
+<text x="55" y="145" fill="white" font-size="21" font-weight="700" text-anchor="middle">A</text>
+<text x="87" y="146" fill="#006d65" font-size="23" font-weight="700" text-anchor="start">动态主分辨率</text>
+<text x="301" y="146" fill="#122e48" font-size="24" font-weight="700" text-anchor="start">800～1080p</text>
+<text x="955" y="145" fill="#476079" font-size="21" font-weight="400" text-anchor="end">场景采样</text>
+<rect x="36" y="166" width="286" height="112" rx="10" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="179" y="198" fill="#006d65" font-size="24" font-weight="700" text-anchor="middle">Geometry</text>
+<text x="179" y="231" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">几何与着色</text>
+<text x="179" y="262" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">可见表面、光照</text>
+<line x1="327" y1="222" x2="347" y2="222" stroke="#006d65" stroke-width="3" stroke-dasharray=""/>
+<path d="M340.4889723466997 226.64828128429843 L347 222 L340.4889723466997 217.35171871570157" fill="none" stroke="#006d65" stroke-width="3"/>
+<rect x="354" y="166" width="286" height="112" rx="10" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="497" y="198" fill="#006d65" font-size="24" font-weight="700" text-anchor="middle">DoF</text>
+<text x="497" y="231" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">景深</text>
+<text x="497" y="262" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">焦外区域散焦</text>
+<line x1="645" y1="222" x2="665" y2="222" stroke="#006d65" stroke-width="3" stroke-dasharray=""/>
+<path d="M658.4889723466997 226.64828128429843 L665 222 L658.4889723466997 217.35171871570157" fill="none" stroke="#006d65" stroke-width="3"/>
+<rect x="672" y="166" width="286" height="112" rx="10" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="815" y="198" fill="#006d65" font-size="24" font-weight="700" text-anchor="middle">TSR</text>
+<text x="815" y="231" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">主升采样</text>
+<text x="815" y="262" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">重建至 1440p</text>
+<line x1="36" y1="292" x2="962" y2="292" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<rect x="35" y="308" width="40" height="34" rx="7" fill="#22579c" stroke="none" stroke-width="2"/>
+<text x="55" y="333" fill="white" font-size="21" font-weight="700" text-anchor="middle">B</text>
+<text x="87" y="334" fill="#22579c" font-size="23" font-weight="700" text-anchor="start">中间分辨率</text>
+<text x="301" y="334" fill="#122e48" font-size="24" font-weight="700" text-anchor="start">2560 × 1440</text>
+<text x="955" y="333" fill="#476079" font-size="21" font-weight="400" text-anchor="end">后处理</text>
+<rect x="36" y="354" width="286" height="112" rx="10" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="179" y="386" fill="#22579c" font-size="24" font-weight="700" text-anchor="middle">Motion Blur</text>
+<text x="179" y="419" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">运动模糊</text>
+<text x="179" y="450" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">沿运动方向积分</text>
+<line x1="327" y1="410" x2="347" y2="410" stroke="#22579c" stroke-width="3" stroke-dasharray=""/>
+<path d="M340.4889723466997 414.64828128429843 L347 410 L340.4889723466997 405.35171871570157" fill="none" stroke="#22579c" stroke-width="3"/>
+<rect x="354" y="354" width="286" height="112" rx="10" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="497" y="386" fill="#22579c" font-size="24" font-weight="700" text-anchor="middle">Bloom</text>
+<text x="497" y="419" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">泛光</text>
+<text x="497" y="450" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">扩散车灯亮度</text>
+<line x1="645" y1="410" x2="665" y2="410" stroke="#22579c" stroke-width="3" stroke-dasharray=""/>
+<path d="M658.4889723466997 414.64828128429843 L665 410 L658.4889723466997 405.35171871570157" fill="none" stroke="#22579c" stroke-width="3"/>
+<rect x="672" y="354" width="286" height="112" rx="10" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="815" y="386" fill="#22579c" font-size="24" font-weight="700" text-anchor="middle">Tonemap</text>
+<text x="815" y="419" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">色调映射</text>
+<text x="815" y="450" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">压缩明暗范围</text>
+<line x1="36" y1="480" x2="962" y2="480" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<rect x="35" y="496" width="40" height="34" rx="7" fill="#ae410f" stroke="none" stroke-width="2"/>
+<text x="55" y="521" fill="white" font-size="21" font-weight="700" text-anchor="middle">C</text>
+<text x="87" y="522" fill="#ae410f" font-size="23" font-weight="700" text-anchor="start">最终分辨率</text>
+<text x="301" y="522" fill="#122e48" font-size="24" font-weight="700" text-anchor="start">3840 × 2160</text>
+<text x="955" y="521" fill="#476079" font-size="21" font-weight="400" text-anchor="end">输出</text>
+<rect x="36" y="542" width="286" height="112" rx="10" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="179" y="574" fill="#ae410f" font-size="24" font-weight="700" text-anchor="middle">Upscale</text>
+<text x="179" y="607" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">二次升采样</text>
+<text x="179" y="638" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">空间滤波至 4K</text>
+<line x1="327" y1="598" x2="347" y2="598" stroke="#ae410f" stroke-width="3" stroke-dasharray=""/>
+<path d="M340.4889723466997 602.6482812842985 L347 598 L340.4889723466997 593.3517187157015" fill="none" stroke="#ae410f" stroke-width="3"/>
+<rect x="354" y="542" width="286" height="112" rx="10" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="497" y="574" fill="#ae410f" font-size="24" font-weight="700" text-anchor="middle">UI</text>
+<text x="497" y="607" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">屏幕界面</text>
+<text x="497" y="638" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">叠加文字、准星</text>
+<line x1="645" y1="598" x2="665" y2="598" stroke="#ae410f" stroke-width="3" stroke-dasharray=""/>
+<path d="M658.4889723466997 602.6482812842985 L665 598 L658.4889723466997 593.3517187157015" fill="none" stroke="#ae410f" stroke-width="3"/>
+<rect x="672" y="542" width="286" height="112" rx="10" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="815" y="574" fill="#ae410f" font-size="24" font-weight="700" text-anchor="middle">Back Buffer</text>
+<text x="815" y="607" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">后缓冲</text>
+<text x="815" y="638" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">交给呈现系统</text>
+<rect x="36" y="689" width="926" height="48" rx="8" fill="#eef4f8" stroke="none" stroke-width="2"/>
+<text x="499" y="722" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">按 A → B → C 读。TSR 跨帧重建，第二次升采样只读本帧。</text>
+</svg>

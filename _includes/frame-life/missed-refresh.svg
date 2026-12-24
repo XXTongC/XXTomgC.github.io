@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="592" viewBox="0 0 1000 592" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="590" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">07c</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">第 40 ms 没换图，先往前追哪一步？</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<line x1="164" y1="143" x2="164" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="164" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">20</text>
+<line x1="258" y1="143" x2="258" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="258" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">25</text>
+<line x1="352" y1="143" x2="352" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="352" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">30</text>
+<line x1="446" y1="143" x2="446" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="446" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">35</text>
+<line x1="540" y1="143" x2="540" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="540" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">40</text>
+<line x1="634" y1="143" x2="634" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="634" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">45</text>
+<line x1="728" y1="143" x2="728" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="728" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">50</text>
+<line x1="822" y1="143" x2="822" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="822" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">55</text>
+<line x1="916" y1="143" x2="916" y2="482" stroke="#cddce5" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="916" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">60 ms</text>
+<text x="86" y="191" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">原始</text>
+<rect x="201.6" y="163" width="349.68000000000006" height="41" rx="8" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="376.44000000000005" y="191" fill="#22579c" font-size="22" font-weight="700" text-anchor="middle">GPU 18.6 ms</text>
+<line x1="551.28" y1="183" x2="916" y2="183" stroke="#ae410f" stroke-width="4" stroke-dasharray=""/>
+<circle cx="916" cy="183" r="8" fill="#006d65"/>
+<circle cx="551.28" cy="183" r="6" fill="#22579c"/>
+<text x="201.6" y="239" fill="#476079" font-size="20" font-weight="400" text-anchor="start">22 开工</text>
+<text x="551.28" y="239" fill="#22579c" font-size="20" font-weight="700" text-anchor="middle">40.6 就绪</text>
+<text x="908" y="160" fill="#006d65" font-size="21" font-weight="700" text-anchor="end">60 换图</text>
+<text x="86" y="309" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">情形 A</text>
+<rect x="201.6" y="281" width="330.88000000000005" height="41" rx="8" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="367.04" y="309" fill="#22579c" font-size="22" font-weight="700" text-anchor="middle">GPU 17.6 ms</text>
+<line x1="532.48" y1="301" x2="540" y2="301" stroke="#ae410f" stroke-width="4" stroke-dasharray=""/>
+<circle cx="540" cy="301" r="8" fill="#006d65"/>
+<circle cx="532.48" cy="301" r="6" fill="#22579c"/>
+<text x="201.6" y="357" fill="#476079" font-size="20" font-weight="400" text-anchor="start">22 开工</text>
+<text x="532.48" y="357" fill="#22579c" font-size="20" font-weight="700" text-anchor="middle">39.6 就绪</text>
+<text x="570" y="278" fill="#006d65" font-size="21" font-weight="700" text-anchor="start">40 换图</text>
+<text x="86" y="427" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">情形 B</text>
+<rect x="239.2" y="399" width="330.88000000000005" height="41" rx="8" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="404.64" y="427" fill="#22579c" font-size="22" font-weight="700" text-anchor="middle">GPU 17.6 ms</text>
+<line x1="570.08" y1="419" x2="916" y2="419" stroke="#ae410f" stroke-width="4" stroke-dasharray=""/>
+<circle cx="916" cy="419" r="8" fill="#006d65"/>
+<circle cx="570.08" cy="419" r="6" fill="#22579c"/>
+<text x="239.2" y="475" fill="#476079" font-size="20" font-weight="400" text-anchor="start">24 开工</text>
+<text x="570.08" y="475" fill="#22579c" font-size="20" font-weight="700" text-anchor="middle">41.6 就绪</text>
+<text x="908" y="396" fill="#006d65" font-size="21" font-weight="700" text-anchor="end">60 换图</text>
+<line x1="540" y1="143" x2="540" y2="214" stroke="#006d65" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="540" y1="261" x2="540" y2="332" stroke="#006d65" stroke-width="2.5" stroke-dasharray="6 4"/>
+<line x1="540" y1="379" x2="540" y2="450" stroke="#006d65" stroke-width="2.5" stroke-dasharray="6 4"/>
+<rect x="36" y="499" width="928" height="62" rx="8" fill="#eef4f8" stroke="none" stroke-width="2"/>
+<text x="500" y="539" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">A 和 B 的 GPU 耗时相同。B 晚开工 2 ms，翻转晚了 20 ms。</text>
+</svg>

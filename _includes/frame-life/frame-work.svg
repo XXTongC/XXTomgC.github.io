@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="638" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">04b</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">沿着第 42 帧，找出每次交接的东西</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<text x="130" y="137" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">所在阶段</text>
+<text x="404" y="137" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">这一步做什么</text>
+<text x="767" y="137" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">下游拿到什么</text>
+<rect x="35" y="159" width="190" height="81" rx="8" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="130" y="192" fill="#006d65" font-size="25" font-weight="700" text-anchor="middle">GT</text>
+<text x="130" y="223" fill="#006d65" font-size="21" font-weight="400" text-anchor="middle">9～15 ms</text>
+<text x="403" y="208" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">处理输入，更新车辆</text>
+<line x1="535" y1="200" x2="588" y2="200" stroke="#006d65" stroke-width="3" stroke-dasharray=""/>
+<path d="M581.4889723466997 204.64828128429843 L588 200 L581.4889723466997 195.35171871570157" fill="none" stroke="#006d65" stroke-width="3"/>
+<text x="770" y="208" fill="#122e48" font-size="22" font-weight="400" text-anchor="middle">变换、相机、灯光状态</text>
+<line x1="130" y1="242" x2="130" y2="255" stroke="#006d65" stroke-width="3" stroke-dasharray=""/>
+<path d="M126.51378903677617 250.11672926002478 L130 255 L133.48621096322384 250.11672926002478" fill="none" stroke="#006d65" stroke-width="3"/>
+<line x1="255" y1="249" x2="957" y2="249" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<rect x="35" y="258" width="190" height="81" rx="8" fill="#e0edff" stroke="none" stroke-width="2"/>
+<text x="130" y="291" fill="#22579c" font-size="25" font-weight="700" text-anchor="middle">RT</text>
+<text x="130" y="322" fill="#22579c" font-size="21" font-weight="400" text-anchor="middle">15～20 ms</text>
+<text x="403" y="307" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">组织视图和绘制任务</text>
+<line x1="535" y1="299" x2="588" y2="299" stroke="#22579c" stroke-width="3" stroke-dasharray=""/>
+<path d="M581.4889723466997 303.64828128429843 L588 299 L581.4889723466997 294.35171871570157" fill="none" stroke="#22579c" stroke-width="3"/>
+<text x="770" y="307" fill="#122e48" font-size="22" font-weight="400" text-anchor="middle">Pass、纹理依赖、绘制命令</text>
+<line x1="130" y1="341" x2="130" y2="354" stroke="#22579c" stroke-width="3" stroke-dasharray=""/>
+<path d="M126.51378903677617 349.1167292600248 L130 354 L133.48621096322384 349.1167292600248" fill="none" stroke="#22579c" stroke-width="3"/>
+<line x1="255" y1="348" x2="957" y2="348" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<rect x="35" y="357" width="190" height="81" rx="8" fill="#ffe8d5" stroke="none" stroke-width="2"/>
+<text x="130" y="390" fill="#ae410f" font-size="25" font-weight="700" text-anchor="middle">RHI</text>
+<text x="130" y="421" fill="#ae410f" font-size="21" font-weight="400" text-anchor="middle">20～22 ms</text>
+<text x="403" y="406" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">翻译并提交命令</text>
+<line x1="535" y1="398" x2="588" y2="398" stroke="#ae410f" stroke-width="3" stroke-dasharray=""/>
+<path d="M581.4889723466997 402.64828128429843 L588 398 L581.4889723466997 393.35171871570157" fill="none" stroke="#ae410f" stroke-width="3"/>
+<text x="770" y="406" fill="#122e48" font-size="22" font-weight="400" text-anchor="middle">图形 API 的命令和同步信号</text>
+<line x1="130" y1="440" x2="130" y2="453" stroke="#ae410f" stroke-width="3" stroke-dasharray=""/>
+<path d="M126.51378903677617 448.1167292600248 L130 453 L133.48621096322384 448.1167292600248" fill="none" stroke="#ae410f" stroke-width="3"/>
+<line x1="255" y1="447" x2="957" y2="447" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<rect x="35" y="456" width="190" height="81" rx="8" fill="#d4f3e9" stroke="none" stroke-width="2"/>
+<text x="130" y="489" fill="#006d65" font-size="25" font-weight="700" text-anchor="middle">GPU</text>
+<text x="130" y="520" fill="#006d65" font-size="21" font-weight="400" text-anchor="middle">22～40.6 ms</text>
+<text x="403" y="505" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">执行着色与后处理</text>
+<line x1="535" y1="497" x2="588" y2="497" stroke="#006d65" stroke-width="3" stroke-dasharray=""/>
+<path d="M581.4889723466997 501.64828128429843 L588 497 L581.4889723466997 492.35171871570157" fill="none" stroke="#006d65" stroke-width="3"/>
+<text x="770" y="505" fill="#122e48" font-size="22" font-weight="400" text-anchor="middle">可交付的后缓冲图像</text>
+<rect x="35" y="563" width="930" height="54" rx="8" fill="#eef4f8" stroke="none" stroke-width="2"/>
+<text x="500" y="598" fill="#122e48" font-size="23" font-weight="700" text-anchor="middle">单帧经过 31.6 ms。后缓冲在 40.6 ms 就绪，屏幕何时才换图？</text>
+</svg>

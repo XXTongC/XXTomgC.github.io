@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="495" viewBox="0 0 1000 495" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="493" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">01b</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">第 1 ms 按下鼠标，第几毫秒看见火光？</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<line x1="110" y1="142" x2="110" y2="370" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="110" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">0 ms</text>
+<line x1="330" y1="142" x2="330" y2="370" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="330" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">10 ms</text>
+<line x1="550" y1="142" x2="550" y2="370" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="550" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">20 ms</text>
+<line x1="770" y1="142" x2="770" y2="370" stroke="#cddce5" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="770" y="128" fill="#476079" font-size="21" font-weight="400" text-anchor="middle">30 ms</text>
+<text x="955" y="128" fill="#476079" font-size="22" font-weight="700" text-anchor="end">100 Hz</text>
+<text x="63" y="219" fill="#122e48" font-size="26" font-weight="700" text-anchor="middle">A</text>
+<line x1="110" y1="212" x2="924" y2="212" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<line x1="132" y1="212" x2="330" y2="212" stroke="#476079" stroke-width="12" stroke-dasharray=""/>
+<circle cx="132" cy="212" r="8" fill="#476079"/>
+<line x1="330" y1="212" x2="506" y2="212" stroke="#006d65" stroke-width="12" stroke-dasharray=""/>
+<circle cx="330" cy="212" r="8" fill="#006d65"/>
+<line x1="506" y1="212" x2="550" y2="212" stroke="#ae410f" stroke-width="12" stroke-dasharray=""/>
+<circle cx="506" cy="212" r="8" fill="#ae410f"/>
+<line x1="550" y1="212" x2="682" y2="212" stroke="#22579c" stroke-width="12" stroke-dasharray=""/>
+<circle cx="550" cy="212" r="8" fill="#22579c"/>
+<circle cx="682" cy="212" r="8" fill="#22579c"/>
+<text x="132" y="188" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">按下 1</text>
+<text x="330" y="188" fill="#006d65" font-size="22" font-weight="700" text-anchor="middle">采样 10</text>
+<text x="499" y="252" fill="#006d65" font-size="22" font-weight="700" text-anchor="end">就绪 18</text>
+<text x="557" y="252" fill="#ae410f" font-size="22" font-weight="700" text-anchor="start">翻转 20</text>
+<text x="682" y="188" fill="#22579c" font-size="22" font-weight="700" text-anchor="middle">亮起 26</text>
+<text x="63" y="339" fill="#122e48" font-size="26" font-weight="700" text-anchor="middle">B</text>
+<line x1="110" y1="332" x2="924" y2="332" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<line x1="132" y1="332" x2="330" y2="332" stroke="#476079" stroke-width="12" stroke-dasharray=""/>
+<circle cx="132" cy="332" r="8" fill="#476079"/>
+<line x1="330" y1="332" x2="552.2" y2="332" stroke="#006d65" stroke-width="12" stroke-dasharray=""/>
+<circle cx="330" cy="332" r="8" fill="#006d65"/>
+<line x1="552.2" y1="332" x2="770" y2="332" stroke="#ae410f" stroke-width="12" stroke-dasharray=""/>
+<circle cx="552.2" cy="332" r="8" fill="#ae410f"/>
+<line x1="770" y1="332" x2="902" y2="332" stroke="#22579c" stroke-width="12" stroke-dasharray=""/>
+<circle cx="770" cy="332" r="8" fill="#22579c"/>
+<circle cx="902" cy="332" r="8" fill="#22579c"/>
+<text x="132" y="308" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">按下 1</text>
+<text x="330" y="308" fill="#006d65" font-size="22" font-weight="700" text-anchor="middle">采样 10</text>
+<text x="545.2" y="372" fill="#006d65" font-size="22" font-weight="700" text-anchor="end">就绪 20.1</text>
+<text x="777" y="372" fill="#ae410f" font-size="22" font-weight="700" text-anchor="start">翻转 30</text>
+<text x="902" y="308" fill="#22579c" font-size="22" font-weight="700" text-anchor="middle">亮起 36</text>
+<rect x="35" y="399" width="930" height="66" rx="8" fill="#eef4f8" stroke="none" stroke-width="2"/>
+<text x="500" y="441" fill="#122e48" font-size="24" font-weight="700" text-anchor="middle">A　26 − 1 = 25 ms　　　 B　36 − 1 = 35 ms　　　 相差一次刷新</text>
+</svg>

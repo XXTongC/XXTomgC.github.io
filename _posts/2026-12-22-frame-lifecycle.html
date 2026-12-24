@@ -5,7 +5,7 @@ date: 2026-12-22 00:00:00 +0800
 permalink: /unreal/frame-lifecycle/
 categories: [虚幻引擎]
 tags: [Unreal Engine, UE5, 帧时序, 渲染流水线, 垂直同步, 输入延迟]
-description: 从按下鼠标到屏幕亮起，用 16 张图和两个交互实验拆解 Unreal Engine 的帧时序、同步与延迟。
+description: 从按下鼠标到屏幕亮起，用 27 张图和 8 个交互实验拆解 Unreal Engine 的帧时序、同步与延迟。
 cover: /assets/covers/frame-lifecycle.svg
 image: /assets/covers/frame-lifecycle.svg
 ---
@@ -21,7 +21,9 @@ hr{border:none}dialog{background:white;border:0;padding:0;max-width:96vw;max-hei
 @media(max-width:970px){main{display:block;padding:0}aside{display:none}article{border:0;border-radius:0;padding:26px 5vw 70px}header select{display:block;color:white;max-width:42vw;background:#163c54;border-color:#ffffff50;font-size:14px}header div{gap:10px}}
 @media(max-width:620px){header select{font-size:13px;max-width:34vw}header a{font-size:13px}body{font-size:16px;line-height:1.84}header b,header a.printLink{display:none}header div{padding:0 8px}h2{font-size:1.43em}h3{font-size:1.2em}h1+p strong{font-size:1em}table{min-width:465px;font-size:14px}article>.scroll:first-of-type table{min-width:340px}td,th{padding:8px}pre{font-size:13px}.lab{padding:16px 13px}.metric{gap:5px}.metric div{min-width:88px;padding:7px;font-size:12px}.metric b{font-size:16px}.slot{font-size:11px}.lab .controls{gap:6px}.lab button{padding:5px 8px}figure{margin:1.6em -2vw}figcaption{margin:8px 2vw}ol,ul{padding-left:1.3em}dialog img{width:130vw;max-width:unset;max-height:none}}
 @media print{header,aside,.lab,dialog,.jump,h3 a{display:none!important}body{font-size:10.5pt;background:white}article,main{display:block;margin:0;padding:0;box-shadow:none;border:none}h2,h3{break-after:avoid}h2{margin:1.2em 0 .6em}figure img{max-height:46vh;object-fit:contain}pre{white-space:pre-wrap;color:var(--navy);background:#eef3f7}pre,figure,tr{break-inside:avoid}table{min-width:0}.scroll{overflow:visible}a{color:inherit}*{print-color-adjust:exact}}
-header a,header button{white-space:nowrap}@media(max-width:620px){header a[href="#top"]{display:none}header select{max-width:40vw}header div{gap:7px}}</style></head><body id="top"><header><div><a href="{{ '/' | relative_url }}">← 博客</a><a href="#top"><b>UE　/</b>  一帧的生命周期</a><span></span><select aria-label="章节导航" id="pick"><option value="#index">阅读路线</option><option value="#s01">1　从输入到像素</option><option value="#s02">2　交换链与垂直同步</option><option value="#s03">3　桌面合成与升采样</option><option value="#s04">4　引擎流水线</option><option value="#s05">5　等待与同步</option><option value="#s06">6　低延迟调度与 VRR</option><option value="#s07">7　测量与诊断</option><option value="#s08">8　时间步长与运动抖动</option><option value="#s09">9　一次卡顿的全过程</option><option value="#s10">10　固定步长与时间平滑</option><option value="#extra">拓展练习</option><option value="#sources">参考资料</option><option value="#answers">参考答案</option></select><a href="#answers">答案</a><button id="print">打印</button></div><i id="bar"></i></header><main><aside><div class="cap">章节导航</div><a href="#index"><span>≡</span>阅读路线</a><a href="#s01"><span>01</span>从输入到像素</a><a href="#s02"><span>02</span>交换链与垂直同步</a><a href="#s03"><span>03</span>桌面合成与升采样</a><a href="#s04"><span>04</span>引擎流水线</a><a href="#s05"><span>05</span>等待与同步</a><a href="#s06"><span>06</span>低延迟调度与 VRR</a><a href="#s07"><span>07</span>测量与诊断</a><a href="#s08"><span>08</span>时间步长与运动抖动</a><div class="rule"></div><a href="#s09"><span>09</span>一次卡顿的全过程</a><a href="#s10"><span>10</span>固定步长与时间平滑</a><div class="rule"></div><a href="#extra"><span>· </span>拓展练习</a><a href="#sources"><span>· </span>参考资料</a><a href="#answers"><span>· </span>参考答案</a><div class="rule"></div><a href="#lab1"><span>↗</span>实验　刷新时刻</a><a href="#lab2"><span>↗</span>实验　时间平滑</a></aside><article><div class="overline">UNREAL ENGINE　 /　 帧时序与延迟</div><h1>一帧的生命周期</h1>
+header a,header button{white-space:nowrap}@media(max-width:620px){header a[href="#top"]{display:none}header select{max-width:40vw}header div{gap:7px}}
+{% include frame-life/experiments.css %}
+</style></head><body id="top"><header><div><a href="{{ '/' | relative_url }}">← 博客</a><a href="#top"><b>UE　/</b>  一帧的生命周期</a><span></span><select aria-label="章节导航" id="pick"><option value="#index">阅读路线</option><option value="#s01">1　从输入到像素</option><option value="#s02">2　交换链与垂直同步</option><option value="#s03">3　桌面合成与升采样</option><option value="#s04">4　引擎流水线</option><option value="#s05">5　等待与同步</option><option value="#s06">6　低延迟调度与 VRR</option><option value="#s07">7　测量与诊断</option><option value="#s08">8　时间步长与运动抖动</option><option value="#s09">9　一次卡顿的全过程</option><option value="#s10">10　固定步长与时间平滑</option><option value="#extra">拓展练习</option><option value="#sources">参考资料</option><option value="#answers">参考答案</option><optgroup label="动手实验"><option value="#swap">实验 1　双缓冲与三缓冲</option><option value="#upscale">实验 2　两次升采样</option><option value="#pipeline">实验 3　跨帧流水线</option><option value="#sample">实验 4　采样时机</option><option value="#motion">实验 5　匀速运动与抖动</option><option value="#lab1">实验 6　停顿与储备帧</option><option value="#lab2">实验 7　时间平滑窗口</option><option value="#queues">实验 8　双队列汇合</option></optgroup></select><a href="#answers">答案</a><button id="print">打印</button></div><i id="bar"></i></header><main><aside><div class="cap">章节导航</div><a href="#index"><span>≡</span>阅读路线</a><a href="#s01"><span>01</span>从输入到像素</a><a href="#s02"><span>02</span>交换链与垂直同步</a><a href="#s03"><span>03</span>桌面合成与升采样</a><a href="#s04"><span>04</span>引擎流水线</a><a href="#s05"><span>05</span>等待与同步</a><a href="#s06"><span>06</span>低延迟调度与 VRR</a><a href="#s07"><span>07</span>测量与诊断</a><a href="#s08"><span>08</span>时间步长与运动抖动</a><div class="rule"></div><a href="#s09"><span>09</span>一次卡顿的全过程</a><a href="#s10"><span>10</span>固定步长与时间平滑</a><div class="rule"></div><a href="#extra"><span>· </span>拓展练习</a><a href="#sources"><span>· </span>参考资料</a><a href="#answers"><span>· </span>参考答案</a><div class="rule"></div><div class="cap">动手实验</div><a href="#swap"><span>01</span>双缓冲与三缓冲</a><a href="#upscale"><span>02</span>两次升采样</a><a href="#pipeline"><span>03</span>跨帧流水线</a><a href="#sample"><span>04</span>采样时机</a><a href="#motion"><span>05</span>匀速运动与抖动</a><a href="#lab1"><span>06</span>停顿与储备帧</a><a href="#lab2"><span>07</span>时间平滑窗口</a><a href="#queues"><span>08</span>双队列汇合</a></aside><article><div class="overline">UNREAL ENGINE　 /　 帧时序与延迟</div><h1>一帧的生命周期</h1>
 <p><strong>从按下鼠标到屏幕亮起，读懂 Unreal Engine 的帧时序、同步与延迟</strong></p>
 <p>按下鼠标开火，枪口的火光在第几次刷新时亮起？如果游戏线程突然停了 90 ms，屏幕一定会停吗？即使屏幕每次刷新都收到了新图像，匀速旋转的物体为什么还会跳动？</p>
 <p>要解释这些现象，得把三个时间点对齐。<strong>输入何时采样？画面何时呈现？画面中的世界对应哪个时刻？</strong>顺着一帧追踪这三个时间点，就能把 FPS、操作跟手程度和运动平滑度分开讨论。</p>
@@ -82,6 +84,7 @@ header a,header button{white-space:nowrap}@media(max-width:620px){header a[href=
 <blockquote>
 <p><strong>读图约定</strong>　时间默认用毫秒（ms）。CPU 是中央处理器，GPU 是图形处理器，FPS 表示每秒帧数，Hz 表示每秒发生的次数。GT、RT、RHI 分别指游戏线程、渲染线程和渲染硬件接口线程。F0、F1 表示不同帧，N 表示正在跟踪的一帧。图中的数字除明确标注的原作案例外，均用于演算。凡涉及平均速度，均按总位移除以总时间计算。</p>
 </blockquote>
+<div class="experiments"><strong>动手试一试</strong>　<a href="#swap">双缓冲与三缓冲</a> <a href="#upscale">两次升采样</a> <a href="#pipeline">跨帧流水线</a> <a href="#sample">采样时机</a> <a href="#motion">匀速运动与抖动</a> <a href="#lab1">停顿与储备帧</a> <a href="#lab2">时间平滑窗口</a> <a href="#queues">双队列汇合</a><br>八个实验都在本页计算。时间平滑实验按文末所列插件版本复算，其余实验采用各节给定的教学条件。参数和曲线均不代表本机实测性能。</div>
 <h2 id="s01">01　从输入到像素</h2>
 <h3>一次点击经过哪些环节</h3>
 <p>鼠标开关闭合时，游戏可能刚刚读完这一帧的输入。即使下一步只需很少计算，这次点击也要等到下一次采样才会改变游戏状态。之后，渲染线程组织绘制工作，RHI 将命令交给图形 API，GPU 执行，呈现系统决定何时展示结果。最后，显示器扫描并改变像素亮度。</p>
@@ -111,6 +114,13 @@ header a,header button{white-space:nowrap}@media(max-width:620px){header a[href=
 </tr>
 </tbody></table></div>
 <p>稳定输出时，<code>FPS = 1000 / 帧间隔（ms）</code>。对不等长的一组帧，应将间隔个数除以这组间隔的总秒数。单帧延迟则要沿着同一个输入所影响的那一帧计算，即使中间已经输出了其他帧。</p>
+<h3>把这一枪记到同一条时间轴上</h3>
+<p>假设屏幕固定在 100 Hz，从上往下扫一遍要 10 ms。鼠标在第 1 ms 按下，事件到第 3 ms 才在游戏里可读。GT 刚在第 0 ms 采过一次，只好等到第 10 ms。这一枪还没开始画，已经过去了 <strong>2 ms 的传递和 7 ms 的等待</strong>。</p>
+<p>接着花 8 ms 做完更新和绘制，第 18 ms 图像就绪。等到第 20 ms 开始翻转，再过 5 ms 扫到屏幕中央。假定中央的像素还需 1 ms 才达到测量亮度，光电传感器会在第 26 ms 触发。</p>
+{% capture illustration %}{% include frame-life/detail-1.svg %}{% endcapture %}
+<figure><button aria-label="放大图 01b"><img width="1000" height="495" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="同一次点击在第 18 或 20.1 ms 就绪，屏幕中央分别在第 26 或 36 ms 亮起"></button><figcaption><strong>图 01b</strong>　灰色为采样前的时间，绿色为生成图像，橙色为等翻转，蓝色为扫描到中央及像素响应。两行只改变图像就绪时刻。</figcaption></figure>
+<p>从游戏采样数到翻转是 10 ms，从开关触发数到中央发亮却是 <code>2 + 7 + 8 + 2 + 5 + 1 = 25 ms</code>。若把传感器移到屏幕四分之三高度，读数还会再多 2.5 ms。比较两次实测时，连白色测试块的位置也要保持一致。</p>
+<p>现在只给绘制多加 2.1 ms。第 20 ms 时图还没画好，差了 0.1 ms，屏幕得再扫一遍旧图。直到第 30 ms 才能翻转，中央亮起的时刻也跟着推到第 36 ms。为什么只多做一点工作，手感却会相差整整一帧？答案藏在下一章的换图规则里。</p>
 <h3>吞吐量和延迟可以相互独立</h3>
 <p>设两段工作各占 6 ms 和 10 ms，同一帧须依次完成。若分属独立资源，第一帧最早要 16 ms 才能完成。之后 CPU 在 GPU 处理上一帧时准备下一帧，稳定下来每 10 ms 可以完成一帧。此时吞吐量为 100 FPS，整条路径的延迟至少为 16 ms。若有前序任务排队，延迟还会增长。</p>
 <p>图形程序也有类似的边界。将一个计算任务登记到渲染依赖图（Render Dependency Graph，RDG），只说明引擎知道接下来要做什么。图执行、命令提交、GPU 完成和数据可供 CPU 读取是不同的事件。</p>
@@ -127,9 +137,14 @@ header a,header button{white-space:nowrap}@media(max-width:620px){header a[href=
 <figure><button aria-label="放大图 2"><img width="1000" height="490" style="height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ5MCIgdmlld0JveD0iMCAwIDEwMDAgNDkwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI0ODgiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzMCIgeT0iMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjMiIHk9IjU2IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wMjwvdGV4dD48dGV4dCB4PSIxMTYiIHk9IjU4IiBmaWxsPSIjMTIyZTQ4IiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWbvuWDj+i9ruaNouS4juaJq+aPj+S4remAlOaNouW4pzwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI5MCIgeDI9Ijk3MCIgeTI9IjkwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iMjQ3IiB5PSIxMzYiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuWQjOatpee/u+i9rDwvdGV4dD48dGV4dCB4PSI3NDUiIHk9IjEzNiIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5omr5o+P5Yiw5LiA5Y2K5pe25YiH5o2i5Zu+5YOPPC90ZXh0PjxsaW5lIHgxPSI0OTgiIHkxPSIxMTEiIHgyPSI0OTgiIHkyPSI0MTAiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSIiLz48dGV4dCB4PSIxMzIiIHk9IjE4MCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+57+76L2s5YmNPC90ZXh0PjxyZWN0IHg9IjQwIiB5PSIyMDAiIHdpZHRoPSIxODQiIGhlaWdodD0iNzMiIHJ4PSIxMiIgZmlsbD0iI2Q5ZjRlYiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxMzIiIHk9IjI0NS41IiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7or7vlj5YgQTwvdGV4dD48cmVjdCB4PSI0MCIgeT0iMzE1IiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjczIiByeD0iMTIiIGZpbGw9IiNlMmVmZmYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMTMyIiB5PSIzNjAuNSIgZmlsbD0iIzIyNTc5YyIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YaZ5YWlIEI8L3RleHQ+PHRleHQgeD0iMzY2IiB5PSIxODAiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPue/u+i9rOWQjjwvdGV4dD48cmVjdCB4PSIyNzQiIHk9IjIwMCIgd2lkdGg9IjE4NCIgaGVpZ2h0PSI3MyIgcng9IjEyIiBmaWxsPSIjZDlmNGViIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjM2NiIgeT0iMjQ1LjUiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuivu+WPliBCPC90ZXh0PjxyZWN0IHg9IjI3NCIgeT0iMzE1IiB3aWR0aD0iMTg0IiBoZWlnaHQ9IjczIiByeD0iMTIiIGZpbGw9IiNlMmVmZmYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzY2IiB5PSIzNjAuNSIgZmlsbD0iIzIyNTc5YyIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YaZ5YWlIEE8L3RleHQ+PGxpbmUgeDE9IjIzMSIgeTE9IjIzNyIgeDI9IjI2MiIgeTI9IjIzNyIgc3Ryb2tlPSIjNDc2MDc5IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxwYXRoIGQ9Ik0yNTUuNDEyMDA1Njk2Njc4NTMgMjQyLjY0NzUxMDY1ODA1MzkgTDI2NiAyMzcgTDI1NS40MTIwMDU2OTY2Nzg1MyAyMzEuMzUyNDg5MzQxOTQ2MVoiIHN0cm9rZT0iIzQ3NjA3OSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSIjNDc2MDc5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxsaW5lIHgxPSIyMzEiIHkxPSIzNTIiIHgyPSIyNjIiIHkyPSIzNTIiIHN0cm9rZT0iIzQ3NjA3OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIiLz48cGF0aCBkPSJNMjU1LjQxMjAwNTY5NjY3ODUzIDM1Ny42NDc1MTA2NTgwNTM5IEwyNjYgMzUyIEwyNTUuNDEyMDA1Njk2Njc4NTMgMzQ2LjM1MjQ4OTM0MTk0NjFaIiBzdHJva2U9IiM0NzYwNzkiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0iIzQ3NjA3OSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIiLz48cmVjdCB4PSI2MDIiIHk9IjE3NiIgd2lkdGg9IjMwOCIgaGVpZ2h0PSIyMDkiIHJ4PSIxMiIgZmlsbD0iIzEyMmU0OCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI2MTMiIHk9IjE4NyIgd2lkdGg9IjI4NiIgaGVpZ2h0PSI5NCIgcng9IjAiIGZpbGw9IiNlMmVmZmYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iNjEzIiB5PSIyODEiIHdpZHRoPSIyODYiIGhlaWdodD0iOTMiIHJ4PSIwIiBmaWxsPSIjZDlmNGViIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjcwNSIgeT0iMTg3IiB3aWR0aD0iMjEiIGhlaWdodD0iOTQiIHJ4PSIwIiBmaWxsPSIjMjI1NzljIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9Ijc2MCIgeT0iMjgxIiB3aWR0aD0iMjEiIGhlaWdodD0iOTMiIHJ4PSIwIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxsaW5lIHgxPSI1OTIiIHkxPSIyODEiIHgyPSI5MjAiIHkyPSIyODEiIHN0cm9rZT0iI2FlNDEwZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI5IDUiLz48bGluZSB4MT0iNTYzIiB5MT0iMTkxIiB4Mj0iNTYzIiB5Mj0iMzY2IiBzdHJva2U9IiM0NzYwNzkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHBhdGggZD0iTTU1Ny4zNTI0ODkzNDE5NDYxIDM1OS40MTIwMDU2OTY2Nzg1MyBMNTYzIDM3MCBMNTY4LjY0NzUxMDY1ODA1MzkgMzU5LjQxMjAwNTY5NjY3ODUzWiIgc3Ryb2tlPSIjNDc2MDc5IiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiM0NzYwNzkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iODAxIiB5PSIyMjQiIGZpbGw9IiMyMjU3OWMiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5pen5Zu+PC90ZXh0Pjx0ZXh0IHg9IjgwMSIgeT0iMzQ4IiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuaWsOWbvjwvdGV4dD48dGV4dCB4PSI1MDAiIHk9IjQ1MyIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YmN57yT5Yay5q2j5Zyo6KKr6K+75Y+W44CC5o2i5bin5pe25py65LiN5ZCM77yM5ZCM5LiA6L2u5omr5o+P5Y+v6IO96K+75Yiw5Lik5byg5Zu+44CCPC90ZXh0Pjwvc3ZnPg==" alt="两张缓冲图交换读写角色，扫描中途换帧导致同一竖线在上下区域错位"></button><figcaption><strong>图 02</strong>　左边展示同一块显存如何轮换角色。右边展示撕裂的来源。扫描器已经读过的上半部分保留旧位置，下半部分采用新位置，整张屏幕出现横向断层。</figcaption></figure>
 <p>显示器通常按行扫描。若屏幕以频率 <code>f</code>（Hz）刷新，固定刷新周期 <code>T = 1000 / f</code>。在理想的逐行扫描模型里，扫描进行到第 <code>t</code> 毫秒时切换缓冲，分界大约在画面高度的 <code>t / T</code> 处。实际硬件存在消隐区间、链路传输和面板处理，不能把这个估算当成实测行号。</p>
 <p><strong>垂直同步（VSync）</strong> 把换帧约束在允许的刷新边界。调用 <code>Present()</code> 提交呈现请求后，仍可能要等待 GPU 和显示系统。若下个刷新点没有新帧可用，屏幕继续显示旧内容。</p>
+<h3>把撕裂的位置反推回换图时刻</h3>
+<p>先只看一根随镜头横移的路灯杆。旧图里它在第 300 列，新图里它在第 312 列。假设一轮扫描把 1080 行均匀分布在 16.67 ms 里，并且允许立即换到新图。在开始后约 5 ms 换图，上方约 <code>1080 × 5 ÷ 16.67 ≈ 324</code> 行仍取自旧图，下面的行已经取自新图。灯杆会在画面约三成高处横向断开 12 像素。</p>
+<p>如果把镜头停住，让两张图的灯杆都落在第 300 列，即使扫描途中换过图，肉眼也很难凭这根杆子发现。验证撕裂时宜用横移的高对比竖线。估算位置时还要考虑消隐区与实际扫描方向。</p>
 <h3>两张图与三张图</h3>
 <p>双缓冲共有两张图，一张在显示，另一张可被渲染占用。严格双缓冲下，后一张图画好后若在等翻转，下一帧就可能没有可写目标。第三张图让 GPU 有机会提前继续工作。多出的空间会增加显存开销，也可能使更多旧输入排在队列中。</p>
 <p>例如 50 Hz 下每 20 ms 刷新一次，一帧要画 21 ms，且必须从头占用交换链图像。它会错过第 20 ms 的边界，直到第 40 ms 才能翻转。若此时才能开始下一帧，下一次翻转就要等到第 80 ms。若有空余图像，第二帧可以在第 21 ms 开始，提前准备后续内容。真实 UE 渲染可先使用离屏资源，等待位置不一定在整帧开头。</p>
+<p>不妨把三张图分别叫作 A、B、C。第 21 ms 时屏幕还在读 A，B 里已经画好了 F1，正在等第 40 ms 的翻转。此时有了 C，GPU 就能立刻画 F2。第 40 ms，B 接替 A，释放的 A 可以留给 F3。第 42 ms，C 画完，恰好还有 18 ms 可等下一次刷新。</p>
+<p>这样，第 60 ms 就能看到 F2。去掉 C，GPU 只能等到 A 释放再画，第 61 ms 才画完，眼看着刚错过第 60 ms 的边界。两条路径的绘制成本完全一样，相差的是<strong>有没有空图可写</strong>。</p>
 <h3>呈现策略与图像数量是两个设置</h3>
 <p>以下用 Vulkan 名称对照三种常见策略。可用模式应查询目标设备和表面支持情况。不同 API 的同类策略并不保证逐项完全等价。</p>
 <div class="scroll"><table>
@@ -157,6 +172,24 @@ header a,header button{white-space:nowrap}@media(max-width:620px){header a[href=
 </tr>
 </tbody></table></div>
 <p>Vulkan 中，应用取得可用图像，提交绘制，再提交呈现请求。信号量等同步原语让 GPU 在图像可写时开始使用，并让呈现等待绘制完成。CPU 可以更早排入请求。交换链图像数、允许同时在途的帧数、实际排队帧数需要分开测量。</p>
+<section class="lab" id="swap">
+<h4>交互实验 1　第三张图替谁省了时间？</h4>
+<p>0 ms 时屏幕正在显示 F0，GPU 开始画 F1。固定刷新、FIFO、每次只画一帧，从开工到翻转一直占用图像。先看前八次刷新，再把耗时从 21 ms 拖到 20 ms。</p>
+<div class="presets">
+<button data-values='{"refresh":50,"renderMs":21}'>50 Hz · 21 ms</button>
+<button data-values='{"refresh":60,"renderMs":17}'>60 Hz 临界点</button>
+<button data-values='{"refresh":60,"renderMs":8}'>画得更快</button>
+</div>
+<div class="controls">
+<label for="refresh">刷新率<output id="refreshVal" for="refresh"></output><input type="range" id="refresh" min="50" max="144" value="50" data-unit=" Hz"></label>
+<label for="renderMs">画一帧<output id="renderMsVal" for="renderMs"></output><input type="range" id="renderMs" min="1" max="40" value="21" data-unit=" ms"></label>
+</div>
+<div class="metric" id="swapStats"></div>
+<p class="track-title">双缓冲</p><div class="slots" id="double"></div>
+<p class="track-title">三缓冲</p><div class="slots" id="triple"></div>
+<p class="note">每格是一轮刷新。绿色换上新图，橙色重复上一张。恰好在刷新点画完也算赶上。</p>
+<div class="live" aria-live="polite" id="swapText"></div>
+</section>
 <h3 id="q02" class="exercise">练习 02</h3>
 <ol>
 <li>固定 60 Hz、关闭 VRR、开启 VSync。GPU 每帧需要 17 ms，严格的双缓冲模型下为何可能只有 30 FPS？</li>
@@ -170,18 +203,102 @@ header a,header button{white-space:nowrap}@media(max-width:620px){header a[href=
 <h3>无边框窗口也可能直接显示</h3>
 <p>Windows 的桌面窗口管理器（DWM）负责组合各个窗口的内容。合成路径可能引入额外工作和等待。使用 DXGI Flip Model 时，符合覆盖范围、尺寸和硬件条件的窗口可能进入独立翻转（Independent Flip），或通过多平面叠加（MPO）在扫描时组合多个图层。</p>
 <p>因此，判断呈现路径应查看 PresentMon 的 <code>Present Mode</code>，再比较同一场景下的延迟和显示间隔。仅凭菜单里写着“独占全屏”或“无边框”，无法断定一定相差一帧。</p>
-<h3>为什么低分辨率场景仍能配上清晰文字</h3>
-<figure><button aria-label="放大图 3"><img width="1000" height="500" style="height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDEwMDAgNTAwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI0OTgiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzMCIgeT0iMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjMiIHk9IjU2IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wMzwvdGV4dD48dGV4dCB4PSIxMTYiIHk9IjU4IiBmaWxsPSIjMTIyZTQ4IiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWwhuWcuuaZr+WIhui+qOeOh+S4jueVjOmdouWIhui+qOeOh+WIhuW8gDwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI5MCIgeDI9Ijk3MCIgeTI9IjkwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHJlY3QgeD0iMzUiIHk9IjE4MyIgd2lkdGg9IjE5NyIgaGVpZ2h0PSIxMTQiIHJ4PSI1IiBmaWxsPSIjMTIyZTQ4IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjM5IiB5PSIxODciIHdpZHRoPSIxODkiIGhlaWdodD0iMTA2IiByeD0iMiIgZmlsbD0iI2VlZjRmOCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIxODIuNjQwMDAwMDAwMDAwMDEiIGN5PSIyMTUuNjIiIHI9IjE0LjE3NDk5OTk5OTk5OTk5OSIgZmlsbD0iI2ZmYmQ2MyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMzkgMjkzIGw0OS4xNCAtNzQuMTk5OTk5OTk5OTk5OTkgbDQ1LjM2IDQ3LjcgbDI2LjQ2IC0zNi4wNCBMMjI4IDI5M1oiIHN0cm9rZT0iIzQ3NjA3OSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjNDc2MDc5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxyZWN0IHg9IjM0MSIgeT0iMTYyIiB3aWR0aD0iMjY2IiBoZWlnaHQ9IjE1MyIgcng9IjUiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMzQ1IiB5PSIxNjYiIHdpZHRoPSIyNTgiIGhlaWdodD0iMTQ1IiByeD0iMiIgZmlsbD0iI2UyZWZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSI1NDEuMDgiIGN5PSIyMDUuMTUiIHI9IjE5LjM0OTk5OTk5OTk5OTk5OCIgZmlsbD0iI2ZmYmQ2MyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMzQ1IDMxMSBsNjcuMDggLTEwMS41IGw2MS45MTk5OTk5OTk5OTk5OTUgNjUuMjUgbDM2LjEyMDAwMDAwMDAwMDAwNSAtNDkuMzAwMDAwMDAwMDAwMDA0IEw2MDMgMzExWiIgc3Ryb2tlPSIjMjI1NzljIiBzdHJva2Utd2lkdGg9IjAiIGZpbGw9IiMyMjU3OWMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHJlY3QgeD0iNzAzIiB5PSIxNjUiIHdpZHRoPSIyNTUiIGhlaWdodD0iMTQ3IiByeD0iNSIgZmlsbD0iIzEyMmU0OCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSI3MDciIHk9IjE2OSIgd2lkdGg9IjI0NyIgaGVpZ2h0PSIxMzkiIHJ4PSIyIiBmaWxsPSIjZDlmNGViIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9Ijg5NC43MiIgY3k9IjIwNi41MyIgcj0iMTguNTI1IiBmaWxsPSIjZmZiZDYzIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik03MDcgMzA4IGw2NC4yMiAtOTcuMyBsNTkuMjggNjIuNTUwMDAwMDAwMDAwMDA0IGwzNC41ODAwMDAwMDAwMDAwMDUgLTQ3LjI2MDAwMDAwMDAwMDAwNSBMOTU0IDMwOFoiIHN0cm9rZT0iIzAwNkQ2NSIgc3Ryb2tlLXdpZHRoPSIwIiBmaWxsPSIjMDA2RDY1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxyZWN0IHg9IjcxNiIgeT0iMTc3IiB3aWR0aD0iMTAyIiBoZWlnaHQ9IjMyIiByeD0iNSIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3MjUiIHk9IjIwMSIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5IUCAgMTAwPC90ZXh0PjxsaW5lIHgxPSI4MTguNSIgeTE9IjIzOC41IiB4Mj0iODQyLjUiIHkyPSIyMzguNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxsaW5lIHgxPSI4MzAuNSIgeTE9IjIyNi41IiB4Mj0iODMwLjUiIHkyPSIyNTAuNSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxsaW5lIHgxPSIyNDIiIHkxPSIyNDAiIHgyPSIzMjciIHkyPSIyNDAiIHN0cm9rZT0iIzQ3NjA3OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIiLz48cGF0aCBkPSJNMzIwLjQxMjAwNTY5NjY3ODUzIDI0NS42NDc1MTA2NTgwNTM5IEwzMzEgMjQwIEwzMjAuNDEyMDA1Njk2Njc4NTMgMjM0LjM1MjQ4OTM0MTk0NjFaIiBzdHJva2U9IiM0NzYwNzkiIHN0cm9rZS13aWR0aD0iMSIgZmlsbD0iIzQ3NjA3OSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIiLz48bGluZSB4MT0iNjE4IiB5MT0iMjQwIiB4Mj0iNjg5IiB5Mj0iMjQwIiBzdHJva2U9IiM0NzYwNzkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHBhdGggZD0iTTY4Mi40MTIwMDU2OTY2Nzg1IDI0NS42NDc1MTA2NTgwNTM5IEw2OTMgMjQwIEw2ODIuNDEyMDA1Njk2Njc4NSAyMzQuMzUyNDg5MzQxOTQ2MVoiIHN0cm9rZT0iIzQ3NjA3OSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSIjNDc2MDc5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjEzNSIgeT0iMTM5IiBmaWxsPSIjODQ2MjEyIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7liJ3lp4vlnLrmma88L3RleHQ+PHRleHQgeD0iMTM1IiB5PSIzNjIiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEyODAgw5cgNzIwPC90ZXh0Pjx0ZXh0IHg9IjEzNSIgeT0iMzk3IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lh6DkvZXjgIHnnYDoibI8L3RleHQ+PHRleHQgeD0iNDc1IiB5PSIxMzkiIGZpbGw9IiMyMjU3OWMiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS4u+WNh+mHh+agt+S4juWQjuWkhOeQhjwvdGV4dD48dGV4dCB4PSI0NzUiIHk9IjM2MiIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTkyMCDDlyAxMDgwPC90ZXh0Pjx0ZXh0IHg9IjQ3NSIgeT0iMzk3IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ml7bln5/ph43lu7o8L3RleHQ+PHRleHQgeD0iODMwIiB5PSIxMzkiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS6jOasoeWNh+mHh+agt+S4jiBVSTwvdGV4dD48dGV4dCB4PSI4MzAiIHk9IjM2MiIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjU2MCDDlyAxNDQwPC90ZXh0Pjx0ZXh0IHg9IjgzMCIgeT0iMzk3IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7nqbrpl7TmlL7lpKflkI7nu5jliLYgVUk8L3RleHQ+PHRleHQgeD0iNTAwIiB5PSI0NjMiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuekuuS+i+WwuuWvuOS7heihqOekuuWDj+e0oOaVsOmHj+OAguS4ieW5heeUu+mdouWNoOeUqOeahOWxj+W5lemdouenr+ebuOWQjOOAgjwvdGV4dD48L3N2Zz4=" alt="三档分辨率下的场景处理顺序，原生分辨率界面在最后叠加"></button><figcaption><strong>图 03</strong>　一种可选的分辨率分配。早期几何和着色以较低分辨率处理，后处理与最终 UI 可以在不同分辨率上运行。数值为示意，实际顺序还受渲染路径和具体效果影响。</figcaption></figure>
-<ul>
-<li><strong>动态分辨率</strong>调整初始场景分辨率，帮助 GPU 在复杂场景里守住帧预算。</li>
-<li><strong>主升采样（Primary Upscale）</strong> 可使用 TSR 等时域算法，借助历史信息重建更高分辨率的画面。后续部分特效按这一中间分辨率处理。</li>
-<li><strong>二次升采样（Secondary Upscale）</strong> 可用空间滤波将中间图像放大到最终输出尺寸。随后在最终尺寸绘制屏幕空间 UI，文字无需跟随场景一起放大。</li>
-</ul>
-<p>原教程的勘误指出，PC 打包游戏不能根据系统 DPI 超过 100% 就断言二次升采样已启用。检查 <code>r.SecondaryScreenPercentage.GameViewport</code> 和 <code>r.Upscale.Quality</code>，同时核实实际渲染分辨率。高分辨率输出仍会消耗显存和带宽，低功耗设备也应测量直接降低输出分辨率的结果。</p>
+<h3 id="upscale-path">一辆车开过路灯，画面要换几次尺寸？</h3>
+<p>把镜头固定在街边。一辆橙色的车从左往右开，车灯很亮，车后有一道带砖缝的墙。屏幕中央还有一个细准星。车身、墙面、光晕和准星最后都会出现在同一块屏幕上，却在一帧里的不同位置参与绘制。</p>
+<p>沿用<a href="https://dev.epicgames.com/community/learning/tutorials/DEwL/unreal-engine-a-frame-s-life-frame-timing-synchronization-and-latency-in-ue#secondaryupscale">原教程的三档分辨率</a>。场景随负载在大约 800～1080p 间变化，主升采样重建到 1440p，二次升采样再放大到 4K。下面让车灯穿过整条路径，看看哪一步能改变它的颜色，哪一步还知道它在往哪里走。</p>
+{% capture illustration %}{% include frame-life/render-path.svg %}{% endcapture %}
+<figure id="renderPath"><button aria-label="放大图 03"><img width="1000" height="760" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="动态场景先处理几何和景深，TSR 后进行运动模糊、泛光和色调映射，空间升采样后再绘制 UI 并交给后缓冲"></button><figcaption><strong>图 03</strong>　原教程采用的三档尺寸与九个环节。沿第一行走到 TSR 时跨过第一道分界，沿第三行读到 Upscale 时跨过第二道分界。</figcaption></figure>
+<blockquote><p><strong>读图时留意两道分界。</strong>图中按桌面延迟渲染、开启 TSR 和二次空间升采样的例子讲解。每一行的尺寸指这一段的主要视图。景深、泛光等效果会使用自己的中间纹理，某些步骤还可合并或关闭。这里把相关任务放在一起讲，不能用方框的宽度估算 GPU 时间。</p></blockquote>
+<h3 id="scene-pass">A　车灯被画出来之前，GPU 已经知道了什么？</h3>
+<p><strong>先决定这一帧画多大。</strong> 假设目标是 60 FPS，一帧约有 16.67 ms。车驶入闹市，最近几帧的 GPU 耗时持续超过预算。启用了<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/dynamic-resolution-in-unreal-engine">动态分辨率</a>的项目可以根据历史负载，在允许范围内调低主屏幕百分比。若把高度从 1080 降到 900，宽度也同比降低，参与全尺寸场景着色的像素剩下约 69.4%。地图里的车和路灯仍然那么多，GT 更新车辆位置所需的工作也没有随之消失。</p>
+<p><strong>接着找出屏幕上看得到的表面。</strong> 假想一条视线穿过车门，最后落在围墙上。深度测试让较近的不透明车门挡住后面的墙。在常见的延迟渲染路径中，Base Pass 把基础色、法线、粗糙度等表面信息写入一组叫作 GBuffer 的纹理。光照阶段读取这些信息，结合光源与阴影计算场景颜色。光滑车漆和粗糙砖墙即使底色接近，在路灯下也会有截然不同的高光。</p>
+{% capture illustration %}{% include frame-life/scene-buffers.svg %}{% endcapture %}
+<figure><button aria-label="放大图 03a"><img width="1000" height="635" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="同一辆橙色汽车对应的材质属性、深度、屏幕速度和光照结果"></button><figcaption><strong>图 03a</strong>　用一幅示意图代表一组材质属性。近处用浅色表示，箭头表示车身移动方向。图中用色和箭头只为读图方便，不代表实际缓冲区的编码格式。</figcaption></figure>
+<p><strong>车门有多远，和它往哪儿动，是两个问题。</strong> 镜头静止时，车门在上一帧和当前帧的投影不同，围墙的投影却几乎没变。速度缓冲记录了这种屏幕空间位移，供后续重建与模糊使用。转动相机再看，静止的墙也可能在画面上移动。若只看车辆的世界速度，就解释不了这个现象。</p>
+<p><strong>在这个例子里，先做景深（DoF）。</strong> 把焦点放在车门上。景深根据像素深度与对焦距离等因素估算散焦范围，门把手仍然清晰，远处的灯逐渐变成光斑。主升采样拿到的场景颜色里已经带有这种虚化。此时再提高输出分辨率，不能凭空找回有意模糊掉的墙缝。</p>
+<h3 id="temporal-pass">B　TSR 如何决定上一帧还能信多少？</h3>
+<p>假设当前帧画到了 1920 × 1080，而接下来要交付 2560 × 1440。前者约有 207 万个像素，后者约有 369 万个。缺少的细节从哪里来？时域超级分辨率（TSR）让各帧的投影有细微的亚像素偏移，同一条边就有机会在几帧里被不同位置的样本覆盖。要把这些样本用起来，首先得认出它们是否来自同一块表面。</p>
+{% capture illustration %}{% include frame-life/history-edge.svg %}{% endcapture %}
+<figure><button aria-label="放大图 03b"><img width="1000" height="666" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="车身右移，车门 A 能在上一帧找到同一表面，墙面 B 在上一帧被车尾挡住"></button><figcaption><strong>图 03b</strong>　固定镜头看两处。绿色 A 随车移动，黄色 B 保持同一屏幕坐标。把后者当成前者处理，就可能把车漆颜色留在墙上。</figcaption></figure>
+<ol>
+<li><strong>重投影。</strong> 假设在同一坐标尺度下，A 点从横坐标 100 移到 106。沿该点的运动往回找，应优先查看上一帧的 100 附近。直接把两帧的 106 叠起来，会把车门上的另一处纹理混进来。实际映射还要处理不同视图尺寸和采样偏移。</li>
+<li><strong>判断历史是否有效。</strong> B 点的墙刚从车后露出，上一帧对应位置是车漆。这里发生了遮挡解除（Disocclusion）。TSR 会利用深度与速度线索识别这类区域，并评估前后帧的着色差异。上一帧的颜色若保留过多，车尾就会拖出一小段橙色。</li>
+<li><strong>更新历史。</strong> 对齐可靠的区域可以积累细节。刚露出来的墙需要更多依靠当前帧，等新的样本逐渐积累。更新后的历史继续供后续帧使用，同时交出本帧重建结果。历史纹理还可以有自己的分辨率，图中的 1440p 指交给后处理的图像。</li>
+</ol>
+<p>到这里，车门的轮廓已经重建好，车灯却还没有最终的观感。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-upscalers-in-unreal-engine?application_version=5.7">时域升采样位于景深与运动模糊之间</a>。沿图 03 的第二行，依次试着关掉下面三个效果。</p>
+<div class="scroll"><table>
+<thead><tr><th>任务</th><th>拿到哪些信息，接着做什么</th><th>拿同一盏车灯作对照</th></tr></thead>
+<tbody>
+<tr><td>运动模糊<br>Motion Blur</td><td>根据屏幕速度和曝光区间，沿运动方向对场景颜色取样。实际实现可复用 TSR 准备的速度数据。</td><td>灯随车横移时拉出有方向的亮带。只关运动模糊，灯后仍有旧轮廓，再查时域历史。</td></tr>
+<tr><td>泛光<br>Bloom</td><td>将明亮区域的能量扩散到邻近位置。常见实现分多档尺寸过滤，再将不同宽度的结果合成。</td><td>停车后亮带消失，车灯周围仍可有光晕。降低泛光强度，主要变化在灯芯周围。</td></tr>
+<tr><td>色调映射<br>Tonemap</td><td>把场景中跨度很大的亮度映射到显示输出可表达的范围。观察时固定曝光，避免自动曝光同时调整。</td><td>比较映射前后的灯芯、车漆反光与暗墙。高亮可能被压到接近白色，墙缝的明暗对比也会变。</td></tr>
+</tbody></table></div>
+<p>挑一帧，把车灯附近横向七个样本抄出来。为了能手算，先让灯芯的单通道亮度为 9，其余位置为 0。用三格等权平均模拟一次水平运动模糊，9 就分到了相邻三格，每格为 3。下一步再把模糊后的结果分出一份，做一次更宽的光晕。</p>
+{% capture illustration %}{% include frame-life/lamp-passes.svg %}{% endcapture %}
+<figure><button aria-label="放大图 03c"><img width="1000" height="662" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="同一行的七个亮度值从单点变成三格亮带，再向外泛光，最后逐点压缩亮度"></button><figcaption><strong>图 03c</strong>　为分清三种作用，使用可手算的一维滤波和简单曲线。UE 的实际运动模糊、Bloom 与色调映射有各自的实现与参数。</figcaption></figure>
+<p><strong>沿灯芯右边第二格往下读。</strong> 这一格在运动模糊后还是 0，左邻是 3，右邻是 0。取左、中、右三格，权重分别为 ¼、½、¼，把结果乘 0.5 再加回原值，得到 <code>0 + 0.5 × (3 × ¼ + 0 × ½ + 0 × ¼) = 0.375</code>。灯芯自己则从 3 增到 4.5。最后逐点用 <code>v / (1 + v)</code> 压缩，外圈变成约 0.273，灯芯变成约 0.818。注意最外侧的零始终是零。最后一步改变了亮度关系，没有把光再推远一格。</p>
+<p>这也解释了一个常见的测量结果。只降低主比例，几何着色变快了，色调映射却没省多少。因为本例中后者仍对着同一张 1440p 的图工作。要改变它收到的尺寸，得回头看 TSR 被要求输出多大。</p>
+<h3 id="spatial-pass">C　从 1440p 到 4K，准星为什么能保持一像素宽？</h3>
+<p>现在场景颜色已经定下来了。对 3840 × 2160 的每个输出像素，先找到它在 2560 × 1440 源图上的位置。若只看水平方向，把源像素中心记为整数、两张图边界对齐，输出列 <code>i</code> 对应 <code>u = (i + 0.5) × 2560 / 3840 − 0.5</code>。例如第 100 列（从零数）落在源图的 66.5，正好处在第 66 与 67 列之间。</p>
+<p>怎么把两个像素之间的位置变成一个颜色？先看最容易手算的双线性滤波。另取一个便于演算的采样位置 P，距左边四分之一格，距上边半格。这里只演示一个颜色通道，便于把四个样本的贡献逐项算清。</p>
+{% capture illustration %}{% include frame-life/spatial-sample.svg %}{% endcapture %}
+<figure><button aria-label="放大图 03d"><img width="1000" height="610" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="给定四个样本和采样位置，先算两行各自的插值，再算出 0.425"></button><figcaption><strong>图 03d</strong>　这里选双线性滤波来演算。实际使用哪种空间滤波由渲染路径和配置决定。</figcaption></figure>
+<p>四个权重来自两次插值。左上角离 P 水平较近，贡献是 <code>0.75 × 0.5 = 37.5%</code>。右上角只有 <code>0.25 × 0.5 = 12.5%</code>。这一步只从当前图里取值，没有回头查看上一帧，也没有重新画车。若一根极细的天线已经从源图消失，单靠邻域插值很难知道那里原本有一根线。</p>
+<p><strong>最后才画屏幕界面。</strong> 假设在 1440p 场景里先画一条宽 1 像素的白线，放到 4K 时几何宽度变成 1.5 像素，亮度容易分摊到相邻列。若把准星留到空间放大之后，按输出像素对齐，就能只覆盖指定的一列。贴在车门上的数字属于场景，会经历前面的处理。屏幕角落的车速表若由最终 UI 层绘制，就能避开这些步骤。</p>
+<p>场景和界面合到后缓冲后，应用才有包含完整内容的图像可供呈现。回想第二章，画完这张图与显示器扫到准星之间，仍然可能隔着队列和刷新边界。</p>
+<h3>主比例和二次比例，到底各除以谁？</h3>
+<p>从输出尺寸往回推最清楚。先保留 2160p 的后缓冲，把后处理目标定在 1440p，二次屏幕百分比约为 <code>1440 ÷ 2160 = 66.67%</code>。这一帧以 1080p 起步，主比例就是 <code>1080 ÷ 1440 = 75%</code>。两个比例相乘才是内部场景相对最终输出的线性比例，也就是 50%。</p>
+<p>两条路径都能从 1080p 走到 4K。直接让 TSR 输出 4K，可以省去一次空间放大，但后面的全尺寸效果也要面对 4K。先重建到 1440p，再做一次空间放大，能把这部分中间像素数降到原来的 <code>(1440 ÷ 2160)² ≈ 44.44%</code>。比较这两条路径时，记得把主比例从 75% 改成 50% 才能保持场景输入不变。</p>
+<section class="lab" id="upscale">
+<h4>交互实验 2　同一辆车，两条通往 4K 的路径</h4>
+<p>固定输出 3840 × 2160。先切换两个 1080p 预设，只看中间一行的变化。再改为繁忙场景，看看哪一行的工作范围缩小了。</p>
+<div class="presets">
+<button data-values='{"sceneHeight":1080,"postHeight":1440}'>1080p → 1440p → 4K</button>
+<button data-mode="direct" data-values='{"sceneHeight":1080,"postHeight":2160}'>1080p → 4K</button>
+<button data-values='{"sceneHeight":800,"postHeight":1440}'>繁忙场景 · 800p</button>
+</div>
+<div class="controls">
+<label for="sceneHeight">场景高度<output for="sceneHeight"></output><input id="sceneHeight" type="range" min="800" max="1080" step="10" value="1080" data-unit="p"></label>
+<label for="postHeight">TSR 输出高度<output for="postHeight"></output><input id="postHeight" type="range" min="1440" max="2160" step="180" value="1440" data-unit="p"></label>
+</div>
+<div class="metric" id="resolutionStats"></div>
+<div id="areaBars"></div>
+<p class="note">横条表示视图像素数，宽度按 16∶9 四舍五入。滑块用于比较不同配置，实际引擎还可能对齐尺寸。像素数不能直接换算为 GPU 耗时。</p>
+<div id="scaleReport" class="live" aria-live="polite"></div>
+<h5>放大一个像素，亲手复算图 03d</h5>
+<p>下面单独观察空间滤波。把 P 放在四个采样点之间，拖到角上，再移到正中央。可以直接拖动 P，也可以使用下方的两个滑块。即使上方切到直接输出 4K，这张局部演算图仍可单独使用。</p>
+<div class="controls">
+<label for="pixelX">距左侧<output for="pixelX"></output><input id="pixelX" type="range" min="0" max="100" step="5" value="25" data-unit="%"></label>
+<label for="pixelY">距上侧<output for="pixelY"></output><input id="pixelY" type="range" min="0" max="100" step="5" value="50" data-unit="%"></label>
+</div>
+<div class="probe"><div id="pixelGrid" role="img"><i>P</i></div><div id="sampleWeights"></div></div>
+<div id="pixelReport" class="live" aria-live="polite"></div>
+</section>
+<h3>在自己的项目里，怎样找到这两次放大？</h3>
+<ol>
+<li><strong>先确定运行环境。</strong> 分开记录编辑器视口和打包游戏的分辨率。原作者在文字版中更正了直播里的 DPI 说法。PC 打包游戏默认不因系统缩放超过 100% 就打开二次升采样。编辑器里还要看 <code>r.Editor.Viewport.HighDPI</code>。主机、移动设备则可能由设备配置指定。</li>
+<li><strong>把尺寸记下来。</strong> 固定机位和曝光，先关闭动态分辨率的波动。在启用 TSR 的开发环境里，用 <code>Show VisualizeTemporalUpscaler</code> 看输入输出，再对照后缓冲尺寸。若看到 1080p 进、1440p 出，而最终输出为 2160p，就去找色调映射之后、屏幕 UI 之前的尺寸变化。</li>
+<li><strong>按问题选视图。</strong> 车尾有重影时，用 <code>Show VisualizeMotionBlur</code> 看运动矢量，用 <code>Show VisualizeReprojection</code> 查前一帧对齐情况，再用 <code>Show VisualizeTSR</code> 看新露出的区域。若 TSR 输出干净，到了最终图才软，优先对照空间滤波前后。可视化入口和可用性以项目版本与构建配置为准。</li>
+<li><strong>分两次做性能对照。</strong> 先固定场景与输出，比较有无中间档的两次采样。再固定三档尺寸，只换滤波算法。用 <code>ProfileGPU</code> 查找相关 Pass，并在同一段相机运动中重复采集。把 TSR、后处理、空间放大和 UI 分开记，最后再比较整帧和屏幕上的结果。</li>
+</ol>
+<p><code>r.SecondaryScreenPercentage.GameViewport</code> 控制中间视图相对输出的比例，适合在配置中指定。<code>r.Upscale.Quality</code> 用来选择适用空间放大路径的滤波质量。把质量调高并不会自动启用缺席的二次放大。原文所列的档位可以这样比较。</p>
+<div class="scroll"><table><thead><tr><th>档位</th><th>取样方法</th><th>盯着哪里看</th></tr></thead><tbody>
+<tr><td>0 / 1</td><td>最近邻 / 双线性</td><td>观察单像素线，前者保留方块边界，后者会混合邻近颜色。</td></tr>
+<tr><td>2 / 3</td><td>方向性模糊加锐化 / 5 次采样的 Catmull–Rom 双三次近似</td><td>原教程列 3 为默认。放大斜线、远处招牌，对比字边是否柔化或出现亮边。</td></tr>
+<tr><td>4 / 5</td><td>13 次采样的 Lanczos 3 / 36 次采样的高斯滤波与锐化</td><td>同时检查亮暗交界与 Pass 耗时。更大的取样范围会带来额外工作。</td></tr>
+</tbody></table></div>
+<p>若设备在 4K 输出下已经受显存容量或带宽限制，还要加一组降低后缓冲尺寸的对照。此时显示链路仍可能把整张图放大到面板尺寸，连 UI 也跟着缩放。选择方案前，同时查看小字、运动边缘和帧时间。</p>
+<h3>再换一台 1440p 显示器，算一遍像素预算</h3>
+<p>下面换用练习 03 的输出尺寸。让场景从 1280 × 720 起步，主升采样重建到 1920 × 1080，再放大至 2560 × 1440。相对最终图，第一张的宽和高都减半，像素只剩四分之一。中间那张的宽高各占 75%，像素数已经达到最终图的 56.25%。</p>
+{% capture illustration %}{% include frame-life/detail-3.svg %}{% endcapture %}
+<figure><button aria-label="放大图 03e"><img width="1000" height="528" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="三档分辨率的像素数和一组假设的 GPU 开销，14 ms 降到 9 ms"></button><figcaption><strong>图 03e</strong>　相对输出，720p 的像素数只占四分之一。下半图假定只有绿色那一段随像素数等比例缩放，橙色是新增的重建成本。</figcaption></figure>
+<p>假设 GPU 原先要用 14 ms，其中 8 ms 花在与像素数成正比的工作上，另外 6 ms 不随这次调整变化。现在只把前一部分降到四分之一，再花 1 ms 重建画面，合计 <code>6 + 8 ÷ 4 + 1 = 9 ms</code>。若整帧原来只有 1 ms 能随像素数缩放，同样花 1 ms 升采样，反而会多用 0.25 ms。</p>
+<p>做一次对照时，把镜头停在同一处，固定动态分辨率，分别记下主升采样前、后以及画 UI 时的实际绘制范围。再比较每个 Pass 的 GPU 时间。若轮廓变软而准星仍锐利，先找准星在哪一步叠上去。若帧率没变，再去看此刻是谁在等谁。</p>
 <h3 id="q03" class="exercise">练习 03</h3>
 <ol>
 <li>浏览器、游戏、音量浮层重叠时，谁决定 Windows 桌面上各图层最终如何显示？</li>
 <li>独占全屏和无边框全屏的延迟一定不同吗？如何验证？</li>
+<li>固定 4K 输出，比较 1080p → 1440p → 4K 和 1080p → 4K 两条路径。怎样设置比例才能只改变中间尺寸？车尾拖影和准星变软分别应先检查哪一步？</li>
 <li>显示器为 2560 × 1440，目标是让主要场景着色接近 1280 × 720 的成本，同时保住原生文字与按钮清晰度。如何安排分辨率与绘制顺序？</li>
 </ol>
 <p><a class="jump" href="#a03">查看第 03 组答案</a></p>
@@ -219,6 +336,32 @@ header a,header button{white-space:nowrap}@media(max-width:620px){header a[href=
 </tr>
 </tbody></table></div>
 <p>在各阶段独占不同资源、前后帧充分重叠、工作稳定、没有外部限速的简化模型里，稳态帧间隔接近各阶段耗时的最大值。若同一帧的每个阶段必须完整结束才能开始下一段，其无等待延迟等于各段之和。实际 UE 中可能分批提交，求单帧延迟应找<strong>关键路径</strong>，即决定最终完成时刻的最长依赖路径。</p>
+<p>把图 04 中等长的小格换成真正的毫秒数。GT 从 0 跑到 8，RT 从 8 跑到 15，RHI 再做到 19，GPU 到 31 才完成 F0。F1 的命令第 27 ms 就齐了，可 GPU 还在忙 F0。多出的 4 ms 会记在哪一帧身上？顺着下面第二种颜色往右看。</p>
+<section class="lab" id="pipeline">
+<h4>交互实验 3　把 GPU 的 12 ms 减半，帧率会翻倍吗？</h4>
+<p>让五帧依次通过四个阶段。每个阶段一次处理一帧，上一段完成、当前阶段空闲时才能开工。暂时解除帧率和在途帧数限制，看看谁先排起队。</p>
+<div class="presets">
+<button data-values='{"gtMs":8,"rtMs":7,"rhiMs":4,"gpuMs":12}'>原始耗时</button>
+<button data-values='{"gtMs":8,"rtMs":7,"rhiMs":4,"gpuMs":6}'>GPU 减半</button>
+<button data-values='{"gtMs":8,"rtMs":14,"rhiMs":4,"gpuMs":6}'>RT 变慢</button>
+</div>
+<div class="controls">
+<label for="gtMs">GT<output id="gtMsVal" for="gtMs"></output><input type="range" id="gtMs" min="1" max="20" value="8" data-unit=" ms"></label>
+<label for="rtMs">RT<output id="rtMsVal" for="rtMs"></output><input type="range" id="rtMs" min="1" max="20" value="7" data-unit=" ms"></label>
+<label for="rhiMs">RHI<output id="rhiMsVal" for="rhiMs"></output><input type="range" id="rhiMs" min="1" max="20" value="4" data-unit=" ms"></label>
+<label for="gpuMs">GPU<output id="gpuMsVal" for="gpuMs"></output><input type="range" id="gpuMs" min="1" max="20" value="12" data-unit=" ms"></label>
+</div>
+<div class="plot"><svg id="stages" role="img" aria-label="五帧依次经过游戏、渲染、RHI 和 GPU 四个阶段的起止时刻" viewBox="0 0 720 234"></svg></div>
+<p class="note">同色块属于同一帧，从左到右是 F0 至 F4。留白表示该阶段空闲。</p>
+<div class="metric" id="stageStats"></div>
+<div class="live" aria-live="polite" id="stageText"></div>
+</section>
+<h3>同一帧从 GT 走到 GPU，传过去的是什么？</h3>
+<p>回到第三章的街道。第 42 帧收到一次开灯输入，车前本来是暗的。GT 改变车灯状态并更新车辆变换。RT 消费渲染侧的变化，为这台相机组织可见对象、光照和后处理工作。RHI 将命令翻译成平台图形 API 可以提交的工作。最后 GPU 才真的改写画面里的像素。</p>
+{% capture illustration %}{% include frame-life/frame-work.svg %}{% endcapture %}
+<figure><button aria-label="放大图 04b"><img width="1000" height="640" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="第 42 帧从 GT 输入经 RT、RHI 和 GPU，到后缓冲就绪，各阶段分别交付状态、依赖、命令和图像"></button><figcaption><strong>图 04b</strong>　时间来自同一条假想记录。为便于跟踪，先把一帧内的工作画成串行。真实管线可以分批交付，各线程也能同时处理其他帧。</figcaption></figure>
+<p><strong>拿两张纹理跟一次依赖。</strong> 将场景颜色叫作 A，重建后的颜色叫作 B。光照和景深为当前帧准备输入。TSR 读取当前颜色、运动信息和历史，写入 B。运动模糊接下来要读 B。即使 CPU 很快就把这几个 Pass 都登记完，GPU 也要等 B 可读后才能消费相应内容。<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/render-dependency-graph-in-unreal-engine?application_version=5.7">渲染依赖图</a>利用声明的资源访问关系安排执行、资源生命周期和必要的同步。</p>
+<p>若还想在 CPU 上统计这盏灯有多亮，可以在 GPU 上先算出一个小结果，再安排回读拷贝。第 42 帧发出请求，把帧号一同保存。后续帧检查回读是否就绪，就绪后才读取结果。假如第 44 帧才读到，曲线上仍应把亮度标在第 42 帧。否则就会误以为开灯晚了两帧。</p>
 <h3>为什么渲染线程需要一份独立的数据</h3>
 <p>当 GT 开始修改下一帧的位置时，RT 可能还在绘制上一帧。若延迟执行的命令直接解引用某个 Actor，可能看到错误帧的数据，也可能访问已释放对象。组件可通过 <code>FPrimitiveSceneProxy</code> 维护渲染侧状态，GT 通过排队命令传递必要的变化。</p>
 <pre><code class="language-cpp">// 示意。只传递独立的数值快照，不保留 Actor 的地址。
@@ -230,6 +373,7 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
     });
 </code></pre>
 <p>涉及 GPU 资源时，线程执行完毕和显存可回收是不同的里程碑。<code>FRenderCommandFence</code> 可跟踪渲染命令的进度。具体资源是否仍在被 GPU 使用，还要遵循 RHI 的资源引用与释放机制。</p>
+<p>给上面的命令加一个帧号就容易看出问题。第 42 帧入队时，角色在 100 cm。GT 随后把它移动到 120 cm，RT 才开始执行第 42 帧的命令。即使给读取加锁，读到的也可能是合法的 120 cm。锁能约束读写的先后，却找不回第 42 帧的 100 cm。按值传递的快照恰好保留了那一刻。</p>
 <h3 id="q04" class="exercise">练习 04</h3>
 <ol>
 <li>GT、RT、RHI、GPU 的耗时依次为 8、7、4、12 ms。若前三段由一个 CPU 线程串行完成，之后再拆成可跨帧并行的三段，理论稳态帧间隔如何变化？同一帧的依赖是否消失？</li>
@@ -246,6 +390,12 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <p><strong>RHI。</strong> 先前 GPU 工作还未结束时，RHI 可能在同步点等待。另一个可能的阻塞位置是图形 API 的呈现调用。这两类等待的解除条件不同。</p>
 <p><strong>RT。</strong> 在原文讨论的非 Nanite 路径中，硬件遮挡查询（HOQ）由 GPU 生成结果，后续帧的 CPU 可见性工作需要这些结果。<code>WaitForVisibilityTasks</code> 和 <code>SyncPoint_Wait - GPUOcclusion</code> 跨度很长，可能只代表上一帧的 GPU 迟迟没有走到产生结果的位置。Nanite 的 GPU 侧层次深度剔除可避开这条特定的 CPU 往返路径。</p>
 <p><strong>工作线程。</strong> 当 Worker 因依赖阻塞并允许 Oversubscription 时，调度器可以临时唤醒备用 Worker 执行其他就绪任务。等待事件记录的是被阻塞的时间。备用线程仍需要可执行任务和硬件资源，无法凭空消除依赖。</p>
+<h3>把 10 ms 的空白追到它等的那件事上</h3>
+<p>假设同一条图形队列先画 3 ms 的 BasePass 和 2 ms 的阴影，光照所需的另一份数据直到第 15 ms 才到。光照从两者中较晚的时刻开始，再用 2 ms 做光照、1 ms 做后处理。整条记录跨了 18 ms，真正执行这些绘制的时间只有 8 ms。</p>
+{% capture illustration %}{% include frame-life/detail-5.svg %}{% endcapture %}
+<figure><button aria-label="放大图 05b"><img width="1000" height="528" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="缩短 BasePass 后光照依旧等到第 15 ms，依赖提前之后终点才从 18 移到 16 ms"></button><figcaption><strong>图 05b</strong>　细竖线是光照所需的另一份数据可用的时刻。先比较前两行的橙色区间，再看第三行的结束时刻。</figcaption></figure>
+<p>第二行省掉的 2 ms 全变成了等待。第三行只把依赖的到达时刻从 15 改到 13 ms，后处理就能提早 2 ms 结束。把探针放在光照入口，沿着它等待的信号回到发信的一方，检查那份数据何时写完、何时可见。仅凭队列上的空白，还分不出是在等另一条队列，还是 CPU 尚未提交命令。</p>
+<p>把同一个问题反过来查一次。假设 RT 在第 12 ms 请求可见性结果，第 19 ms 拿到。拆开 GPU 轨道，发现前一段绘制直到 18.8 ms 才结束，查询本身只执行了 0.2 ms。此时 RT 上的 7 ms 包含了 6.8 ms 的前置等待。即使把查询耗时减半，最早也只能省 0.1 ms。若要解释一整段等待，得继续查看排在查询前面的绘制。</p>
 <h3>游戏线程能领先多少</h3>
 <p>以下按 Epic 文字版的帧编号描述。设即将启动的 GT 帧为 N。约束是在<strong>准许 GT 进入该帧之前</strong>观察的。</p>
 <div class="scroll"><table>
@@ -273,6 +423,7 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 </tr>
 </tbody></table></div>
 <p>这里的 N−1 指<strong>上一帧</strong>。原作者已在文字版修正演讲中模式 1 的示意图，也撤回了通用地设置 <code>r.OneFrameThreadLag=0</code> 的建议。即使遮挡查询已经启用，其他栅栏仍可能成为最后解除的限制。</p>
+<p>拿第 42 帧代入。现在 RT 已经启动 41，RHI 只完成了 40，直到第 7 ms 才能越过 41 的栅栏。如果 GT 在第 4 ms 请求进入 42，按表中前两种模式，模式 0 的这组条件已满足，模式 1 还需等 3 ms。若另有一份必需数据要到第 9 ms 才来，两种模式都会等到第 9 ms。此时只切换同步模式，采样时刻未必会变。</p>
 <h3 id="q05" class="exercise">练习 05</h3>
 <ol>
 <li>GPU 轨道依次出现 BasePass 3 ms、ShadowPass 2 ms、空白 10 ms、Lighting 2 ms、后处理 1 ms。经过了多久？该队列忙了多久？把 BasePass 缩短到 1 ms，一定能提升 FPS 吗？</li>
@@ -288,6 +439,25 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <p class="formula"><code>采样时刻 = D − W − S</code></p>
 <figure><button aria-label="放大图 6"><img width="1000" height="464" style="height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ2NCIgdmlld0JveD0iMCAwIDEwMDAgNDY0IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI0NjIiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzMCIgeT0iMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjMiIHk9IjU2IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wNjwvdGV4dD48dGV4dCB4PSIxMTYiIHk9IjU4IiBmaWxsPSIjMTIyZTQ4IiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWQjOS4gOe/u+i9rOebruagh++8jOS4pOS4qui+k+WFpemHh+agt+aXtuWIuzwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI5MCIgeDI9Ijk3MCIgeTI9IjkwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PGxpbmUgeDE9IjE0NiIgeTE9IjE1NyIgeDI9IjE0NiIgeTI9IjM3MCIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1Ii8+PHRleHQgeD0iMTQ2IiB5PSIxNDIiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwPC90ZXh0PjxsaW5lIHgxPSIyNzYiIHkxPSIxNTciIHgyPSIyNzYiIHkyPSIzNzAiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIvPjx0ZXh0IHg9IjI3NiIgeT0iMTQyIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNTwvdGV4dD48bGluZSB4MT0iNDA2IiB5MT0iMTU3IiB4Mj0iNDA2IiB5Mj0iMzcwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1IDUiLz48dGV4dCB4PSI0MDYiIHk9IjE0MiIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjA8L3RleHQ+PGxpbmUgeDE9IjUzNiIgeTE9IjE1NyIgeDI9IjUzNiIgeTI9IjM3MCIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1Ii8+PHRleHQgeD0iNTM2IiB5PSIxNDIiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI1PC90ZXh0PjxsaW5lIHgxPSI2NjYiIHkxPSIxNTciIHgyPSI2NjYiIHkyPSIzNzAiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIvPjx0ZXh0IHg9IjY2NiIgeT0iMTQyIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4zMDwvdGV4dD48bGluZSB4MT0iNzk2IiB5MT0iMTU3IiB4Mj0iNzk2IiB5Mj0iMzcwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtZGFzaGFycmF5PSI1IDUiLz48dGV4dCB4PSI3OTYiIHk9IjE0MiIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MzU8L3RleHQ+PGxpbmUgeDE9IjkyNiIgeTE9IjE1NyIgeDI9IjkyNiIgeTI9IjM3MCIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1Ii8+PHRleHQgeD0iOTI2IiB5PSIxNDIiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQwPC90ZXh0Pjx0ZXh0IHg9IjM4IiB5PSIxNDIiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+bXM8L3RleHQ+PHRleHQgeD0iMjgiIHk9IjIyNiIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ml6nph4fmoLc8L3RleHQ+PHRleHQgeD0iMjgiIHk9IjMzMiIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mmZrph4fmoLc8L3RleHQ+PHJlY3QgeD0iMTQ2IiB5PSIxOTAiIHdpZHRoPSIyMzQiIGhlaWdodD0iNTYiIHJ4PSI1IiBmaWxsPSIjZTJlZmZmIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjI2MyIgeT0iMjI3IiBmaWxsPSIjMjI1NzljIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lt6XkvZwgOSBtczwvdGV4dD48cmVjdCB4PSIzODAiIHk9IjE5MCIgd2lkdGg9IjU0NiIgaGVpZ2h0PSI1NiIgcng9IjUiIGZpbGw9IiNmZmViZDkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjUzIiB5PSIyMjciIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuW3sumHh+agt++8jOetieW+hSAyMSBtczwvdGV4dD48cmVjdCB4PSIxNDYiIHk9IjI5NiIgd2lkdGg9IjQ2OCIgaGVpZ2h0PSI1NiIgcng9IjUiIGZpbGw9IiNlZWY0ZjgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzgwIiB5PSIzMzMiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuetieWIsCAyOCBtcyDlho3ph4fmoLc8L3RleHQ+PHJlY3QgeD0iNjE0IiB5PSIyOTYiIHdpZHRoPSIyMzQiIGhlaWdodD0iNTYiIHJ4PSI1IiBmaWxsPSIjZDlmNGViIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjczMSIgeT0iMzMzIiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7lt6XkvZwgOSBtczwvdGV4dD48cmVjdCB4PSI4NDgiIHk9IjI5NiIgd2lkdGg9Ijc4IiBoZWlnaHQ9IjU2IiByeD0iNSIgZmlsbD0iI2ZmZWJkOSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI4ODciIHk9IjMzMyIgZmlsbD0iI2FlNDEwZiIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5L2Z6YePPC90ZXh0PjxsaW5lIHgxPSIxNDYiIHkxPSIxNzQiIHgyPSIxNDYiIHkyPSIyNTYiIHN0cm9rZT0iIzIyNTc5YyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIiLz48Y2lyY2xlIGN4PSIxNDYiIGN5PSIxNzQiIHI9IjUiIGZpbGw9IiMyMjU3OWMiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGxpbmUgeDE9IjYxNCIgeTE9IjI4MCIgeDI9IjYxNCIgeTI9IjM2MiIgc3Ryb2tlPSIjMDA2RDY1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxjaXJjbGUgY3g9IjYxNCIgY3k9IjI4MCIgcj0iNSIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48bGluZSB4MT0iOTI2IiB5MT0iMTU5IiB4Mj0iOTI2IiB5Mj0iMzc2IiBzdHJva2U9IiMxMjJlNDgiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PGxpbmUgeDE9IjUzNiIgeTE9IjI1NSIgeDI9IjUzNiIgeTI9IjI5MCIgc3Ryb2tlPSIjYWU0MTBmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxjaXJjbGUgY3g9IjUzNiIgY3k9IjI3MSIgcj0iNiIgZmlsbD0iI2FlNDEwZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI1NTAiIHk9IjI3OSIgZmlsbD0iI2FlNDEwZiIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7pvKDmoIfovazlkJE8L3RleHQ+PHRleHQgeD0iNTAwIiB5PSI0MjciIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuS7pee/u+i9rOaXtuWIu+WHj+WOu+mHh+agt+aXtuWIu++8jOi+k+WFpeW5tOm+hOWIhuWIq+S4uiAzMCBtcyDlkowgMTIgbXPjgII8L3RleHQ+PC9zdmc+" alt="同样 9 ms 的工作，在采样前等待比采样后排队保留更新的输入"></button><figcaption><strong>图 06</strong>　两种方案在第 40 ms 呈现，工作量都为 9 ms。若第 25 ms 鼠标改变方向，早采样的帧已经错过这次变化，晚采样的帧仍有机会纳入它。示意中假设输入在采样前已到达应用。</figcaption></figure>
 <p>等待若发生在采样之后，已经生成的世界状态会继续变旧。把可预测的等待放在采样之前，可以让 GPU 及时得到工作，同时减少已经采样的输入在队列中等待的时间。若估计过于乐观，错过一次固定刷新边界的代价可能远高于省下的几百微秒。</p>
+<section class="lab" id="sample">
+<h4>交互实验 4　这一枪能赶上第 40 ms 吗？</h4>
+<p>屏幕以 50 Hz 固定刷新。点击在第 25 ms 对游戏可用，每隔 20 ms 采样一次。当前帧预定在第 40 ms 翻转，下一帧预定在第 60 ms。提前完成要等，恰好完成算赶上。</p>
+<div class="presets">
+<button data-values='{"sampleAt":24,"workMs":9}'>提早采样</button>
+<button data-values='{"sampleAt":28,"workMs":9}'>留 3 ms 余量</button>
+<button data-values='{"sampleAt":31,"workMs":9}'>踩线完成</button>
+<button data-values='{"sampleAt":31,"workMs":10}'>多花 1 ms</button>
+</div>
+<div class="controls">
+<label for="sampleAt">首次采样时刻<output id="sampleAtVal" for="sampleAt"></output><input type="range" id="sampleAt" min="10" max="31" value="28" data-unit=" ms"></label>
+<label for="workMs">采样到就绪<output id="workMsVal" for="workMs"></output><input type="range" id="workMs" min="3" max="17" value="9" data-unit=" ms"></label>
+<label for="scanRow">目标行距顶部<output id="scanRowVal" for="scanRow"></output><input type="range" id="scanRow" min="0" max="100" value="50" data-unit="%"></label>
+</div>
+<div class="plot"><svg id="samplePlot" role="img" aria-label="输入可用、采样、工作、等待与扫描的时间线" viewBox="0 0 720 188"></svg></div>
+<p class="note">绿线是输入可用，橙线是原定翻转，蓝线是含输入画面的实际翻转，重合时只见蓝线。假设自上而下匀速扫描一周期，忽略消隐和像素响应。</p>
+<div class="metric" id="sampleStats"></div>
+<div class="live" aria-live="polite" id="sampleText"></div>
+</section>
 <h3>固定预算、动态预测和限帧</h3>
 <p>在原文列出的 PS4/5、Xbox One/Series 和 Switch 1/2 等主机平台上，模式 2 用<strong>两个目标帧周期再加 <code>rhi.SyncSlackMS</code></strong> 提前启动游戏线程。以 60 FPS 为例，两个周期约为 33.33 ms。若额外留出 4 ms，则在目标翻转前约 37.33 ms 开始。这个引擎策略有特定的平台前提，不能把它直接套成所有 PC 的调度公式。</p>
 <p>原文对 UE 5.8 的建议可归纳如下。</p>
@@ -325,6 +495,7 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <h3>可变刷新率也有上下限</h3>
 <p>若 VRR 范围为 <code>f_min … f_max</code>，可用刷新间隔范围约为 <code>1000 / f_max … 1000 / f_min</code>。考虑已按序就绪的帧，上一轮刷新从 P 开始，新图像就绪时刻为 R。在不涉及低帧率补偿、合成延迟及额外排队时，下一次最早刷新时刻近似为 <code>max(R, P + 1000 / f_max)</code>。</p>
 <p>若新图来得太迟，就不能再用这个公式无限延长刷新。支持低帧率补偿（LFC）的系统可以重复扫描已有画面，让物理刷新保持在可用范围内。超过上限时，是否等待、限帧或撕裂则取决于配置。原文勘误还指出，符合条件时 VRR 可以在 VSync 打开或关闭的情况下工作。</p>
+<p>试算一块 48～144 Hz 的屏幕。以上一次扫描起点为 0，可用间隔约为 6.94～20.83 ms。若新图第 5 ms 到，最快也要再等约 1.94 ms。若第 12 ms 到，正好落在范围内。若第 25 ms 才到，已经超出最长间隔，不能直接把下一次刷新填成 25 ms。这里是从同一个起点出发的三次独立试验。实际记录里，还要确认中途有没有重复扫描。</p>
 <h3 id="q06" class="exercise">练习 06</h3>
 <ol>
 <li>目标翻转时刻 100 ms，采样到渲染完成固定为 12 ms。A 从 70 到 82 ms，B 从 80 到 92 ms，C 从 88 到 100 ms。假定恰好在截止时刻完成也有效，哪个方案使用的输入最新？</li>
@@ -382,6 +553,12 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 </tbody></table></div>
 <p>在原作者使用的 PresentMon 界面中，基础视图跟踪应用调用 <code>Present()</code> 的频率，查看显示端需在自定义视图选择 <code>FPS-Display</code>。若两条曲线在某一小段时间分离，先查队列深度和实际换帧，再判断玩家是否看到了卡顿。</p>
 <p>原文指出，历史版本中 <code>stat fps</code> 与 <code>stat unit</code> 使用过不同的平滑系数，作者在 UE 5.8 对齐了这两个读数。即使二者相同，也不代表它们直接数了屏幕上的新画面。</p>
+<h3>把图 07 拆开，找回多出的 8 ms</h3>
+<p>只取 F1、F2、F3。用 C 表示调用 <code>Present()</code> 的时刻，P 表示对应新画面开始显示的时刻，记 <code>W = P − C</code>。逐帧把同一编号的两个点连起来。W 可能还包括 GPU 收尾、合成和等待刷新，仅凭这两个点无法给每一段分账。</p>
+{% capture illustration %}{% include frame-life/detail-7.svg %}{% endcapture %}
+<figure><button aria-label="放大图 07b"><img width="1000" height="510" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="F1、F2、F3 从 Present 调用到显示分别相隔 20、12、16 ms，显示间隔都是 10 ms"></button><figcaption><strong>图 07b</strong>　蓝点为调用，绿点为显示。下方两式分别计算 F1 到 F2、F2 到 F3 的显示间隔。</figcaption></figure>
+<p>F1 到 F2，两次调用隔了 18 ms，调用到显示的间隔却从 20 缩短到 12 ms。于是 <code>ΔP = ΔC + ΔW = 18 + (12 − 20) = 10 ms</code>。接下来两次调用只隔 6 ms，W 又长了 4 ms，屏幕恰好还是隔 10 ms 换图。</p>
+<p>再把起点移回 GT。三帧分别从 5、20、25 ms 开始，到显示经过了 25、20、25 ms。即使最后一条轨道非常整齐，画面里带来的输入也可能有新有旧。若某次呈现请求最终被丢弃，就没有对应的 P，不能简单地把两份日志按行号拼起来。</p>
 <h3>用一次采样定位问题</h3>
 <ol>
 <li><strong>固定条件。</strong> 记录分辨率、帧率上限、VSync、VRR、窗口模式和驱动设置。保持相同的相机路线，先预热再采样。</li>
@@ -390,6 +567,16 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <li><strong>用对照实验验证。</strong> 每次只改一个条件，比较实际新画面间隔、未赶上刷新点的次数、输入延迟与高分位帧时间。若只有 GT 变快，翻转时刻没变，就要寻找其他限制。</li>
 <li><strong>需要端到端证据时看像素。</strong> 用带触发信号的亮度传感器或高速摄影，同时记录物理动作与相同屏幕位置的亮度变化。不同扫描位置本身就可能带来时差。</li>
 </ol>
+<h3>对照一次 Missed，如何判断到底改对了没有？</h3>
+<p>把图 04b 的第 42 帧放到 50 Hz 固定刷新屏幕上。第 20 ms 已经显示 F41，第 40 ms 要换到 F42。先假设没有其他画面排在前面，也不需要提前锁定图像。若第 40 ms 看到 <code>Missed</code>，可以按下面的顺序还原。</p>
+{% capture illustration %}{% include frame-life/missed-refresh.svg %}{% endcapture %}
+<figure><button aria-label="放大图 07c"><img width="1000" height="592" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="原始 GPU 在 40.6 ms 就绪，优化后可在 39.6 ms 就绪，但若开工推迟则会在 41.6 ms 才完成"></button><figcaption><strong>图 07c</strong>　蓝条为 GPU 工作，橙线为就绪后等待，绿点为目标画面切入。为突出差别，图中假设只要在固定刷新边界之前就绪，图像就能被选中。</figcaption></figure>
+<ol>
+<li><strong>先确认目标。</strong> F42 从第 22 ms 开始占用 GPU，用了 18.6 ms。虽然 18.6 小于一个 20 ms 的周期，留给它的实际时间却只有 <code>40 − 22 = 18 ms</code>。它晚了 0.6 ms，F41 多留了一轮。</li>
+<li><strong>只改执行时间。</strong> 情形 A 把耗时降到 17.6 ms，开工时刻不变。第 39.6 ms 就能交付，留有 0.4 ms。若此时仍然错过，就该核实呈现请求、排队、合成和平台提前锁定图像的要求。</li>
+<li><strong>再把开工时刻也列出来。</strong> 情形 B 的 GPU 耗时和 A 完全一样，上游却晚交了 2 ms。第 41.6 ms 才就绪。此时再看 RHI 最后一次必要提交、GPU 前序工作和等待信号，才能知道这 2 ms 落在了哪里。</li>
+</ol>
+<p>这组时间是排查示例。实际采集时，要先确认工具能否把帧号与翻转对应起来。若只拿到了 GPU 区间，缺少呈现或显示端证据，记录里就只能写“GPU 在 41.6 ms 完成”，还不能写“屏幕在 60 ms 换图”。</p>
 <h3 id="q07" class="exercise">练习 07</h3>
 <ol>
 <li>GT、RT、RHI、GPU 分别耗时 5、7、3、12 ms。各资源能跨帧并行，同一帧严格按顺序通过。求理论稳定帧率、无等待最低延迟、到达 GPU 时前面尚有两帧完整 GPU 工作的延迟。若只优化一段，如何根据目标选择？</li>
@@ -404,9 +591,30 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <p class="formula"><code>表观速度 = 位移 / ΔP = 设定速度 × ΔS / ΔP</code></p>
 <figure><button aria-label="放大图 8"><img width="1000" height="450" style="height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ1MCIgdmlld0JveD0iMCAwIDEwMDAgNDUwIiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI0NDgiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzMCIgeT0iMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjMiIHk9IjU2IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wODwvdGV4dD48dGV4dCB4PSIxMTYiIHk9IjU4IiBmaWxsPSIjMTIyZTQ4IiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWIsOi+vuWQjOS4gOe7iOeCue+8jOS4remXtOeahOiEmuatpeWNtOS4jeWQjDwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI5MCIgeDI9Ijk3MCIgeTI9IjkwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PGxpbmUgeDE9IjE4MCIgeTE9IjEzMiIgeDI9IjE4MCIgeTI9IjM2NiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIvPjx0ZXh0IHg9IjE4MCIgeT0iMTI0IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wPC90ZXh0PjxsaW5lIHgxPSIzMDMiIHkxPSIxMzIiIHgyPSIzMDMiIHkyPSIzNjYiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI1IDUiLz48dGV4dCB4PSIzMDMiIHk9IjEyNCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTA8L3RleHQ+PGxpbmUgeDE9IjQyNiIgeTE9IjEzMiIgeDI9IjQyNiIgeTI9IjM2NiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIvPjx0ZXh0IHg9IjQyNiIgeT0iMTI0IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yMDwvdGV4dD48bGluZSB4MT0iNTQ5IiB5MT0iMTMyIiB4Mj0iNTQ5IiB5Mj0iMzY2IiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1Ii8+PHRleHQgeD0iNTQ5IiB5PSIxMjQiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjMwPC90ZXh0PjxsaW5lIHgxPSI2NzIiIHkxPSIxMzIiIHgyPSI2NzIiIHkyPSIzNjYiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI1IDUiLz48dGV4dCB4PSI2NzIiIHk9IjEyNCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NDA8L3RleHQ+PGxpbmUgeDE9Ijc5NSIgeTE9IjEzMiIgeDI9Ijc5NSIgeTI9IjM2NiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNSIvPjx0ZXh0IHg9Ijc5NSIgeT0iMTI0IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj41MDwvdGV4dD48bGluZSB4MT0iOTE4IiB5MT0iMTMyIiB4Mj0iOTE4IiB5Mj0iMzY2IiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iNSA1Ii8+PHRleHQgeD0iOTE4IiB5PSIxMjQiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjYwPC90ZXh0Pjx0ZXh0IHg9IjMzIiB5PSIxMjQiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5L2N572uIC8gY208L3RleHQ+PHRleHQgeD0iMzIiIHk9IjE5OSIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ljIDpgJ88L3RleHQ+PGNpcmNsZSBjeD0iMTgwIiBjeT0iMTkwIiByPSIxMCIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxODAiIHk9IjIzMSIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjA8L3RleHQ+PGxpbmUgeDE9IjE4MCIgeTE9IjE5MCIgeDI9IjMwMyIgeTI9IjE5MCIgc3Ryb2tlPSIjMDA2RDY1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjI0MS41IiB5PSIxNzMiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwPC90ZXh0PjxjaXJjbGUgY3g9IjMwMyIgY3k9IjE5MCIgcj0iMTAiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMzAzIiB5PSIyMzEiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkYxPC90ZXh0PjxsaW5lIHgxPSIzMDMiIHkxPSIxOTAiIHgyPSI0MjYiIHkyPSIxOTAiIHN0cm9rZT0iIzAwNkQ2NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIiLz48dGV4dCB4PSIzNjQuNSIgeT0iMTczIiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDwvdGV4dD48Y2lyY2xlIGN4PSI0MjYiIGN5PSIxOTAiIHI9IjEwIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQyNiIgeT0iMjMxIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GMjwvdGV4dD48bGluZSB4MT0iNDI2IiB5MT0iMTkwIiB4Mj0iNTQ5IiB5Mj0iMTkwIiBzdHJva2U9IiMwMDZENjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iNDg3LjUiIHk9IjE3MyIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTA8L3RleHQ+PGNpcmNsZSBjeD0iNTQ5IiBjeT0iMTkwIiByPSIxMCIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI1NDkiIHk9IjIzMSIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjM8L3RleHQ+PGxpbmUgeDE9IjU0OSIgeTE9IjE5MCIgeDI9IjY3MiIgeTI9IjE5MCIgc3Ryb2tlPSIjMDA2RDY1IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjYxMC41IiB5PSIxNzMiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEwPC90ZXh0PjxjaXJjbGUgY3g9IjY3MiIgY3k9IjE5MCIgcj0iMTAiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjcyIiB5PSIyMzEiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkY0PC90ZXh0PjxsaW5lIHgxPSI2NzIiIHkxPSIxOTAiIHgyPSI3OTUiIHkyPSIxOTAiIHN0cm9rZT0iIzAwNkQ2NSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIiLz48dGV4dCB4PSI3MzMuNSIgeT0iMTczIiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMDwvdGV4dD48Y2lyY2xlIGN4PSI3OTUiIGN5PSIxOTAiIHI9IjEwIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ijc5NSIgeT0iMjMxIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GNTwvdGV4dD48bGluZSB4MT0iNzk1IiB5MT0iMTkwIiB4Mj0iOTE4IiB5Mj0iMTkwIiBzdHJva2U9IiMwMDZENjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iODU2LjUiIHk9IjE3MyIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTA8L3RleHQ+PGNpcmNsZSBjeD0iOTE4IiBjeT0iMTkwIiByPSIxMCIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI5MTgiIHk9IjIzMSIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjY8L3RleHQ+PHRleHQgeD0iMzIiIHk9IjMyNiIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7kuqTmm7/lj5jpgJ88L3RleHQ+PGNpcmNsZSBjeD0iMTgwIiBjeT0iMzE3IiByPSIxMCIgZmlsbD0iI2FlNDEwZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIxODAiIHk9IjM1OCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjA8L3RleHQ+PGxpbmUgeDE9IjE4MCIgeTE9IjMxNyIgeDI9IjI3OC40IiB5Mj0iMzE3IiBzdHJva2U9IiNhZTQxMGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iMjI5LjIiIHk9IjMwMCIgZmlsbD0iI2FlNDEwZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+ODwvdGV4dD48Y2lyY2xlIGN4PSIyNzguNCIgY3k9IjMxNyIgcj0iMTAiIGZpbGw9IiNhZTQxMGYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMjc4LjQiIHk9IjM1OCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjE8L3RleHQ+PGxpbmUgeDE9IjI3OC40IiB5MT0iMzE3IiB4Mj0iNDI2IiB5Mj0iMzE3IiBzdHJva2U9IiNhZTQxMGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iMzUyLjIiIHk9IjMwMCIgZmlsbD0iI2FlNDEwZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTI8L3RleHQ+PGNpcmNsZSBjeD0iNDI2IiBjeT0iMzE3IiByPSIxMCIgZmlsbD0iI2FlNDEwZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0MjYiIHk9IjM1OCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RjI8L3RleHQ+PGxpbmUgeDE9IjQyNiIgeTE9IjMxNyIgeDI9IjUyNC40MDAwMDAwMDAwMDAxIiB5Mj0iMzE3IiBzdHJva2U9IiNhZTQxMGYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iNDc1LjIwMDAwMDAwMDAwMDA1IiB5PSIzMDAiIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjg8L3RleHQ+PGNpcmNsZSBjeD0iNTI0LjQwMDAwMDAwMDAwMDEiIGN5PSIzMTciIHI9IjEwIiBmaWxsPSIjYWU0MTBmIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjUyNC40MDAwMDAwMDAwMDAxIiB5PSIzNTgiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkYzPC90ZXh0PjxsaW5lIHgxPSI1MjQuNDAwMDAwMDAwMDAwMSIgeTE9IjMxNyIgeDI9IjY3MiIgeTI9IjMxNyIgc3Ryb2tlPSIjYWU0MTBmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjU5OC4yIiB5PSIzMDAiIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEyPC90ZXh0PjxjaXJjbGUgY3g9IjY3MiIgY3k9IjMxNyIgcj0iMTAiIGZpbGw9IiNhZTQxMGYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjcyIiB5PSIzNTgiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkY0PC90ZXh0PjxsaW5lIHgxPSI2NzIiIHkxPSIzMTciIHgyPSI3NzAuNDAwMDAwMDAwMDAwMSIgeTI9IjMxNyIgc3Ryb2tlPSIjYWU0MTBmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjcyMS4yIiB5PSIzMDAiIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjg8L3RleHQ+PGNpcmNsZSBjeD0iNzcwLjQwMDAwMDAwMDAwMDEiIGN5PSIzMTciIHI9IjEwIiBmaWxsPSIjYWU0MTBmIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ijc3MC40MDAwMDAwMDAwMDAxIiB5PSIzNTgiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkY1PC90ZXh0PjxsaW5lIHgxPSI3NzAuNDAwMDAwMDAwMDAwMSIgeTE9IjMxNyIgeDI9IjkxOCIgeTI9IjMxNyIgc3Ryb2tlPSIjYWU0MTBmIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9Ijg0NC4yIiB5PSIzMDAiIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjEyPC90ZXh0PjxjaXJjbGUgY3g9IjkxOCIgY3k9IjMxNyIgcj0iMTAiIGZpbGw9IiNhZTQxMGYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOTE4IiB5PSIzNTgiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkY2PC90ZXh0Pjx0ZXh0IHg9IjUwMCIgeT0iNDEzIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7nm7jpgrvkuKTngrnnm7jpmpQgMTAgbXPjgILnur/mrrXkuIrmlrnmoIflh7ror6XmrKHliY3ov5vnmoTot53nprvvvIhjbe+8ieOAgjwvdGV4dD48L3N2Zz4=" alt="按相同时间展示的两条运动轨迹，位置等距与时快时慢交替对比"></button><figcaption><strong>图 08</strong>　每个点都是一次显示。两条轨迹都在 60 ms 内前进 60 cm，下面一行却交替前进 8 cm 和 12 cm。若每次都相隔 10 ms，表观速度就在 800 和 1200 cm/s 之间切换。</figcaption></figure>
 <p>在两个时钟已对齐、没有时间缩放且没有额外状态重建时，定义状态年龄 <code>Lₙ = Pₙ − Sₙ</code>，可得 <code>ΔP = ΔS + ΔL</code>。固定的状态年龄会推迟反馈，但不会单独造成这一类速度变化。状态年龄起伏时，表观速度才可能跟着波动。这里的状态年龄不包含物理按键到输入被采集的全部等待。</p>
+<p>设第一张画面在屏幕出现时，车的位置已经落后现实 20 ms。下一次显示过了 10 ms，车只走了相当于 8 ms 的距离，年龄便从 20 增加到 22 ms。再过 10 ms，车一口气走了 12 ms 的距离，年龄回到 20 ms。这一慢一快，在下面的图里就是折线先偏离、再追上虚线。</p>
+<section class="lab" id="motion">
+<h4>交互实验 5　同样走 60 cm，车为什么一顿一顿？</h4>
+<p>把第一张图出现的时刻和车的位置都记为零。车每毫秒走 1 cm。设模拟步长交替为 10 − a 和 10 + a，显示间隔交替为 10 − b 和 10 + b。试着让两个滑块对齐，再把 b 拖到负值。</p>
+<div class="presets">
+<button data-values='{"simSwing":2,"displaySwing":0}'>均匀显示</button>
+<button data-values='{"simSwing":2,"displaySwing":2}'>两者同步</button>
+<button data-values='{"simSwing":2,"displaySwing":-2}'>长短错开</button>
+</div>
+<div class="controls">
+<label for="simSwing">模拟变化量 a<output id="simSwingVal" for="simSwing"></output><input type="range" id="simSwing" min="0" max="5" value="2" data-unit=" ms"></label>
+<label for="displaySwing">显示变化量 b<output id="displaySwingVal" for="displaySwing"></output><input type="range" id="displaySwing" min="-5" max="5" value="0" data-unit=" ms"></label>
+</div>
+<div class="plot"><svg id="motionPlot" role="img" aria-label="横轴为显示时间，纵轴为累计位移，比较实际轨迹和理想匀速直线" viewBox="0 0 720 250"></svg></div>
+<p class="note">横轴是屏幕经过的时间，纵轴是车的位置。橙色虚线表示匀速，绿点是实际展示的新图。两点间的斜率就是这段的表观速度。</p>
+<div class="metric" id="motionStats"></div>
+<div class="live" aria-live="polite" id="motionText"></div>
+</section>
 <h3>UE 为什么要追赶时间</h3>
 <p>在原教程采用的普通可变步长模型里，游戏线程开始新一帧时，才知道上一帧从起点到下一起点究竟过了多久。因此某帧执行中发生的长停顿，通常在<strong>下一帧</strong>的 <code>DeltaTime</code> 体现。这样能让游戏时间逐步跟上现实时间，也有助于与独立运行的音频同步。</p>
 <p>具体 Actor 拿到的 <code>DeltaSeconds</code> 还可能受时间膨胀、暂停、更新频率、钳制和自定义时间步影响。这里讨论的 Jitter 指由时序变化引起的运动不均匀，不涉及抗锯齿使用的投影采样偏移。</p>
+<h3>车是匀速的，为什么跟车镜头还会抖？</h3>
+<p>让相机始终落在车后 100 cm，暂时忽略透视。若车与相机读取同一时刻的位置，车从 200 走到 208，再到 220 cm，相机就从 100 走到 108，再到 120 cm。尽管车走了 8、12 两种步长，画面里的相对距离始终是 100 cm。</p>
+<p>再让相机每次读取上一次更新的车位。第二张画面中，车在 208，相机还在 100，相距 108 cm。第三张车在 220，相机才到 108，相距 112 cm。这 4 cm 的变化来自两者取样时刻错开。排查跟随镜头时，把车位、相机位置、各自读取的状态编号写在同一行，再看相对距离是否随步长一起变化。</p>
 <h3 id="q08" class="exercise">练习 08</h3>
 <p>第一人称游戏采用 60 Hz 固定物理模拟、144 FPS 稳定渲染和 144 Hz 显示。目标是物理稳定、镜头运动平滑、鼠标响应迅速。比较以下三种方案并说明选择理由。</p>
 <div class="scroll"><table>
@@ -449,7 +657,27 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <p>若停顿耗时 H，恢复后距离新图就绪还需要 C，则在此理想模型中，第一张新图按时交付的条件为 <code>H + C ≤ D</code>。若驱动在刷新前需要提前锁定图像，应再扣除这段余量。还要逐项检查后面的交付时间，不能只看第一张图。</p>
 <p>例中 R = 10 ms、T = 10 ms、k = 2，第一张恢复帧的截止点为 30 ms。设 k = 1，就只有 20 ms。单看停顿的绝对长度无法得出同样的判断。</p>
 <p>这里的 k <strong>不能直接代入交换链图像数</strong>。一张已经排入显示队列的图和一张还在等前置任务的图，对下一次刷新提供的保障不同。若 GPU 本身也停住，上游在途工作未必能在截止前转化成画面。</p>
-<section class="lab" id="lab1"><h4>交互实验　改变储备帧数，观察刷新点</h4><p>固定刷新周期 10 ms。停顿结束后还需 3 ms 生成首张新图，此后每 10 ms 都能再交付一张。拖动滑块，观察哪一次刷新要继续展示旧图。</p><div class="controls"><label>停顿时长　<output id="rh"></output><input type="range" id="stop" min="0" max="65" value="25"></label><label>可交付储备　<output id="rk"></output> 张<input id="reserve" type="range" min="0" max="5" value="2"></label></div><div class="metric" id="stats"></div><div class="slots" id="track"></div><p class="live" aria-live="polite" id="says"></p></section><h3>作者的旋转球实验</h3>
+<section class="lab" id="lab1">
+<h4>交互实验 6　哪一次刷新会重复旧图？</h4>
+<p>停顿开始时把计时器归零。先让两张储备依次顶上，把停顿从 25 ms 拉到 28 ms。接着切换到练习 09，试试减少一张储备。假定恢复后的供帧能持续跟上刷新。</p>
+<div class="presets">
+<button data-values='{"stop":25,"reserve":2,"rebuild":3,"rate":100,"phase":0}'>图 09 的条件</button>
+<button data-values='{"stop":27,"reserve":2,"rebuild":3,"rate":100,"phase":0}'>恰好赶上</button>
+<button data-case="exercise" data-values='{"stop":46,"reserve":3,"rebuild":7,"rate":60,"phase":5}'>练习 09</button>
+</div>
+<div class="controls">
+<label for="stop">停顿 H<output id="rh" for="stop"></output><input type="range" id="stop" min="0" max="120" value="25" data-unit=" ms"></label>
+<label for="reserve">可交付储备 k<output id="rk" for="reserve"></output><input type="range" id="reserve" min="0" max="6" value="2" data-unit=" 张"></label>
+<label for="rebuild">恢复后耗时 C<output id="rebuildVal" for="rebuild"></output><input type="range" id="rebuild" min="1" max="20" value="3" data-unit=" ms"></label>
+<label for="rate">刷新率<output id="rateVal" for="rate"></output><input type="range" id="rate" min="50" max="144" value="100" data-unit=" Hz"></label>
+</div>
+<label>距下一次刷新 R　<select id="phase"><option value="0">一个完整周期</option><option value="5">5 ms</option></select></label>
+<div class="metric" id="stats"></div>
+<div class="slots" id="track"></div>
+<p class="note">灰色用掉一张储备，橙色重复旧图，描边是恢复后的第一张新图。计算使用完整精度，显示时取近似值。</p>
+<div class="live" aria-live="polite" id="says"></div>
+</section>
+<h3>作者的旋转球实验</h3>
 <p>原作者在 UE 中做了一个对运动变化很敏感的实验。球面被分为 60 个等分，其中一格标成绿色，每秒匀速转一圈。在每秒展示 60 张新图的理想条件下，每次正好转过 6°。分界线应与上一张的线重合，绿色标记每次前进一格。</p>
 <p><strong>实测背景。</strong> 作者在游戏线程中人为制造约 90 ms 的停顿。其他正常帧的工作耗时不足 2 ms，且流水线已充分填充。在这组特殊条件下，显示端仍按时得到新画面。这个数字反映该演示的条件，不能用作一般 UE 游戏的卡顿预算。</p>
 <p><strong>根据原作数值重建。</strong> 每秒转一圈意味着每毫秒转 0.36°。把恢复帧的时间增量近似为 90 ms，把回填中的一次短更新近似为 2 ms，便得到下图。角度表示每次的增量，并非原实验逐帧采样记录。</p>
@@ -482,6 +710,8 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <p>第三段需要未被严格节流的生产端以及足够性能余量。若普通工作就用满预算，恢复后只能勉强交付下一帧，原本的储备不会自动恢复。若已按目标翻转时刻精确节流，也可能没有连续的快速回填。</p>
 <figure><button aria-label="放大图 11"><img width="1000" height="605" style="height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjYwNSIgdmlld0JveD0iMCAwIDEwMDAgNjA1IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI2MDMiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzMCIgeT0iMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjMiIHk9IjU2IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMTwvdGV4dD48dGV4dCB4PSIxMTYiIHk9IjU4IiBmaWxsPSIjMTIyZTQ4IiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPumVv+W4p+WPkeeUn+WQju+8jOS4i+S4gOW4p+aJjemHh+eUqOWkp+atpemVvzwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI5MCIgeDI9Ijk3MCIgeTI9IjkwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iMjY3IiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk7iiJIxPC90ZXh0PjxsaW5lIHgxPSIyNjciIHkxPSIxNTAiIHgyPSIyNjciIHkyPSI1MzMiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtZGFzaGFycmF5PSI0IDUiLz48dGV4dCB4PSIzNTEiIHk9IjEzOCIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TjwvdGV4dD48bGluZSB4MT0iMzUxIiB5MT0iMTUwIiB4Mj0iMzUxIiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iNDM1IiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk4rMTwvdGV4dD48bGluZSB4MT0iNDM1IiB5MT0iMTUwIiB4Mj0iNDM1IiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iNTE5IiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk4rMjwvdGV4dD48bGluZSB4MT0iNTE5IiB5MT0iMTUwIiB4Mj0iNTE5IiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iNjAzIiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk4rMzwvdGV4dD48bGluZSB4MT0iNjAzIiB5MT0iMTUwIiB4Mj0iNjAzIiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iNjg3IiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk4rNDwvdGV4dD48bGluZSB4MT0iNjg3IiB5MT0iMTUwIiB4Mj0iNjg3IiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iNzcxIiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk4rNTwvdGV4dD48bGluZSB4MT0iNzcxIiB5MT0iMTUwIiB4Mj0iNzcxIiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iODU1IiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk4rNjwvdGV4dD48bGluZSB4MT0iODU1IiB5MT0iMTUwIiB4Mj0iODU1IiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iOTM5IiB5PSIxMzgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPk4rNzwvdGV4dD48bGluZSB4MT0iOTM5IiB5MT0iMTUwIiB4Mj0iOTM5IiB5Mj0iNTMzIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWRhc2hhcnJheT0iNCA1Ii8+PHRleHQgeD0iMjgiIHk9IjIyNyIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5HVCDotbfngrnpl7TpmpQ8L3RleHQ+PHRleHQgeD0iMjgiIHk9IjI1OCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7ov5nkuIDluKfoirHlpJrkuYU8L3RleHQ+PGxpbmUgeDE9IjIxNCIgeTE9IjI2OSIgeDI9Ijk2MyIgeTI9IjI2OSIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxyZWN0IHg9IjI0MSIgeT0iMjUyLjE2NjY2NjY2NjY2NjY2IiB3aWR0aD0iNTIiIGhlaWdodD0iMTYuODMzMzMzMzMzMzMzMzM2IiByeD0iMiIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyNjciIHk9IjI0Mi4xNjY2NjY2NjY2NjY2NiIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTYuNjc8L3RleHQ+PHJlY3QgeD0iMzI1IiB5PSIxNzguMSIgd2lkdGg9IjUyIiBoZWlnaHQ9IjkwLjkiIHJ4PSIyIiBmaWxsPSIjYWU0MTBmIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjM1MSIgeT0iMTY4LjEiIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjkwPC90ZXh0PjxyZWN0IHg9IjQwOSIgeT0iMjY1IiB3aWR0aD0iNTIiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMyMjU3OWMiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDM1IiB5PSIyNTUiIGZpbGw9IiMyMjU3OWMiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHJlY3QgeD0iNDkzIiB5PSIyNjUiIHdpZHRoPSI1MiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzIyNTc5YyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI1MTkiIHk9IjI1NSIgZmlsbD0iIzIyNTc5YyIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD48cmVjdCB4PSI1NzciIHk9IjI2NSIgd2lkdGg9IjUyIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMjI1NzljIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjYwMyIgeT0iMjU1IiBmaWxsPSIjMjI1NzljIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjY2MSIgeT0iMjY1IiB3aWR0aD0iNTIiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMyMjU3OWMiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjg3IiB5PSIyNTUiIGZpbGw9IiMyMjU3OWMiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHJlY3QgeD0iNzQ1IiB5PSIyNjUiIHdpZHRoPSI1MiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzIyNTc5YyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3NzEiIHk9IjI1NSIgZmlsbD0iIzIyNTc5YyIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD48cmVjdCB4PSI4MjkiIHk9IjI1Mi4xNjY2NjY2NjY2NjY2NiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjE2LjgzMzMzMzMzMzMzMzMzNiIgcng9IjIiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iODU1IiB5PSIyNDIuMTY2NjY2NjY2NjY2NjYiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2LjY3PC90ZXh0PjxyZWN0IHg9IjkxMyIgeT0iMjUyLjE2NjY2NjY2NjY2NjY2IiB3aWR0aD0iNTIiIGhlaWdodD0iMTYuODMzMzMzMzMzMzMzMzM2IiByeD0iMiIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI5MzkiIHk9IjI0Mi4xNjY2NjY2NjY2NjY2NiIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTYuNjc8L3RleHQ+PHRleHQgeD0iMjgiIHk9IjM1OSIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mqKHmi5/ml7bpl7Tlop7ph488L3RleHQ+PHRleHQgeD0iMjgiIHk9IjM5MCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7nlKjkuo7mm7TmlrDkuJbnlYw8L3RleHQ+PGxpbmUgeDE9IjIxNCIgeTE9IjQwMSIgeDI9Ijk2MyIgeTI9IjQwMSIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxyZWN0IHg9IjI0MSIgeT0iMzg0LjE2NjY2NjY2NjY2NjciIHdpZHRoPSI1MiIgaGVpZ2h0PSIxNi44MzMzMzMzMzMzMzMzMzYiIHJ4PSIyIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjI2NyIgeT0iMzc0LjE2NjY2NjY2NjY2NjciIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2LjY3PC90ZXh0PjxyZWN0IHg9IjMyNSIgeT0iMzg0LjE2NjY2NjY2NjY2NjciIHdpZHRoPSI1MiIgaGVpZ2h0PSIxNi44MzMzMzMzMzMzMzMzMzYiIHJ4PSIyIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjM1MSIgeT0iMzc0LjE2NjY2NjY2NjY2NjciIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2LjY3PC90ZXh0PjxyZWN0IHg9IjQwOSIgeT0iMzEwLjEiIHdpZHRoPSI1MiIgaGVpZ2h0PSI5MC45IiByeD0iMiIgZmlsbD0iI2FlNDEwZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0MzUiIHk9IjMwMC4xIiBmaWxsPSIjYWU0MTBmIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj45MDwvdGV4dD48cmVjdCB4PSI0OTMiIHk9IjM5NyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMjI1NzljIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjUxOSIgeT0iMzg3IiBmaWxsPSIjMjI1NzljIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjU3NyIgeT0iMzk3IiB3aWR0aD0iNTIiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMyMjU3OWMiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjAzIiB5PSIzODciIGZpbGw9IiMyMjU3OWMiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHJlY3QgeD0iNjYxIiB5PSIzOTciIHdpZHRoPSI1MiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzIyNTc5YyIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2ODciIHk9IjM4NyIgZmlsbD0iIzIyNTc5YyIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjwvdGV4dD48cmVjdCB4PSI3NDUiIHk9IjM5NyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMjI1NzljIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ijc3MSIgeT0iMzg3IiBmaWxsPSIjMjI1NzljIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4yPC90ZXh0PjxyZWN0IHg9IjgyOSIgeT0iMzk3IiB3aWR0aD0iNTIiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMyMjU3OWMiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iODU1IiB5PSIzODciIGZpbGw9IiMyMjU3OWMiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjI8L3RleHQ+PHJlY3QgeD0iOTEzIiB5PSIzODQuMTY2NjY2NjY2NjY2NyIgd2lkdGg9IjUyIiBoZWlnaHQ9IjE2LjgzMzMzMzMzMzMzMzMzNiIgcng9IjIiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOTM5IiB5PSIzNzQuMTY2NjY2NjY2NjY2NyIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTYuNjc8L3RleHQ+PHRleHQgeD0iMjgiIHk9IjQ5MSIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mmL7npLrpl7TpmpQ8L3RleHQ+PHRleHQgeD0iMjgiIHk9IjUyMiIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7mr4/mrKHpg73mnInmlrDlm748L3RleHQ+PGxpbmUgeDE9IjIxNCIgeTE9IjUzMyIgeDI9Ijk2MyIgeTI9IjUzMyIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxyZWN0IHg9IjI0MSIgeT0iNTE2LjE2NjY2NjY2NjY2NjYiIHdpZHRoPSI1MiIgaGVpZ2h0PSIxNi44MzMzMzMzMzMzMzMzMzYiIHJ4PSIyIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjI2NyIgeT0iNTA2LjE2NjY2NjY2NjY2NjYzIiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNi42NzwvdGV4dD48cmVjdCB4PSIzMjUiIHk9IjUxNi4xNjY2NjY2NjY2NjY2IiB3aWR0aD0iNTIiIGhlaWdodD0iMTYuODMzMzMzMzMzMzMzMzM2IiByeD0iMiIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzNTEiIHk9IjUwNi4xNjY2NjY2NjY2NjY2MyIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTYuNjc8L3RleHQ+PHJlY3QgeD0iNDA5IiB5PSI1MTYuMTY2NjY2NjY2NjY2NiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjE2LjgzMzMzMzMzMzMzMzMzNiIgcng9IjIiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDM1IiB5PSI1MDYuMTY2NjY2NjY2NjY2NjMiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2LjY3PC90ZXh0PjxyZWN0IHg9IjQ5MyIgeT0iNTE2LjE2NjY2NjY2NjY2NjYiIHdpZHRoPSI1MiIgaGVpZ2h0PSIxNi44MzMzMzMzMzMzMzMzMzYiIHJ4PSIyIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjUxOSIgeT0iNTA2LjE2NjY2NjY2NjY2NjYzIiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNi42NzwvdGV4dD48cmVjdCB4PSI1NzciIHk9IjUxNi4xNjY2NjY2NjY2NjY2IiB3aWR0aD0iNTIiIGhlaWdodD0iMTYuODMzMzMzMzMzMzMzMzM2IiByeD0iMiIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI2MDMiIHk9IjUwNi4xNjY2NjY2NjY2NjY2MyIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTYuNjc8L3RleHQ+PHJlY3QgeD0iNjYxIiB5PSI1MTYuMTY2NjY2NjY2NjY2NiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjE2LjgzMzMzMzMzMzMzMzMzNiIgcng9IjIiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjg3IiB5PSI1MDYuMTY2NjY2NjY2NjY2NjMiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2LjY3PC90ZXh0PjxyZWN0IHg9Ijc0NSIgeT0iNTE2LjE2NjY2NjY2NjY2NjYiIHdpZHRoPSI1MiIgaGVpZ2h0PSIxNi44MzMzMzMzMzMzMzMzMzYiIHJ4PSIyIiBmaWxsPSIjMDA2RDY1IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ijc3MSIgeT0iNTA2LjE2NjY2NjY2NjY2NjYzIiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNi42NzwvdGV4dD48cmVjdCB4PSI4MjkiIHk9IjUxNi4xNjY2NjY2NjY2NjY2IiB3aWR0aD0iNTIiIGhlaWdodD0iMTYuODMzMzMzMzMzMzMzMzM2IiByeD0iMiIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI4NTUiIHk9IjUwNi4xNjY2NjY2NjY2NjY2MyIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTYuNjc8L3RleHQ+PHJlY3QgeD0iOTEzIiB5PSI1MTYuMTY2NjY2NjY2NjY2NiIgd2lkdGg9IjUyIiBoZWlnaHQ9IjE2LjgzMzMzMzMzMzMzMzMzNiIgcng9IjIiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iOTM5IiB5PSI1MDYuMTY2NjY2NjY2NjY2NjMiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2LjY3PC90ZXh0Pjx0ZXh0IHg9IjUwMCIgeT0iNTc4IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7ljZXkvY3kuLogbXPjgILmjInluKflj7fpmIXor7vvvIzkuKTmnaHplb/mn7HplJnlvIDkuIDliJfjgII8L3RleHQ+PC9zdmc+" alt="帧起点间隔长峰与模拟时间增量峰错开一帧，底部显示间隔仍为 16.67 ms"></button><figcaption><strong>图 11</strong>　同一事件的三种读数。为了清楚展示关系，图中合成一条 90 ms 长间隔与五条 2 ms 短间隔的序列。六个间隔合计 100 ms，恰好等于 60 Hz 下的六个周期。图中按帧编号对齐，各行同一列的事件发生在不同的墙钟时刻。</figcaption></figure>
 <p>另一个直观的算法是计算时间偏差。90 ms 比正常帧多用约 73.33 ms。每次 2 ms 更新比正常周期少用约 14.67 ms。五次这样的短更新恰好补足差额。<strong>总时间可以对得上，单次位移仍可能一大一小。</strong></p>
+<p>拿绿色标记逐张数格子。正常六次刷新应前进六格。恢复时第一步跳了 <code>32.4° ÷ 6° = 5.4</code> 格，已经比匀速轨迹多走 4.4 格。接下来五次每次只走 0.12 格，每次少走 0.88 格。相对匀速轨迹的领先量依次是 <strong>4.40、3.52、2.64、1.76、0.88、0 格</strong>。到最后一张再截屏，两个标记完全重合，单看截图就漏掉了整次抖动。</p>
+<p>若在 GT 停住的第 30 ms 按下另一个键，已经备好的那些画面也无法把这次新输入画进去。因此录像里每次刷新都在前进，玩家仍可能感觉按键迟了。复现时可以让按键同时触发一块独立的闪白区域，把标记的位移和白块第一次出现的时刻分开记。</p>
 <h3>如何在实际游戏里验证</h3>
 <p>选择恒速横移的标尺或匀速旋转的标记物，关闭会遮蔽轨迹的运动模糊。先采集无遮挡的基线，再在可控测试环境中施加单次 GT 停顿。记录同一帧号的 GT 起点、传入模拟的步长、翻转时刻和屏幕位置。可用下表确定下一步应查哪里。</p>
 <div class="scroll"><table>
@@ -562,6 +792,12 @@ Draw(Interpolate(previous, current, alpha));
 </code></pre>
 <figure><button aria-label="放大图 12"><img width="1000" height="448" style="height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ0OCIgdmlld0JveD0iMCAwIDEwMDAgNDQ4IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI0NDYiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzMCIgeT0iMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjMiIHk9IjU2IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xMjwvdGV4dD48dGV4dCB4PSIxMTYiIHk9IjU4IiBmaWxsPSIjMTIyZTQ4IiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuS4pOS4quW3suefpeeahOeJqeeQhueKtuaAge+8jOmHjeW7uuS4gOS4quS4remXtOS9jee9rjwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI5MCIgeDI9Ijk3MCIgeTI9IjkwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PGxpbmUgeDE9Ijc4IiB5MT0iMTYwIiB4Mj0iNzgiIHkyPSIzMzYiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiLz48dGV4dCB4PSI3OCIgeT0iMTM3IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4wIG1zPC90ZXh0PjxsaW5lIHgxPSI0MDYiIHkxPSIxNjAiIHgyPSI0MDYiIHkyPSIzMzYiIHN0cm9rZT0iI2NkZGNlNSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI2IDUiLz48dGV4dCB4PSI0MDYiIHk9IjEzNyIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MjAgbXM8L3RleHQ+PGxpbmUgeDE9IjczNCIgeTE9IjE2MCIgeDI9IjczNCIgeTI9IjMzNiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIvPjx0ZXh0IHg9IjczNCIgeT0iMTM3IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNTAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj40MCBtczwvdGV4dD48bGluZSB4MT0iODQ4LjgiIHkxPSIxNjAiIHgyPSI4NDguOCIgeTI9IjMzNiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1kYXNoYXJyYXk9IjYgNSIvPjx0ZXh0IHg9Ijg0OC44IiB5PSIxMzciIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjQ3IG1zPC90ZXh0PjxsaW5lIHgxPSI3OCIgeTE9IjIwNiIgeDI9Ijg0OC44IiB5Mj0iMjA2IiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PGxpbmUgeDE9IjQwNiIgeTE9IjIwNiIgeDI9IjczNCIgeTI9IjIwNiIgc3Ryb2tlPSIjMDA2RDY1IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxsaW5lIHgxPSI3MzQiIHkxPSIyMDYiIHgyPSI4NDguOCIgeTI9IjIwNiIgc3Ryb2tlPSIjYWU0MTBmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1kYXNoYXJyYXk9IjUgNyIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iMjA2IiByPSIxMCIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3OCIgeT0iMjUxIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjIxIiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7otbfngrk8L3RleHQ+PGNpcmNsZSBjeD0iNDA2IiBjeT0iMjA2IiByPSIxMCIgZmlsbD0iIzAwNkQ2NSIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0MDYiIHk9IjI1MSIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5YmN5LiA54q25oCBPC90ZXh0PjxjaXJjbGUgY3g9IjczNCIgY3k9IjIwNiIgcj0iMTAiIGZpbGw9IiMwMDZENjUiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNzM0IiB5PSIyNTEiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuW9k+WJjeeKtuaAgTwvdGV4dD48Y2lyY2xlIGN4PSI4NDguOCIgY3k9IjIwNiIgcj0iMTAiIGZpbGw9IiNhZTQxMGYiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iODQ4LjgiIHk9IjI1MSIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMSIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5a6e5pe255uu5qCHPC90ZXh0PjxjaXJjbGUgY3g9IjUyMC44IiBjeT0iMjA2IiByPSIxNCIgZmlsbD0iIzIyNTc5YyIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiLz48bGluZSB4MT0iNTIwLjgiIHkxPSIyMjEiIHgyPSI1MjAuOCIgeTI9IjI5OCIgc3Ryb2tlPSIjMjI1NzljIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjxwYXRoIGQ9Ik01MTUuMTUyNDg5MzQxOTQ2MSAyOTEuNDEyMDA1Njk2Njc4NTMgTDUyMC44IDMwMiBMNTI2LjQ0NzUxMDY1ODA1MzggMjkxLjQxMjAwNTY5NjY3ODUzWiIgc3Ryb2tlPSIjMjI1NzljIiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiMyMjU3OWMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iNTIwLjgiIHk9IjMzNiIgZmlsbD0iIzIyNTc5YyIgZm9udC1zaXplPSIyNSIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5riy5p+T54q25oCBICAyNyBtczwvdGV4dD48dGV4dCB4PSI3OTEuNCIgeT0iMTgxIiBmaWxsPSIjYWU0MTBmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj7kvZkgNyBtczwvdGV4dD48dGV4dCB4PSI1MDAiIHk9IjQxMSIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjUwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+5o+S5YC85q+U5L6LIDAuMzXjgILmuLLmn5PnirbmgIHmr5Tlrp7ml7bnm67moIfokL3lkI4gMjAgbXPjgII8L3RleHQ+PC9zdmc+" alt="固定物理步长为 20 ms，真实时间 47 ms，渲染重建 27 ms 位置"></button><figcaption><strong>图 12</strong>　运行到 47 ms，物理只完成到 40 ms，余量 7 ms。用 7/20 在 20 和 40 ms 两个已知状态间插值，画面表示第 27 ms 的世界。它比 47 ms 的实时目标落后一个步长，且没有猜测未来碰撞。</figcaption></figure>
 <p>这适合有独立模拟时钟的系统。实际实现应限制单轮最大追赶成本并定义超限策略，防止一帧越慢、下一帧追赶越多。瞬移时需重置插值历史，朝向通常采用合适的旋转插值。此方法与下面的引擎时间平滑插件处理的对象不同。</p>
+<h3>把一次插值接成六次</h3>
+<p>先在图 12 里放一辆每毫秒走 1 cm 的车。两次物理更新把它从 20 cm 推到 40 cm，余下 7 ms 不足一步。权重 <code>7 ÷ 20 = 0.35</code>，所以渲染位置是 <code>20 + (40 − 20) × 0.35 = 27 cm</code>。若下一次渲染在第 53 ms，物理仍停在 40 cm，权重却已变成 0.65，画面便能前进到 33 cm。</p>
+<p>改用每秒 60 步的物理和每秒 144 次的渲染。等物理至少走完一步，再连续取六次样。顺着下图从第 41.67 ms 往下读，最近完成的物理时刻是 33.33 ms，余量约为半步，插值落在 16.67 和 33.33 ms 的中点。</p>
+{% capture illustration %}{% include frame-life/detail-12.svg %}{% endcapture %}
+<figure><button aria-label="放大图 12b"><img width="1000" height="560" style="height:auto" src="data:image/svg+xml;charset=utf-8,{{ illustration | url_encode | replace: '+', '%20' }}" alt="六次渲染只取到三种最新物理状态，插值后得到六个近似等间距的模拟时刻"></button><figcaption><strong>图 12b</strong>　每排共用同一条毫秒刻度。沿线向下读一次取样，沿水平方向读相邻画面的时间差。乘号后的数字表示这份物理状态被取用了几次。</figcaption></figure>
+<p>代价也能从图里读出来。每次重建的时刻都比取样时刻早约 16.67 ms。这里的差值是重建状态的时间偏移，后面还要走渲染和显示。若物体在这两次物理更新间穿过传送门，直接连线会画出一段横穿地图的运动，此时就该丢掉旧位置。</p>
 <h3>源码导读　DeltaTimeSmoother 在哪里生效</h3>
 <p>分析版本为 <a href="https://github.com/Flassari/DeltaTimeSmootherPlugin/tree/1f7c945a98b74b88238a583cd251a872622c151a">Flassari/DeltaTimeSmootherPlugin 的提交 1f7c945</a>。这是原作者为讲解卡顿吸收而提供的实验性插件。它适合能稳定维持目标帧率、偶尔发生短停顿且允许流水线充分填充的情况。评估前应先排除持续超预算。</p>
 <div class="scroll"><table>
@@ -638,6 +874,7 @@ Draw(Interpolate(previous, current, alpha));
 <p>从倒数第二项向队首扫描。记较老的值为 A，紧接着的较新值为 B。仅当 A 大于 B，才从 B 开始向更新一侧纳入<strong>连续且不大于 B</strong> 的项。遇到大于 B 的项立即停止。把 A 和这段连续样本替换成同一个均值，再向更老的一项移动。</p>
 <figure><button aria-label="放大图 14"><img width="1000" height="465" style="height:auto" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjQ2NSIgdmlld0JveD0iMCAwIDEwMDAgNDY1IiBmb250LWZhbWlseT0iTm90byBTYW5zIENKSyBTQywgc2Fucy1zZXJpZiI+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9Ijk5OCIgaGVpZ2h0PSI0NjMiIHJ4PSIyMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSIjY2RkY2U1IiBzdHJva2Utd2lkdGg9IjIiLz48cmVjdCB4PSIzMCIgeT0iMjUiIHdpZHRoPSI2NiIgaGVpZ2h0PSI0NCIgcng9IjgiIGZpbGw9IiMxMjJlNDgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjMiIHk9IjU2IiBmaWxsPSIjZmZmZmZmIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNDwvdGV4dD48dGV4dCB4PSIxMTYiIHk9IjU4IiBmaWxsPSIjMTIyZTQ4IiBmb250LXNpemU9IjMxIiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPuWQuOaUtuaooeW8j+WPquWQiOW5tuespuWQiOadoeS7tueahOebuOmCu+eJh+autTwvdGV4dD48bGluZSB4MT0iMzAiIHkxPSI5MCIgeDI9Ijk3MCIgeTI9IjkwIiBzdHJva2U9IiNjZGRjZTUiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iMjI2IiB5PSIxNDAiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPui+g+iAgTwvdGV4dD48dGV4dCB4PSI4NTIiIHk9IjE0MCIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+6L6D5pawPC90ZXh0PjxsaW5lIHgxPSIyOTEiIHkxPSIxMzIiIHgyPSI3NzkiIHkyPSIxMzIiIHN0cm9rZT0iIzQ3NjA3OSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtZGFzaGFycmF5PSIiLz48cGF0aCBkPSJNNzcyLjQxMjAwNTY5NjY3ODUgMTM3LjY0NzUxMDY1ODA1MzkgTDc4MyAxMzIgTDc3Mi40MTIwMDU2OTY2Nzg1IDEyNi4zNTI0ODkzNDE5NDYxWiIgc3Ryb2tlPSIjNDc2MDc5IiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiM0NzYwNzkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iMjgiIHk9IjIxNSIgZmlsbD0iIzEyMmU0OCIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij7lsYDpg6jlubPlnYfliY08L3RleHQ+PHJlY3QgeD0iMTc1IiB5PSIxNzEiIHdpZHRoPSIxMDUiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2VlZjRmOCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyMjcuNSIgeT0iMjEzIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNjwvdGV4dD48cmVjdCB4PSIzMDAiIHk9IjE3MSIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI2NiIgcng9IjEyIiBmaWxsPSIjZmZlYmQ5IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjM1Mi41IiB5PSIyMTMiIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjM0PC90ZXh0PjxyZWN0IHg9IjQyNSIgeT0iMTcxIiB3aWR0aD0iMTA1IiBoZWlnaHQ9IjY2IiByeD0iMTIiIGZpbGw9IiNmZmViZDkiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDc3LjUiIHk9IjIxMyIgZmlsbD0iI2FlNDEwZiIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+NzwvdGV4dD48cmVjdCB4PSI1NTAiIHk9IjE3MSIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI2NiIgcng9IjEyIiBmaWxsPSIjZmZlYmQ5IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjYwMi41IiB5PSIyMTMiIGZpbGw9IiNhZTQxMGYiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjc8L3RleHQ+PHJlY3QgeD0iNjc1IiB5PSIxNzEiIHdpZHRoPSIxMDUiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2VlZjRmOCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3MjcuNSIgeT0iMjEzIiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xODwvdGV4dD48cmVjdCB4PSI4MDAiIHk9IjE3MSIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI2NiIgcng9IjEyIiBmaWxsPSIjZWVmNGY4IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ijg1Mi41IiB5PSIyMTMiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE5PC90ZXh0Pjx0ZXh0IHg9IjI4IiB5PSIzNDgiIGZpbGw9IiMxMjJlNDgiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+5bGA6YOo5bmz5Z2H5ZCOPC90ZXh0PjxyZWN0IHg9IjE3NSIgeT0iMzA0IiB3aWR0aD0iMTA1IiBoZWlnaHQ9IjY2IiByeD0iMTIiIGZpbGw9IiNlZWY0ZjgiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMjI3LjUiIHk9IjM0NiIgZmlsbD0iIzQ3NjA3OSIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTY8L3RleHQ+PHJlY3QgeD0iMzAwIiB5PSIzMDQiIHdpZHRoPSIxMDUiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2Q5ZjRlYiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIzNTIuNSIgeT0iMzQ2IiBmaWxsPSIjMDA2RDY1IiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xNjwvdGV4dD48cmVjdCB4PSI0MjUiIHk9IjMwNCIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI2NiIgcng9IjEyIiBmaWxsPSIjZDlmNGViIiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQ3Ny41IiB5PSIzNDYiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE2PC90ZXh0PjxyZWN0IHg9IjU1MCIgeT0iMzA0IiB3aWR0aD0iMTA1IiBoZWlnaHQ9IjY2IiByeD0iMTIiIGZpbGw9IiNkOWY0ZWIiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNjAyLjUiIHk9IjM0NiIgZmlsbD0iIzAwNkQ2NSIgZm9udC1zaXplPSIyNyIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+MTY8L3RleHQ+PHJlY3QgeD0iNjc1IiB5PSIzMDQiIHdpZHRoPSIxMDUiIGhlaWdodD0iNjYiIHJ4PSIxMiIgZmlsbD0iI2VlZjRmOCIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3MjcuNSIgeT0iMzQ2IiBmaWxsPSIjNDc2MDc5IiBmb250LXNpemU9IjI3IiBmb250LXdlaWdodD0iNzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj4xODwvdGV4dD48cmVjdCB4PSI4MDAiIHk9IjMwNCIgd2lkdGg9IjEwNSIgaGVpZ2h0PSI2NiIgcng9IjEyIiBmaWxsPSIjZWVmNGY4IiBzdHJva2U9Im5vbmUiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9Ijg1Mi41IiB5PSIzNDYiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjciIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjE5PC90ZXh0PjxsaW5lIHgxPSI2NjUiIHkxPSIxNjUiIHgyPSI2NjUiIHkyPSIzNzkiIHN0cm9rZT0iI2FlNDEwZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtZGFzaGFycmF5PSI1IDUiLz48bGluZSB4MT0iNDc3IiB5MT0iMjQzIiB4Mj0iNDc3IiB5Mj0iMjkyIiBzdHJva2U9IiMwMDZENjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHBhdGggZD0iTTQ3MS4zNTI0ODkzNDE5NDYxIDI4NS40MTIwMDU2OTY2Nzg1MyBMNDc3IDI5NiBMNDgyLjY0NzUxMDY1ODA1MzkgMjg1LjQxMjAwNTY5NjY3ODUzWiIgc3Ryb2tlPSIjMDA2RDY1IiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9IiMwMDZENjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iNDkxIiB5PSIyNzgiIGZpbGw9IiMwMDZENjUiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIHRleHQtYW5jaG9yPSJzdGFydCI+NDggw7cgMzwvdGV4dD48dGV4dCB4PSI2ODEiIHk9IjI3OCIgZmlsbD0iI2FlNDEwZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjcwMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij4xOCAmZ3Q7IDfvvIzlnKjmraTlgZzmraI8L3RleHQ+PHRleHQgeD0iNTAwIiB5PSI0MjgiIGZpbGw9IiM0NzYwNzkiIGZvbnQtc2l6ZT0iMjMiIGZvbnQtd2VpZ2h0PSI1MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPuavj+mhueWNleS9jeS4uiBtc+OAguWxgOmDqOaAu+WSjOWcqOW5s+Wdh+WJjeWQjumDveaYryA0OCBtc+OAgjwvdGV4dD48L3N2Zz4=" alt="局部窗口中较长的 34 ms 样本与两个 7 ms 样本合并，其他项不变"></button><figcaption><strong>图 14</strong>　只展示窗口中的一段。34、7、7 合计 48 ms，平均后为 16、16、16 ms。右侧 18 大于 7，所以不参加这次合并。图示为单次局部处理，非完整十项窗口的输出序列。</figcaption></figure>
 <p>由此可见，一次长更新刚进入队尾时，还没有后续短帧帮它分摊。如果后续每帧也很慢，局部平均不可能创造额外的处理能力。</p>
+<p>换一个容易漏掉的细节。假设末尾刚放进 40 ms，左边还是 16.67 ms。因为左小右大，这一轮不动。下一轮来了 2 ms，末尾的 40 和 2 被平分为两个 21，左边的 16.67 仍小于 21，扫描到这里也不再合并这两项。此时从窗口另一端读出的仍是原来的 16.67 ms。可以在本章实验中选 40 ms，把轮次从 1 拖到 2，盯着最后两格看。</p>
 <h3>模式二　缓解（Hitch Mitigation）</h3>
 <p>中等大小的波动可能已经让屏幕重复了旧画面。插件把整个窗口立即改写为均值，并在缓解期内对每次更新后的窗口重新求平均。触发这次也计入 10 次，执行后还剩 9 次。如果期间再来一个达到缓解阈值的输入，计数器会重新设置。</p>
 <p>以下用初始 60 Hz 窗口，依次输入 90、2、2、2、2、2 ms，再恢复到约 16.67 ms。表中“当次输出”与“更新后队首”刻意分列。</p>
@@ -711,7 +948,29 @@ Draw(Interpolate(previous, current, alpha));
 <p>直通时 x 与 y 相等且窗口不变，同一关系仍成立。把连续多轮相加，中间各轮的窗口总和会相互抵消。</p>
 <p class="formula"><code>累计输入 − 累计输出 = 结束时窗口总和 − 开始时窗口总和</code></p>
 <p>这个等式比“时间完全一致”更准确。某一小段采样里，输出可以暂时领先或落后。只要窗口总和回到起始值，整段累计输入和输出就会一致。比较时应允许浮点误差。</p>
-<section class="lab" id="lab2"><h4>交互实验　比较三种模式的实际输出</h4><p>窗口初值为 1000/60 ms。输入一次尖峰，接着给出若干个 2 ms 短帧，再恢复到常规步长。选择一个示例或自行调整数值。</p><div class="controls"><button data-set="40">40 ms</button><button data-set="90">90 ms</button><button data-set="120">120 ms</button></div><div class="controls"><label>原始尖峰　<output id="ph"></output><input type="range" id="peak" min="20" max="155" step="1" value="90"></label><label>随后短帧　<output id="sk"></output> 个<input id="shorts" type="range" min="0" max="9" value="5"></label></div><div class="metric" id="dvalues" aria-live="polite"></div><svg id="dtplot" role="img" aria-label="时间步长曲线，橙色虚线为输入，绿色实线为输出" viewBox="0 0 720 245" font-size="16" fill="#476079"></svg><p><b style="color:#ae410f">橙色虚线为输入</b>　<b style="color:#006d65">绿色实线为输出</b>　横轴为调用次数，纵轴为毫秒。</p><p id="ddetail"></p></section><h3>复现与使用边界</h3>
+<section class="lab" id="lab2">
+<h4>交互实验 7　长帧进了窗口，哪一轮才看得见？</h4>
+<p>十项初值均为 1000/60 ms。输入一次尖峰，再给若干个 2 ms 的短帧，之后恢复常规步长。先比较三条路径，再沿曲线逐轮看更新后的窗口。</p>
+<div class="presets">
+<button data-set="40" data-values='{"peak":40,"shorts":5}'>40 ms · 吸收</button>
+<button data-set="90" data-values='{"peak":90,"shorts":5}'>90 ms · 缓解</button>
+<button data-set="120" data-values='{"peak":120,"shorts":5}'>120 ms · 直通</button>
+</div>
+<div class="controls">
+<label for="peak">原始尖峰<output id="ph" for="peak"></output><input type="range" id="peak" min="20" max="155" value="90" data-unit=" ms"></label>
+<label for="shorts">随后短帧<output id="sk" for="shorts"></output><input type="range" id="shorts" min="0" max="9" value="5" data-unit=" 个"></label>
+</div>
+<div class="metric" id="dvalues"></div>
+<div class="plot"><svg id="dtplot" role="img" aria-label="时间步长曲线，橙色虚线为输入，绿色实线为输出" viewBox="0 0 720 245"></svg></div>
+<p class="note"><b style="color:#ae410f">橙色虚线为输入</b>　<b style="color:#006d65">绿色实线为输出</b>　横轴为调用轮次，纵轴为毫秒。点选曲线或拖动滑块查看某一轮。</p>
+<div class="controls">
+<label for="round">查看第几轮<output id="roundVal" for="round"></output><input type="range" id="round" min="1" max="24" value="2" data-unit=" 轮"></label>
+</div>
+<p class="track-title">本轮更新后的十项窗口（ms）</p><div class="window" id="windowCells"></div>
+<div class="live" aria-live="polite" id="windowDetail"></div>
+<p id="ddetail" class="note"></p>
+</section>
+<h3>复现与使用边界</h3>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -765,6 +1024,25 @@ Draw(Interpolate(previous, current, alpha));
 <li>单独执行以下一项优化。A 将 BasePass 从 4 降至 1 ms，B 将 AO 从 8 降至 5 ms，C 将光照从 4 降至 2 ms。哪项最有效？</li>
 <li>若 AO 已经从 8 降至 3 ms，瓶颈在哪里？此时继续将 BasePass 从 4 降至 1 ms，实际节省多少？是否有必要消除每段队列空白？</li>
 </ol>
+<section class="lab" id="queues">
+<h4>交互实验 8　到底该优化哪一个 Pass？</h4>
+<p>沿用练习 A。先单独缩短 BasePass，再把 AO 降到 3 ms，观察光照的起点。两条队列独立运行，暂不计带宽和执行资源争用。</p>
+<div class="presets">
+<button data-values='{"baseMs":4,"aoMs":8,"lightMs":4}'>原题</button>
+<button data-values='{"baseMs":1,"aoMs":8,"lightMs":4}'>先减 BasePass</button>
+<button data-values='{"baseMs":4,"aoMs":3,"lightMs":4}'>先减 AO</button>
+<button data-values='{"baseMs":1,"aoMs":3,"lightMs":4}'>两项都减</button>
+</div>
+<div class="controls">
+<label for="baseMs">BasePass<output id="baseMsVal" for="baseMs"></output><input type="range" id="baseMs" min="1" max="10" value="4" data-unit=" ms"></label>
+<label for="aoMs">AO<output id="aoMsVal" for="aoMs"></output><input type="range" id="aoMs" min="1" max="12" value="8" data-unit=" ms"></label>
+<label for="lightMs">光照<output id="lightMsVal" for="lightMs"></output><input type="range" id="lightMs" min="1" max="8" value="4" data-unit=" ms"></label>
+</div>
+<div class="plot"><svg id="joinPlot" role="img" aria-label="图形与异步计算队列在光照前汇合" viewBox="0 0 720 142"></svg></div>
+<p class="note">橙色为先到分支的等待，绿线标出可开始光照的时刻。计算队列在交付 AO 后可执行其他独立工作。</p>
+<div class="metric" id="queueStats"></div>
+<div class="live" aria-live="polite" id="queueText"></div>
+</section>
 <h3 class="exercise">练习 B　异步计算是否划算</h3>
 <p>一款游戏绘制夜间街道。A、B 为独立计算队列上的粒子更新与仿真，C 为图形队列的不透明场景绘制。D 绘制粒子，E 完成后处理。</p>
 <div class="scroll"><table>
@@ -863,6 +1141,7 @@ Draw(Interpolate(previous, current, alpha));
 <li>Ari Arnbjörnsson，Epic Developer Community，<a href="https://dev.epicgames.com/community/learning/tutorials/DEwL/unreal-engine-a-frame-s-life-frame-timing-synchronization-and-latency-in-ue">A Frame’s Life</a>。关键段落可直接定位到<a href="https://dev.epicgames.com/community/learning/tutorials/DEwL/unreal-engine-a-frame-s-life-frame-timing-synchronization-and-latency-in-ue#waitinginthepipeline">等待与同步</a>、<a href="https://dev.epicgames.com/community/learning/tutorials/DEwL/unreal-engine-a-frame-s-life-frame-timing-synchronization-and-latency-in-ue#measuring">测量</a>、<a href="https://dev.epicgames.com/community/learning/tutorials/DEwL/unreal-engine-a-frame-s-life-frame-timing-synchronization-and-latency-in-ue#theanatomyofahitch">旋转球实验</a>和<a href="https://dev.epicgames.com/community/learning/tutorials/DEwL/unreal-engine-a-frame-s-life-frame-timing-synchronization-and-latency-in-ue#deltatimesmoother">时间平滑</a>。</li>
 <li>Flassari，<a href="https://github.com/Flassari/DeltaTimeSmootherPlugin/tree/1f7c945a98b74b88238a583cd251a872622c151a">DeltaTimeSmootherPlugin</a>。第十章数值依据上述提交的 C++ 运算顺序核算。独立测试只复现缓冲区和分支逻辑，未运行完整引擎。</li>
 <li>Epic Games，<a href="https://dev.epicgames.com/documentation/unreal-engine/threaded-rendering-in-unreal-engine">多线程渲染与对象生命周期</a>、<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/RHI/FRHIGPUMemoryReadback/IsReady">GPU 回读就绪检查</a>、<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/timing-insights-in-unreal-engine">Timing Insights</a>、<a href="https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Engine/GameFramework/AActor/Tick?application_version=5.5">AActor::Tick</a>。</li>
+<li>第三章沿用原教程的三个分辨率区间，车辆、墙面和像素计算为本文示例。渲染顺序与诊断方法另参见 Epic Games 的<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/screen-percentage-with-temporal-upscale-in-unreal-engine?application_version=5.7">屏幕百分比与二次空间升采样</a>、<a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/temporal-super-resolution-in-unreal-engine?application_version=5.7">TSR 的历史更新与可视化</a>和<a href="https://dev.epicgames.com/documentation/unreal-engine/post-process-materials-in-unreal-engine">后处理材质与 GBuffer</a>。</li>
 <li>Khronos，<a href="https://docs.vulkan.org/refpages/latest/refpages/source/VkPresentModeKHR.html">Vulkan 呈现模式</a>、<a href="https://docs.vulkan.org/samples/latest/samples/performance/swapchain_images/README.html">交换链图像数量</a>。Microsoft，<a href="https://learn.microsoft.com/en-us/windows/win32/direct3ddxgi/for-best-performance--use-dxgi-flip-model">DXGI Flip Model</a>。</li>
 <li>NVIDIA，<a href="https://www.nvidia.com/en-us/geforce/guides/system-latency-optimization-guide/">系统延迟设置</a>、<a href="https://developer.nvidia.com/performance-rendering-tools/reflex">Reflex SDK</a>、<a href="https://developer.nvidia.com/nvidia-latency-display-analysis-tool">LDAT 硬件测量</a>。AMD，<a href="https://www.amd.com/en/products/graphics/technologies/freesync.html">FreeSync 与低帧率补偿</a>。</li>
 <li>Glenn Fiedler，<a href="https://gafferongames.com/post/fix_your_timestep/">Fix Your Timestep!</a>。第十章的固定物理更新与插值为拓展阅读内容。</li>
@@ -889,6 +1168,7 @@ Draw(Interpolate(previous, current, alpha));
 <ol>
 <li><strong>DWM 协调窗口合成。</strong> 实际像素可以经桌面合成产生，也可能由显示硬件在扫描输出时组合多个平面。</li>
 <li><strong>不一定。</strong> 控制渲染负载、输出分辨率、刷新率和叠加层，记录两种模式的 Present Mode、实际显示间隔和输入延迟。独立翻转等路径可使无边框模式避免常规桌面合成开销。</li>
+<li><strong>第一条主比例 75%，二次比例约 66.67%。第二条主比例 50%，二次比例 100%。</strong> 两条路径的场景和后缓冲尺寸相同。关掉运动模糊后，若车尾拖影仍在，核对速度、遮挡解除与重投影。若只有准星变软，先确认它是在空间放大前还是之后绘制，再查 UI 本身的缩放与像素对齐。</li>
 <li><strong>保留 2560 × 1440 输出，主要场景以 1280 × 720 渲染。</strong> 先将场景重建到输出分辨率，再绘制原生 UI。可选择一次主升采样，也可设置合适的中间分辨率再二次放大。后处理与 UI 仍有成本，不能承诺整帧只相当于 720p。</li>
 </ol>
 <h3 id="a04">04　流水线与生命周期　<a href="#q04">返回题目</a></h3>
@@ -993,65 +1273,20 @@ Draw(Interpolate(previous, current, alpha));
 </article></main><dialog aria-label="查看大图" id="pop"><button>关闭</button><img alt="" id="big"></dialog><script>const get=id=>document.getElementById(id);
 const fmt=x=>Number(x.toFixed(3)).toString();
 function stat(k,v){return '<div>'+k+'<b>'+v+'</b></div>'}
-function testSlack(){
- let k=+get('reserve').value,h=+get('stop').value;
- get('rk').value=k;get('rh').value=h+' ms';
- const first=h+3,limit=10*(1+k),repeats=Math.max(0,Math.ceil((first-limit)/10));
- let items='';
- for(let i=1;i<=8;i++){let old=i<=k, late=!old&&i*10<first;
- items+='<div class="slot '+(old?'':late?'rep':'ready')+'">'+(i*10)+' ms<b>'+(old?'储备':late?'重复':'新图')+'</b></div>'}
- get('track').innerHTML=items;
- get('stats').innerHTML=stat('首张新图就绪',first+' ms')+stat('最迟交付',limit+' ms')+stat('重复旧图',repeats+' 次');
- get('says').innerText=(repeats?'晚了 '+(first-limit)+' ms，在第 '+(limit+repeats*10)+' ms 恢复新画面。':'仍能赶上，剩余 '+(limit-first)+' ms。')+'此处按恰好在刷新点就绪也可换帧计算。'
-}
-['stop','reserve'].forEach(id=>get(id).addEventListener('input',testSlack));testSlack();
-function filterSamples(h,n) {
- const T=1/60,M=Math.fround(.07),P=Math.fround(.1);
- let W=Array(10).fill(T),m=0,results=[];
- for(let f=0;f<24;f++){
- let v=f==0?h/1000:f<=n?.002:T;
- let o=v,b='直通';
- if(v>=P){m=10}
- else{
- o=W.shift();W.push(v);
- if(v>=M)m=10;
- if(m>0){W.fill(W.reduce((a,b)=>a+b,0)/10);m--;b='缓解'}
- else{b='吸收';
- for(let i=8;i>=0;i--){let a=W[i],b=W[i+1];if(a<=b)continue;
- let j=i+1,s=a;while(j<10&&W[j]<=b){s+=W[j];j++}
- W.fill(s/(j-i),i,j)
- }}}
- results.push({x:v*1000,y:o*1000,head:W[0]*1000,m,mode:b,total:W.reduce((a,b)=>a+b,0)*1000});
- }
- return results;
-}
-function testDts(){
- let h=+get('peak').value,k=+get('shorts').value;
- get('ph').value=h+' ms'; get('sk').value=k;
- for(let b of document.querySelectorAll('[data-set]'))b.setAttribute('aria-pressed',+b.dataset.set===h);
- let r=filterSamples(h,k);
- let top=Math.max(60,Math.ceil(h/40)*40),X=i=>52+i*27.6,Y=n=>204-178*n/top;
- let svg='';
- for(let i=0;i<=4;i++){let v=top*i/4;svg+='<path d="M47 '+Y(v)+' H706" stroke="#d1e1e7"/><text x="38" y="'+(Y(v)+5)+'" text-anchor="end">'+v+'</text>'}
- for(let i of [0,3,7,11,15,19,23])svg+='<text x="'+X(i)+'" y="228" text-anchor="middle">'+(i+1)+'</text>';
- for(let key of ['x','y']){
- const c=key=='y'?'#006d65':'#ae410f';
- svg+='<polyline fill="none" points="'+r.map((b,i)=>X(i)+','+Y(b[key])).join(' ')+'" stroke="'+c+'" stroke-width="3" '+(key=='x'?'stroke-dasharray="7 5"':'')+'/>';
- r.forEach((v,i)=>svg+='<circle cx="'+X(i)+'" cy="'+Y(v[key])+'" r="3.2" fill="'+c+'"><title>第 '+(i+1)+' 轮 · '+fmt(v[key])+' ms</title></circle>');
- }
- get('dtplot').innerHTML=svg;get('dvalues').innerHTML=stat('首轮模式',r[0].mode)+stat('首轮输出',fmt(r[0].y)+' ms')+stat('次轮输出',fmt(r[1].y)+' ms');
- get('ddetail').textContent='经过 24 轮，累计输入与输出的差为 '+fmt(r[23].total-1000/6)+' ms，等于十项窗口总和的变化。该差值没有直接对应的丢帧数量。';
-}
-['peak','shorts'].forEach(id=>get(id).addEventListener('input',testDts));
-for(let b of document.querySelectorAll('[data-set]'))b.onclick=()=>{get('peak').value=b.dataset.set;testDts()};testDts();
+{% include frame-life/experiments.js %}
+{% include frame-life/upscale.js %}
 const pop=get('pop');
 document.querySelectorAll('figure button').forEach(b=>b.onclick=()=>{let im=b.querySelector('img');get('big').src=im.src;get('big').alt=im.alt;pop.showModal()});
 pop.onclick=()=>pop.close();
 get('print').onclick=()=>window.print();get('pick').onchange=e=>{location.hash=e.target.value};
-let links=Array.from(document.querySelectorAll('aside a')).slice(0,14);let parts=links.map(a=>document.querySelector(a.hash));
+const links=Array.from(document.querySelectorAll('aside a'));
+const parts=links.map(a=>document.querySelector(a.hash));
 function progress(){
 let current=0;
-parts.forEach((a,i)=>{if(a.getBoundingClientRect().top<100)current=i});
+parts.forEach((a,i)=>{
+ const rect=a.getBoundingClientRect();
+ if(rect.top<100 && (!a.classList.contains('lab') || rect.bottom>100))current=i;
+});
 links.forEach((a,i)=>a.classList.toggle('now',i===current));
 get('bar').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';
 if(document.activeElement!==get('pick'))get('pick').value=links[current].hash;

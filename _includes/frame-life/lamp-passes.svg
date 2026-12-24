@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="662" viewBox="0 0 1000 662" font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="1" y="1" width="998" height="660" rx="20" fill="#fff" stroke="#cddce5" stroke-width="2"/>
+<rect x="30" y="25" width="66" height="44" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="63" y="56" fill="white" font-size="24" font-weight="700" text-anchor="middle">03c</text>
+<text x="116" y="58" fill="#122e48" font-size="31" font-weight="700" text-anchor="start">只看车灯附近的一行像素，三次处理改了什么？</text>
+<line x1="30" y1="90" x2="970" y2="90" stroke="#cddce5" stroke-width="2" stroke-dasharray=""/>
+<text x="39" y="135" fill="#476079" font-size="21" font-weight="700" text-anchor="start">取样位置</text>
+<text x="290" y="135" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">−3</text>
+<text x="388" y="135" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">−2</text>
+<text x="486" y="135" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">−1</text>
+<text x="584" y="135" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">灯芯</text>
+<text x="682" y="135" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">+1</text>
+<text x="780" y="135" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">+2</text>
+<text x="878" y="135" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">+3</text>
+<text x="38" y="189" fill="#122e48" font-size="24" font-weight="700" text-anchor="start">重建结果</text>
+<text x="38" y="221" fill="#476079" font-size="20" font-weight="400" text-anchor="start">单个高亮点</text>
+<rect x="231" y="159" width="731" height="80" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="290" y="207" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="388" y="207" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="486" y="207" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<rect x="540" y="167" width="88" height="64" rx="5" fill="rgb(231,207,133)" stroke="none" stroke-width="2"/>
+<text x="584" y="207" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">9</text>
+<text x="682" y="207" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="780" y="207" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="878" y="207" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="38" y="292" fill="#122e48" font-size="24" font-weight="700" text-anchor="start">运动模糊</text>
+<text x="38" y="324" fill="#476079" font-size="20" font-weight="400" text-anchor="start">向相邻两格分摊</text>
+<rect x="231" y="262" width="731" height="80" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="290" y="310" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="388" y="310" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<rect x="442" y="270" width="88" height="64" rx="5" fill="rgb(196,180,123)" stroke="none" stroke-width="2"/>
+<text x="486" y="310" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">3</text>
+<rect x="540" y="270" width="88" height="64" rx="5" fill="rgb(196,180,123)" stroke="none" stroke-width="2"/>
+<text x="584" y="310" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">3</text>
+<rect x="638" y="270" width="88" height="64" rx="5" fill="rgb(196,180,123)" stroke="none" stroke-width="2"/>
+<text x="682" y="310" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">3</text>
+<text x="780" y="310" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="878" y="310" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="38" y="395" fill="#122e48" font-size="24" font-weight="700" text-anchor="start">叠加泛光</text>
+<text x="38" y="427" fill="#476079" font-size="20" font-weight="400" text-anchor="start">光晕扩散到外圈</text>
+<rect x="231" y="365" width="731" height="80" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="290" y="413" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<rect x="344" y="373" width="88" height="64" rx="5" fill="rgb(83,95,91)" stroke="none" stroke-width="2"/>
+<text x="388" y="413" fill="white" font-size="22" font-weight="700" text-anchor="middle">0.375</text>
+<rect x="442" y="373" width="88" height="64" rx="5" fill="rgb(209,190,127)" stroke="none" stroke-width="2"/>
+<text x="486" y="413" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">4.125</text>
+<rect x="540" y="373" width="88" height="64" rx="5" fill="rgb(212,192,128)" stroke="none" stroke-width="2"/>
+<text x="584" y="413" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">4.5</text>
+<rect x="638" y="373" width="88" height="64" rx="5" fill="rgb(209,190,127)" stroke="none" stroke-width="2"/>
+<text x="682" y="413" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">4.125</text>
+<rect x="736" y="373" width="88" height="64" rx="5" fill="rgb(83,95,91)" stroke="none" stroke-width="2"/>
+<text x="780" y="413" fill="white" font-size="22" font-weight="700" text-anchor="middle">0.375</text>
+<text x="878" y="413" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<text x="38" y="498" fill="#122e48" font-size="24" font-weight="700" text-anchor="start">色调映射</text>
+<text x="38" y="530" fill="#476079" font-size="20" font-weight="400" text-anchor="start">高亮逐渐压缩</text>
+<rect x="231" y="468" width="731" height="80" rx="8" fill="#122e48" stroke="none" stroke-width="2"/>
+<text x="290" y="516" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<rect x="344" y="476" width="88" height="64" rx="5" fill="rgb(83,95,91)" stroke="none" stroke-width="2"/>
+<text x="388" y="516" fill="white" font-size="22" font-weight="700" text-anchor="middle">0.273</text>
+<rect x="442" y="476" width="88" height="64" rx="5" fill="rgb(209,190,127)" stroke="none" stroke-width="2"/>
+<text x="486" y="516" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">0.805</text>
+<rect x="540" y="476" width="88" height="64" rx="5" fill="rgb(212,192,128)" stroke="none" stroke-width="2"/>
+<text x="584" y="516" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">0.818</text>
+<rect x="638" y="476" width="88" height="64" rx="5" fill="rgb(209,190,127)" stroke="none" stroke-width="2"/>
+<text x="682" y="516" fill="#122e48" font-size="22" font-weight="700" text-anchor="middle">0.805</text>
+<rect x="736" y="476" width="88" height="64" rx="5" fill="rgb(83,95,91)" stroke="none" stroke-width="2"/>
+<text x="780" y="516" fill="white" font-size="22" font-weight="700" text-anchor="middle">0.273</text>
+<text x="878" y="516" fill="white" font-size="22" font-weight="700" text-anchor="middle">0</text>
+<rect x="34" y="580" width="928" height="57" rx="8" fill="#eef4f8" stroke="none" stroke-width="2"/>
+<text x="498" y="616" fill="#476079" font-size="22" font-weight="700" text-anchor="middle">同一列始终对应同一位置。底色示意相对亮度，计算请读数值。</text>
+</svg>
