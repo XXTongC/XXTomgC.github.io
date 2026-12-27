@@ -381,6 +381,7 @@ ENQUEUE_RENDER_COMMAND(SubmitPosition)(
 <li>结构体里有 <code>FVector Position</code>、<code>TArray&lt;FVector&gt; Vertices</code>、<code>UTexture2D* Texture</code>。按值捕获结构体时，哪些数据独立，哪些仍有生命周期风险？</li>
 <li>删除组件时，如何避免渲染线程继续访问失效的 Scene Proxy？为什么不建议在每次销毁时都调用 <code>FlushRenderingCommands()</code>？</li>
 </ol>
+<p><strong>项目实作</strong>　<a href="{{ '/rendering/opengl-frame/' | relative_url }}">从一颗流星读懂我们的 OpenGL 渲染引擎</a>。把这张流水线图换成我们自己的三帧日志，看看哪些工作已经并行，哪些还在等待。</p>
 <p><a class="jump" href="#a04">查看第 04 组答案</a></p>
 <h2 id="s05">05　等待与同步</h2>
 <h3>一次等待可能来自上游，也可能来自下游</h3>

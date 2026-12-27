@@ -1,0 +1,164 @@
+---
+layout: none
+title: 从一颗流星读懂我们的 OpenGL 渲染引擎
+date: 2026-12-27 00:00:00 +0800
+permalink: /rendering/opengl-frame/
+categories: [渲染引擎]
+tags: [OpenGL, C++, 渲染流水线, 实例化, 特效, 多线程, 输入延迟, RHI]
+description: 按下 9 跟随一颗流星，沿着 C++ 场景、实例剔除、拖尾着色和真实帧时序，看看渲染引擎怎样把一次输入送到屏幕前。
+cover: /assets/covers/opengl-frame.svg
+image: /assets/covers/opengl-frame.svg
+---
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从一颗流星读懂我们的 OpenGL 渲染引擎 · XXTong</title>
+<link rel="icon" href="{{ '/assets/mark.svg' | relative_url }}" type="image/svg+xml">
+{% seo title=false %}
+<style>{% include opengl-frame/style.css %}</style>
+</head><body id="top">
+<header><div><a href="{{ '/' | relative_url }}">← 博客</a><a href="#top"><b>RENDER　/</b>　从一颗流星读懂引擎</a><span></span><select id="pick" aria-label="章节导航"><option value="#ch1">01　这颗流星属于谁</option><option value="#ch2">02　世界怎样交给渲染器</option><option value="#ch3">03　先剔除，再算矩阵</option><option value="#ch4">04　从三角形到发光的尾迹</option><option value="#ch5">05　把三帧画在一张图上</option><option value="#ch6">06　两个帧槽，三张上传页</option><option value="#ch7">07　帧变快了，输入呢</option><option value="#ch8">08　第三条线程值得开吗</option><option value="#ch9">09　读源码与动手验证</option></select><a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#s04">前篇 ↗</a><button id="print">打印</button></div><i id="bar"></i></header>
+<main><aside aria-label="目录"><b>章节导航</b>
+<a href="#ch1"><em>01</em>这颗流星属于谁</a>
+<a href="#ch2"><em>02</em>世界怎样交给渲染器</a>
+<a href="#ch3"><em>03</em>先剔除，再算矩阵</a>
+<a href="#ch4"><em>04</em>从三角形到发光的尾迹</a>
+<a href="#ch5"><em>05</em>把三帧画在一张图上</a>
+<a href="#ch6"><em>06</em>两个帧槽，三张上传页</a>
+<a href="#ch7"><em>07</em>帧变快了，输入呢</a>
+<a href="#ch8"><em>08</em>第三条线程值得开吗</a>
+<a href="#ch9"><em>09</em>读源码与动手验证</a>
+<b>延伸阅读</b><a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#pipeline">↗　跨帧流水线实验</a><a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#sample">↗　输入采样实验</a></aside>
+<article>
+<div class="over">RENDERING　 /　 引擎实作手记</div>
+<h1>从一颗流星读懂我们的 OpenGL 渲染引擎</h1>
+<p class="lead">按下 9，镜头追上一颗刚飞出小行星带的流星。眼前这道亮弧，属于哪一刻的世界？</p>
+<div class="meta">XXTong　·　2026 年 12 月 27 日　·　C++20 / OpenGL　·　5 个交互实验</div>
+<img class="hero" width="960" height="480" src="{{ '/assets/covers/opengl-frame.svg' | relative_url }}" alt="流星穿越线框星球的轨道，左下角标出 GT、RT、GPU 三种工作">
+<p>写<a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#top">《一帧的生命周期》</a>时，最吸引我的是那张沿对角线读的时序图。游戏线程已经开始下一帧，渲染线程还在组织这一帧，GPU 可能仍在执行更早的指令。把这张图拿回我们的项目，第一件难事就出现了。摄像机在追赶一颗移动的石头，如果岩石用了新的位置，尾巴还停在旧位置，会发生什么？</p>
+<p>这篇文章沿着一次真实操作追下去。前半段把一颗石头拆成数据和像素，后半段把一帧拆成几段有起止时间的工作。最后再回到上篇的问题，值得再加一条线程吗？</p>
+<div class="note"><strong>阅读坐标</strong>　以 LearnOpenGL 项目 <code>text2-refactor</code> 的 <code>45e2d4b</code> 为源码基线。默认是单线程精确采样，下文的双线程时序来自显式开启的配置。第七节引用更早的 PROD-16 专项测量。第八节单独讨论二期设计。图中标出实测与示意，点击图可放大。</div>
+<h2 id="ch1"><span>01</span>这颗流星属于谁</h2>
+<p>太阳系是一份能打开、另存和恢复的示例场景。编辑器里有相机、层级、属性和文件菜单。太阳与行星按模拟时间运动，小行星带用生成器管理。保存时我们关心“它按什么规则生成”，这和这一帧 GPU 手里有多少个顶点，是两种粒度的问题。</p>
+<figure><button type="button" class="enlarge" aria-label="放大太阳系截图"><img width="960" height="540" src="{{ '/assets/opengl-frame/solar.png' | relative_url }}" alt="中央太阳、行星、蓝色轨道线和外侧的小行星带"></button><figcaption><b>图 01</b>太阳系实机全景。项目 VFX 专项留图，2026-12-19。轨道外侧是密集的小行星带。近距离拖尾在图 06 拆解。</figcaption></figure>
+<p>流星有自己的出生时刻、轨迹和终点。<code>SolarEjectionSource</code> 根据参数生成一份运动计划，可以落向太阳，也可以向外飞离。轨迹能按年龄求值，适合重放同一次运动。它是一种为场景设计的运动模型，不能据此推断项目在解多体引力方程。</p>
+<p>当第一颗临时天体出现，八颗行星之后多了一个可聚焦目标。按 9 可以跟随它。它离场后，这个目标要从可选列表移除。假如把这一帧列表里的第九行当作永久身份，下一颗流星补到同一行时，镜头就有可能认错人。</p>
+<figure><div class="panel flow" style="--count:3"><div class="g"><strong>场景层</strong><span>出生、轨迹、消失<br>可跟随的临时目标</span></div><div class="r"><strong>特效层</strong><span>发光核心、历史点、火星<br>记录位置与年龄</span></div><div class="o"><strong>渲染层</strong><span>带状三角形、面向镜头的四边形和片元颜色</span></div></div><figcaption><b>图 02</b>同一颗流星的三种表示。顺着箭头走，数据越来越接近一张具体的图像。</figcaption></figure>
+<h3>为什么把尾迹单独做成系统</h3>
+<p>假设明天要给飞船加引擎喷流。太阳系的轨道方程用不上，但历史采样、宽度随年龄变化、朝向镜头、发光叠加都能复用。因此场景负责回答“发射源在哪”，特效世界维护“哪些样本还活着”，视图构建器最后决定“面向这台相机，带子应该铺在哪里”。这样一来，镜头改变只需重算朝向，无需重演流星的一生。</p>
+<h2 id="ch2"><span>02</span>世界怎样交给渲染器</h2>
+<p>先把引擎里三种常见的工作分开。GT（Game Thread）接收输入，更新权威世界和编辑器。RT（Render Thread）把这份世界整理为可绘制的视图。GPU（图形处理器）处理顶点、片元和图像。GT、RT 是 CPU 上的职责，单线程配置会在同一线程依次执行它们。</p>
+<figure><div class="panel flow" style="--count:4"><div class="g"><strong>GT · 更新</strong><span>输入与固定 Tick<br>相机、场景、UI</span></div><div class="g"><strong>帧交换器</strong><span>冻结、发票、保序<br>最多两张在途票</span></div><div class="r"><strong>RT · 组织</strong><span>应用场景变化<br>准备视图、调用 GL</span></div><div class="o"><strong>GPU · 执行</strong><span>顶点、光栅化<br>着色、合成</span></div></div><figcaption><b>图 03</b>一期双线程主路径。OpenGL 上下文归 RT，GPU 通过驱动接收命令。右端画出的是硬件工作。</figcaption></figure>
+<p>如果 RT 每画一个物体都去读编辑器的当前属性，用户恰好在这时拖动材质滑块，前半帧和后半帧可能看到两种粗糙度。给整棵场景树加一把大锁虽然容易理解，却让 GT 很难同时更新下一帧。我们的办法是先在明确的时刻<strong>冻结渲染需要的值</strong>，再把变化交给渲染侧自己的场景代理。</p>
+<h3>一个帧号为什么不够</h3>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大两张票据的场景代次和窗口代次变化"><svg viewBox="0 0 720 228" role="img" aria-label="两张票据的场景代次和窗口代次变化"><text x="22" y="31" class="accent">Ticket　/　身份与顺序</text>
+<rect x="22" y="53" width="155" height="116" rx="7" fill="#e3eff6"/><text class="tick" x="99" y="81" text-anchor="middle">frameId</text><text x="99" y="114" text-anchor="middle">帧号</text><text x="99" y="146" text-anchor="middle">41 → 42</text><rect x="192" y="53" width="155" height="116" rx="7" fill="#e3eff6"/><text class="tick" x="269" y="81" text-anchor="middle">sceneEpoch</text><text x="269" y="114" text-anchor="middle">场景代次</text><text x="269" y="146" text-anchor="middle">4 → 4</text><rect x="362" y="53" width="155" height="116" rx="7" fill="#ffead0"/><text class="tick" x="439" y="81" text-anchor="middle">surfaceEpoch</text><text x="439" y="114" text-anchor="middle">窗口代次</text><text x="439" y="146" text-anchor="middle">2 → 3</text><rect x="532" y="53" width="155" height="116" rx="7" fill="#e3eff6"/><text class="tick" x="609" y="81" text-anchor="middle">publicationSeq</text><text x="609" y="114" text-anchor="middle">发布序号</text><text x="609" y="146" text-anchor="middle">11 → 12</text><text x="22" y="204">窗口改变　→　41 仍要回收　→　不能把旧投影交给 42 的窗口使用</text></svg></button></div><figcaption><b>图 04</b>用简化数字重演一次缩放。即使新版窗口已经就绪，旧票据仍然有归宿。</figcaption></figure>
+<p><code>RenderScene::apply</code> 会检查场景代次和发布顺序。想象第 41 帧新增岩石 A，第 42 帧只修改 A 的位置。如果偷偷丢掉第 41 帧，第 42 帧的一条“移动”就没了对象。新场景从完整状态起步，同一场景的增量必须接得上。窗口最小化时可以没有新图像，仍得处理代理的连续性。</p>
+<p>还有一个更细的时间问题。设固定模拟间隔为 Δt，当前最新两个样本是 P₀ 和 P₁。示意性的平滑采样写作 <code>P(α) = (1−α)P₀ + αP₁</code>。当 α 为 0.25，石头在两点之间走了四分之一。若相机仍跟着 P₁，画面里就多出一段本来没有的相对运动。我们需要让镜头、岩石和尾迹对齐到同一个展示时刻。精确回放则按指定样本核对。上篇的<a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#motion">运动抖动实验</a>可以单独观察这种时间差。</p>
+<h2 id="ch3"><span>03</span>先剔除，再算矩阵</h2>
+<p>现在把镜头对准小行星带。一块岩石可以重复出现几百次，每次有不同的位置、大小和旋转。把模型顶点和索引存一份，再给每个实例一份变换，GPU 就能按实例编号重复绘制网格。不同网格和材质仍可能分成几批，1200 个实例不等于 1200 次 Draw，也不保证只需一次 Draw。</p>
+<h3>还没算模型矩阵，怎么知道它在镜头后面</h3>
+<p>先拿到足够保守的世界空间包围球。中心 C 和半径 r 能包住这颗石头在该次测试中可能占据的空间。相机的视图投影矩阵已经存在，可以提取六个裁剪平面。把法线归一化并朝向视锥内部，球心到某一平面的有符号距离就是 <code>d = n · C + b</code>。</p>
+<p>只要一个平面满足 <strong>d &lt; −r</strong>，整颗球都落在外侧，可以跳过它。若 d = −0.2、r = 0.5，球心虽然在外，球仍可能露出一角，必须保留。近、远平面也参加测试，所以无需先知道每个顶点的前后关系。物体之间的遮挡还要由深度测试等后续工作判断。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大俯视相机的扇形视野与小行星"><svg id="belt" viewBox="0 0 720 394" role="img" aria-label="俯视相机的扇形视野与小行星"></svg></button><div class="controls" id="beltCtrl"><label for="yaw">视线方向</label><input id="yaw" type="range" min="-180" max="180" value="-34"><label><input type="checkbox" id="cast"> 参与投影</label></div><div class="readout" aria-live="polite" id="beltNote"></div></div><figcaption><b>图 05</b>实验 1 · 俯视剔除。拖动视线方向，比较两种模式下需要生成的变换数量。示意取 72 颗，圆点等半径。</figcaption></figure>
+<p>这正是 <code>InstancePreparation</code> 的取舍。存在相机且实例批不投影时，先做球测试，再按原索引顺序生成可见矩阵。需要投影时，画外岩石仍可能把阴影投到画内，当前策略保留整批。以后若要减少阴影工作量，应该为光源的视域单独构建候选集。</p>
+<p>算一笔数据量。假设每份 4 × 4 矩阵紧密排列，16 个单精度数共 64 B。1200 份需要 75 KiB。若某个视角只留下 300 份，矩阵载荷降到 18.75 KiB。减少的 56.25 KiB 不包含页对齐、材质、其他视图或驱动开销，更不能直接换算成帧率。</p>
+<h2 id="ch4"><span>04</span>从三角形到发光的尾迹</h2>
+<p>追上流星，岩石的表面能看见明暗起伏，尾迹却像在自己发光。这两种颜色来自不同的计算。普通表面要根据材质、法线、光照和遮蔽求反射到眼睛的光。PBR 是基于物理的渲染，这里先抓住两个量。金属度影响漫反射与镜面反射的分配，粗糙度影响高光有多集中。发光尾迹则直接向画面贡献额外能量。</p>
+<p>网格先提供局部坐标。顶点经过模型、观察和投影变换，得到齐次裁剪坐标 <code>p = P · V · M · x</code>。裁剪后除以 w，再映射到视口。光栅化器找出被三角形覆盖的采样位置，插值颜色和纹理坐标等属性。片元着色器算出颜色，深度和混合规则决定这份结果能否留下。</p>
+<h3>一条线怎么长出宽度</h3>
+<p>把连续历史位置连起来，得到一条折线。在每个点取局部切线 T，再取指向镜头的方向 V。用它们的叉积构造侧向量 S。中心点 P 加减半宽乘 S，得到左右两个顶点。相邻两对顶点连起来，正好是两个三角形。当视线与切线近乎平行时，叉积趋近零，实际构建器需要处理退化方向和裁剪。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大流星尾迹采样与三角形展开"><svg id="ribbon" viewBox="0 0 720 298" role="img" aria-label="流星尾迹采样与三角形展开"></svg></button><div class="controls" id="ribbonCtrl"><button type="button" value="0" aria-pressed="false">中心点</button><button type="button" value="1" aria-pressed="true">三角网格</button><button type="button" value="2" aria-pressed="false">发光合成</button><label for="width">半宽</label><input id="width" type="range" min="8" max="58" value="36"></div><div class="readout" aria-live="polite" id="ribbonNote"></div></div><figcaption><b>图 06</b>实验 2 · 同一条轨迹的三种画法。宽度以图中像素表示，层次和采样数用于讲解。</figcaption></figure>
+<p>当初把镜头拉近，我们看到带子接触岩石的地方有一道硬边。原因之一很直观。三角形的最后一排顶点会整齐地截断带子。横向边缘即使已经很柔，纵向端点仍可能像一条直线。解决这个问题需要同时知道片元离中心线有多远、沿带子离真正的端点还有多远。</p>
+<pre aria-label="拖尾片元着色公式，按项目简化">a       = 2 × uv.y − 1
+e       = 1 − |a|
+profile = e² × (3 − 2e)
+endFade = smoothstep(0, 1, min(d头, d尾) − 0.4 × a²)
+亮度贡献 = 线性颜色 × 年龄覆盖率 × profile × endFade</pre>
+<p>在中心线上，a 为 0，横向权重是 1。走到中心和边缘的中点，权重降到 0.5。走到边缘时权重为零。端点还多减去一项 <code>0.4 × a²</code>，两侧比中间更早淡出。下图把这两个维度拆开看。实际端距由沿轨迹的距离和层宽构造，裁剪形成的新断面不应无故变成一个新的发光端点。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大横向亮度曲线与端点渐隐热图"><svg viewBox="0 0 720 242" role="img" aria-label="横向亮度曲线与端点渐隐热图"><text x="29" y="33">横向权重</text><text x="388" y="33">端点附近的二维亮度</text>
+<path d="M50 58V196H316M50 59H316M50 127H316" fill="none" stroke="#b3c9d7"/>
+<path d="M50.0 196.0L52.6 195.8L55.3 195.4L58.0 194.6L60.6 193.5L63.3 192.2L65.9 190.6L68.5 188.7L71.2 186.6L73.8 184.3L76.5 181.8L79.2 179.0L81.8 176.1L84.4 173.0L87.1 169.8L89.8 166.4L92.4 162.9L95.0 159.3L97.7 155.5L100.3 151.7L103.0 147.8L105.7 143.8L108.3 139.8L110.9 135.7L113.6 131.6L116.3 127.5L118.9 123.4L121.5 119.3L124.2 115.2L126.8 111.2L129.5 107.2L132.1 103.3L134.8 99.5L137.4 95.7L140.1 92.1L142.8 88.6L145.4 85.2L148.1 82.0L150.7 78.9L153.3 76.0L156.0 73.2L158.6 70.7L161.3 68.4L163.9 66.3L166.6 64.4L169.3 62.8L171.9 61.5L174.6 60.4L177.2 59.6L179.8 59.2L182.5 59.0L185.2 59.2L187.8 59.6L190.4 60.4L193.1 61.5L195.8 62.8L198.4 64.4L201.0 66.3L203.7 68.4L206.3 70.7L209.0 73.2L211.7 76.0L214.3 78.9L216.9 82.0L219.6 85.2L222.3 88.6L224.9 92.1L227.5 95.7L230.2 99.5L232.8 103.3L235.5 107.2L238.2 111.2L240.8 115.2L243.4 119.3L246.1 123.4L248.8 127.5L251.4 131.6L254.0 135.7L256.7 139.8L259.4 143.8L262.0 147.8L264.6 151.7L267.3 155.5L269.9 159.3L272.6 162.9L275.3 166.4L277.9 169.8L280.5 173.0L283.2 176.1L285.9 179.0L288.5 181.8L291.1 184.3L293.8 186.6L296.4 188.7L299.1 190.6L301.8 192.2L304.4 193.5L307.1 194.6L309.7 195.4L312.3 195.8L315.0 196.0" fill="none" stroke="#00856e" stroke-width="4"/>
+<text x="18" y="65" class="tick">1</text><text x="14" y="132" class="tick">.5</text><text x="33" y="221" class="sub">边缘</text><text x="162" y="221" class="sub">中心</text><text x="290" y="221" class="sub">边缘</text>
+<rect x="379" y="54" width="310" height="144" rx="6" fill="#132e45"/><g id="heat"></g><text x="379" y="221" class="sub">端点</text><text x="604" y="221" class="sub">沿带子 →</text></svg></button></div><figcaption><b>图 07</b>左侧是横截面。右侧每个小格按上式求值，越亮代表片元贡献越高。</figcaption></figure>
+<h3>发光为什么不会透过行星</h3>
+<p>绘制特效时保留深度测试，关闭深度写入。前方有一颗已经写入深度的行星，后面的拖尾片元就会被挡住。通过测试的发光片元以加法叠到线性 HDR 颜色上。HDR 允许亮度超过 1，后续 Bloom 从亮部形成扩散。几何遮挡、边缘渐隐和亮部扩散各解决一个问题，单纯把 Bloom 调大并不能修掉直切的端面。</p>
+<figure><div class="panel flow" style="--count:4"><div class="r"><strong>SceneColor</strong><span>场景颜色与深度<br>包含内部绘制</span></div><div class="r"><strong>SceneResolve</strong><span>按目标配置解析<br>得到可采样颜色</span></div><div class="o"><strong>Bloom</strong><span>提取、扩散亮部<br>保留独立结果</span></div><div class="o"><strong>ScreenComposite</strong><span>合成屏幕颜色<br>随后绘制编辑器 UI</span></div></div><figcaption><b>图 08</b>应用外层的四个 Pass（渲染阶段）。这是完整配置的逻辑顺序，具体执行取决于目标和开关。</figcaption></figure>
+<p>打开 <code>RendererFramePassRegistry</code> 还能看到阴影、深度预处理、不透明和透明等内部阶段。它们嵌套在外层场景绘制中。一个常见的统计错误是把“总场景耗时”和“内部阴影耗时”直接相加。先确认计时器是父区间还是子区间，再开始做加法。</p>
+<h2 id="ch5"><span>05</span>把三帧画在一张图上</h2>
+<p>现在我们能解释像素了。回到<a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#pipeline">前篇的跨帧流水线实验</a>，把规则整齐的彩色方块替换为引擎日志。这里选择 PROD-16 压力场景双线程第一轮的第 121～123 帧。换用 4096 个对象的场景，是为了让 CPU 工作区间清楚可见。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大实测三帧时序对齐"><svg id="trace" viewBox="0 0 720 296" role="img" aria-label="实测三帧时序对齐"></svg></button><div class="controls" id="traceCtrl"><button type="button" value="0" aria-pressed="true">同帧 · 拾取索引</button><button type="button" value="1" aria-pressed="false">跨帧 · 世界更新</button></div><div class="readout" aria-live="polite" id="traceNote"></div></div><figcaption><b>图 09</b>实验 3 · 原始日志按同一单调时钟重绘。绿为 GT，蓝为 RT 场景调用，橙点为交换返回。横轴平移了共同原点。没有着色的区间可能还有其他工作。</figcaption></figure>
+<p>先看中间的 122。用户在编辑器点一下物体，GT 要把鼠标坐标映射回可选择的场景对象。为此它构建了一份 WorldIndex。RT 画图依赖冻结下来的相机和场景，却不需要等这个索引。所以 GT 可以先发布冻结包，再为同一张票建表。图中第 122 帧的索引构建几乎全部落在绘制区间里。</p>
+<p>再切到“跨帧”。第 122 帧的世界更新已经完成时，第 121 帧仍在绘制。算交集只用一行。</p>
+<pre>交集 = max(0, min(两段终点) − max(两段起点))
+同一帧   索引 122 ∩ 绘制 122 = 7.9598 ms
+跨一帧   世界 122 ∩ 绘制 121 = 0.2451 ms</pre>
+<p>把六轮都算一遍，压力场景 3600 对中有 3444 对出现跨帧交集，同帧建表和绘制则有 3600 对重叠。<strong>发生次数和节省时间是两列数据。</strong>图中 0.2451 ms 也算一次。交集本身更不能直接当作相对串行版本节省的墙钟时间。</p>
+<p>日志还留下了一个空白。它有 <code>worldNs</code>、<code>indexNs</code>、<code>sceneNs</code> 和 <code>swapNs</code>，却没有精确发布点。知道世界已经更新，仍不能断言 RT 已拿到下一帧的全部数据。这是二期补采 <code>publishNs</code> 的原因。</p>
+<h2 id="ch6"><span>06</span>两个帧槽，三张上传页</h2>
+<p>让 GT 超前一点可以并行，让它无限超前就会积压过时的鼠标输入。我们的双线程路径总共只有两个 CPU 帧槽。41 在画，42 可以做。若两张票仍未收回，43 就要先等许可，不能先推进世界再尝试找地方存。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大两张 CPU 票据与一张上传页的寿命"><svg id="slots" viewBox="0 0 720 233" role="img" aria-label="两张 CPU 票据与一张上传页的寿命"></svg></button><div class="controls" id="slotsCtrl"><label for="step">冻结</label><input id="step" type="range" min="0" max="4" value="3" aria-label="切换五个时刻"><label for="step">退役</label></div><div class="readout" aria-live="polite" id="slotsNote"></div></div><figcaption><b>图 10</b>实验 4 · 从左往右拖动时间。这里固定了一种合法的完成顺序，实际 GPU 也可能先完成。</figcaption></figure>
+<p>CPU 槽保存的是这一帧的工作数据。上传页负责把动态字节交给设备。项目的 GL 上传路径把数据写入暂存缓冲，再通过缓冲复制送到目标。<code>glFenceSync</code> 在队列中留下标记，之后检查标记，确认此前的工作已经完成。看到 <code>SwapBuffers</code> 返回，只能说明这次交换调用已经返回。</p>
+<div class="scroll"><table><tr><th>对象</th><th>双线程预算</th><th>什么时候可以复用</th></tr>
+<tr><td>CPU 动态帧槽</td><td>2 × 16 MiB</td><td>消费结束，票据按序收回，相关 CPU 借用结束</td></tr>
+<tr><td>动态上传页</td><td>3 × 16 MiB</td><td>设备端确认对应完成标记，旧使用结束</td></tr>
+<tr><td>拾取记录</td><td>最多 4 份</td><td>两份待交付、一份当前、一份手势固定，按引用释放</td></tr></table></div>
+<p>两类动态存储的上限合计是 80 MiB。它不含静态纹理、网格、驱动缓存或整台机器的显存用量。三张上传页也不等同于交换链里有三张屏幕图像。上篇<a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#swap">双缓冲与三缓冲实验</a>讨论的是另一类资源。</p>
+<h3>一次缩放如何让正确的点击变成误选</h3>
+<p>假设用户按下鼠标时看到的还是第 41 帧。按住拖动期间，42 已经画好，窗口又调整了大小。拿最新相机去解释旧鼠标坐标，很容易选中旁边的物体。编辑器要把手势绑定在当时有效的视图上。新索引建好、对应交换成功、窗口与投影仍匹配，才一起启用。失效手势要明确取消。</p>
+<h2 id="ch7"><span>07</span>帧变快了，输入呢</h2>
+<p>想象一条每 4 ms 送出一幅图的流水线。它的吞吐约为 250 FPS。如果一条输入从队尾排到画面里经历了三个周期，光这段就有约 12 ms。读到 250 FPS 时，能确定的是出图间隔的量级，单次输入还要单独追踪。</p>
+<figure><div class="panel flow" style="--count:4"><div class="g"><strong>消息投递</strong><span>事件进入系统<br>等待程序接收</span></div><div class="g"><strong>回调与采样</strong><span>记录输入序号<br>关联第一张生效票</span></div><div class="r"><strong>渲染与交换</strong><span>包含排队和等待<br>记录交换返回</span></div><div class="o"><strong>显示器</strong><span>合成、扫描、像素响应<br>本次未测</span></div></div><figcaption><b>图 11</b>从操作到可见结果。PROD-16 的主指标覆盖中间两段，从回调开始，止于首次真正反映这次输入的交换返回。</figcaption></figure>
+<p>回到我们的程序。第一次把 GT 和 RT 跨帧跑起来后，GT 很容易抢先占满两张票。用户刚转动镜头，排在前面的画面却已经用旧输入冻结了。后来我们根据已有周期估计下一次采样时机，等待期间允许窗口消息提前唤醒。另一项改动就是图 09 里的拾取索引。只改提前量的两次试验，压力场景的输入 P95 增量仍有 +2.268 和 +2.400 ms。</p>
+<h3>用同一轮的两组数做比较</h3>
+<p>下面是 PROD-16 的 Windows Release x64 记录。四种负载均以 1920 × 1080 运行，同一程序的单线程 B 与双线程 C 交替先后运行六轮。P95 表示把样本从小到大排好，排在约 95% 位置的那个值。对每一轮，先减去这一轮单线程的 P95，再取六个差值的中位数。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大四组输入 P95 的同轮增量"><svg viewBox="0 0 720 328" role="img" aria-label="四组输入 P95 的同轮增量"><text x="24" y="34" class="accent">输入延迟变化　/　ms</text><text x="518" y="34" text-anchor="middle">0</text><text x="624" y="34" text-anchor="middle">+2</text>
+<path d="M518 45v252" stroke="#92a9b7" stroke-width="2"/><path d="M624 45v252" stroke="#ac5915" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="23" y="86">编辑器</text><rect x="518" y="65" width="41.393" height="27" rx="4" fill="#2463a8"/><text x="698" text-anchor="end" y="85" class="tick">+0.781</text><text x="23" y="148">太阳系 · 不投影</text><rect x="518" y="127" width="75.472" height="27" rx="4" fill="#2463a8"/><text x="698" text-anchor="end" y="147" class="tick">+1.424</text><text x="23" y="210">太阳系 · 投影</text><rect x="518" y="189" width="56.286" height="27" rx="4" fill="#2463a8"/><text x="698" text-anchor="end" y="209" class="tick">+1.062</text><text x="23" y="272">4096 对象</text><rect x="212.66699999999997" y="251" width="305.333" height="27" rx="4" fill="#007a69"/><text x="698" text-anchor="end" y="271" class="tick">-5.761</text></svg></button></div><figcaption><b>图 12</b>双线程相对单线程的回调至交换 P95 增量。条向右表示更慢。虚线是项目的 +2 ms 上限。</figcaption></figure>
+<p>压力场景里，帧间隔 P95 的六轮中位值从 32.357 ms 降到 22.491 ms，配对改善 30.44%。图中的 −5.761 ms 衡量的是输入延迟变化。两者的样本和起止点都不同。举个容易算错的例子，压力组 B、C 的输入 P95 各自中位值是 29.077 与 22.856 ms，直接相减会得到 −6.221 ms，和图中配对结果不同。</p>
+<p>把计时起点再往前挪到独立消息投递，太阳系不投影与投影两组的投递至交换 P95 增量分别为 +3.205 和 +3.504 ms。这是另一组诊断，不能混入上面的主指标。它提醒我们，程序收到回调之前，用户已经开始等待。那次专项满足了回调口径的门槛，默认仍保留单线程。需要继续拆解延迟时，可以回看<a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#sample">前篇的采样时机实验</a>。</p>
+<h2 id="ch8"><span>08</span>第三条线程值得开吗</h2>
+<p>上篇的虚幻引擎（UE）图里还有一条 RHI 线程。RHI 是图形硬件接口，负责把上层的渲染意图落实为图形 API 的操作。把这个职责独立出来，和让它跑在一条独立的 CPU 线程上，可以分两步完成。我们把前一步作为二期的主要工程目标，把后一步留给实验。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大当前、内联、独立三种线程分工"><svg viewBox="0 0 720 316" role="img" aria-label="当前、内联、独立三种线程分工"><text x="27" y="32" class="accent">GT　世界</text><text x="230" y="32" class="accent">RT　渲染前端</text><text x="485" y="32" class="accent">设备所有者</text>
+<text x="25" y="64" class="sub">当前 · 双线程</text><rect x="24" y="73" width="168" height="45" fill="#007a69" rx="6"/><text x="108" y="102" text-anchor="middle" class="white">GT 冻结</text><text x="208" y="102" text-anchor="middle">→</text><rect x="225" y="73" width="468" height="45" rx="6" fill="#2463a8"/><text x="459" y="102" class="white" text-anchor="middle">RT 组织场景、绘制与交换</text><text x="25" y="152" class="sub">二期 · 内联</text><rect x="24" y="161" width="168" height="45" fill="#007a69" rx="6"/><text x="108" y="190" text-anchor="middle" class="white">GT 冻结</text><text x="208" y="190" text-anchor="middle">→</text><rect x="225" y="161" width="219" height="45" rx="6" fill="#2463a8"/><text x="335" y="190" class="white" text-anchor="middle">RT 编译命令</text><text x="460" y="190" text-anchor="middle">→</text><rect x="478" y="161" width="215" height="45" rx="6" fill="#2463a8"/><text x="585" y="190" text-anchor="middle" class="white">RT 执行后端</text><text x="25" y="240" class="sub">二期 · 独立实验</text><rect x="24" y="249" width="168" height="45" fill="#007a69" rx="6"/><text x="108" y="278" text-anchor="middle" class="white">GT 冻结</text><text x="208" y="278" text-anchor="middle">→</text><rect x="225" y="249" width="219" height="45" rx="6" fill="#2463a8"/><text x="335" y="278" class="white" text-anchor="middle">RT 编译命令</text><text x="460" y="278" text-anchor="middle">→</text><rect x="478" y="249" width="215" height="45" rx="6" fill="#80529a"/><text x="585" y="278" text-anchor="middle" class="white">RHIT 执行后端</text></svg></button></div><figcaption><b>图 13</b>一期双线程、二期内联目标和二期独立实验。每行只表达职责归属，方框宽度没有时间含义。</figcaption></figure>
+<h3>先问一遍，这个 Pass 读写了什么</h3>
+<p>假设主场景想采样阴影图。前端要知道哪一层图像在何时被写入、哪一个 Pass 将读取它、格式和使用范围是什么。把这种依赖说清楚，同一个逻辑计划才能交给不同后端。下面这张图只展示必要依赖，箭头从数据生产者指向使用者。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大阴影、主场景、Bloom、合成的资源依赖图"><svg viewBox="0 0 720 285" role="img" aria-label="阴影、主场景、Bloom、合成的资源依赖图"><g fill="none" stroke="#456687" stroke-width="2.5"><path d="M139 154H186M320 154H539M250 125V66H363M466 66H603V125M603 183V220"/><path d="M178 147l8 7-8 7M531 147l8 7-8 7M355 59l8 7-8 7M596 117l7 8 7-8M596 212l7 8 7-8"/></g>
+<rect x="14" y="126" width="125" height="54" rx="7" fill="#d7eeea"/><text x="76.5" y="160" text-anchor="middle">阴影深度</text><rect x="188" y="126" width="132" height="54" rx="7" fill="#d7eeea"/><text x="254" y="160" text-anchor="middle">主场景</text><rect x="365" y="39" width="104" height="54" rx="7" fill="#d7eeea"/><text x="417" y="73" text-anchor="middle">Bloom</text><rect x="541" y="126" width="126" height="54" rx="7" fill="#d7eeea"/><text x="604" y="160" text-anchor="middle">合成</text><rect x="522" y="222" width="166" height="54" rx="7" fill="#d7eeea"/><text x="605" y="256" text-anchor="middle">UI 与呈现</text>
+<text x="427" y="141" class="sub" text-anchor="middle">原场景颜色</text><text x="540" y="51" class="sub" text-anchor="middle">扩散亮部</text><text x="260" y="52" class="sub">场景亮部</text></svg></button></div><figcaption><b>图 14</b>场景颜色有两个读者。即使关闭 Bloom，合成仍要读原场景。UI 和捕获还有独立的顺序约束。</figcaption></figure>
+<p>OpenGL 后端可以按序发出状态设置、绑定和绘制。未来的 D3D12 或 Vulkan 后端可以依据同样的用途声明决定原生录制、资源状态转换和同步方式。二期还要处理坐标约定、着色器布局、格式支持和读回方向。画出这张依赖图只代表知道了需要什么，第二个后端还要靠实机样例检验。</p>
+<h3>哪一刻开始不能撤销</h3>
+<p>沿用 41 和 42 的例子。41 已经选定字体 v9，42 把默认字体改成 v10。如果只在独立线程出队时才保护字体，轮到 41 时，v9 可能已经消失。二期约定从选定版本开始保护，到预约时再接续成设备租约。只有最后使用者真的结束了，才允许复用。</p>
+<figure><div class="panel flow" style="--count:4"><div class="g"><strong>发布</strong><span>产生一张必须结算的票</span></div><div class="r"><strong>交接</strong><span>成功才转交唯一完成权</span></div><div class="r"><strong>预约</strong><span>整帧一次，核验资源与空间</span></div><div class="o"><strong>可能已发</strong><span>不能按未提交回滚，登记退役或隔离</span></div></div><figcaption><b>图 15</b>二期设计中的四个边界。发出首批后，即使末批失败，也得保护设备可能仍在使用的数据。</figcaption></figure>
+<p>再看一个容易忽略的代价。RT 把命令交给 RHIT，若自己马上等着这张票返回，就没有别的工作可做。整帧移交 D 要等下一帧已经发布，才可能用后继前端工作覆盖本帧后端。分批移交 P 可以让首批执行与后续编码相交，但只能计算全帧预检和预约之后真正独立的部分。把所有剔除时间都填进收益栏，会严重高估机会。</p>
+<h3>先手算一次实验资格</h3>
+<p>把真正忙于准备的 CPU 时间记为 F，后端活跃时间记为 B，去掉等待的 RT 总忙时记为 W。按已发布输入、两槽约束和批次前驱推演出的可重叠时间为 O。移交还需要入队、唤醒、引用保护与结算，把同一输入下配对测出的保守增量记为 H⁺。</p>
+<figure><div class="panel"><button type="button" class="enlarge" aria-label="放大重叠时间和移交成本的比较"><svg id="gate" viewBox="0 0 720 212" role="img" aria-label="重叠时间和移交成本的比较"></svg></button><div class="controls" id="gateCtrl"><label for="overlap">O</label><input id="overlap" type="range" min="0" max="700" value="310" step="10"><label id="hLabel" for="cost">H⁺</label><input id="cost" type="range" min="0" max="350" value="150" step="5"></div><div class="readout" aria-live="polite" id="gateNote"></div></div><figcaption><b>图 16</b>实验 5 · 合成数字，仅演示重叠门槛。把 O 调到 300 μs，H⁺ 保持 150 μs，观察等号如何处理。</figcaption></figure>
+<p>真实数据里，每帧要先求 <code>min(Fᵢ, Bᵢ)</code> 和 <code>Oᵢ − 2H⁺ᵢ</code>，再取中位数。试试 F 为 0.5、0.2、0.5 ms，B 为 0.2、0.5、0.5 ms。两列各自的中位数都是 0.5 ms，同一帧的短段中位数却只有 0.2 ms。分别排序会丢掉“同时发生”这个条件。</p>
+<div class="scroll"><table><tr><th>阶段</th><th>需要的证据</th></tr>
+<tr><td>允许实验</td><td>同轮 ΣF/ΣW、ΣB/ΣW 均至少 20%，短段中位至少 0.30 ms，配对余量中位严格为正。排除 GPU、呈现等待与读回主导。</td></tr>
+<tr><td>重复性</td><td>六轮有效，至少五轮联合满足。整帧和分批分别判定，各需两个真实场景族。两个太阳系开关只算一个族。</td></tr>
+<tr><td>判断净收益</td><td>直接对照同版内联双线程。压力 P50 或 P95 至少改善 10%，同一指标至少五轮改善。还要看到实际交集。</td></tr>
+<tr><td>保护体验</td><td>逐负载核对 P95、P99 回退不超过 5%，输入 P95 增量不超过 2 ms。与单线程直接比较累计变化，分批另测相对整帧的额外收益。</td></tr></table></div>
+<p>因此，即使最终仍由 RT 内联执行后端，二期也能交付一条可以重放、核对资源用途、替换图形后端的命令路径。只有实测证明交接后能做更多有效工作，独立线程才有进一步启用的理由。</p>
+<h2 id="ch9"><span>09</span>读源码与动手验证</h2>
+<p>下面的文件链接固定到本文阅读的提交。建议先读一次提交和回收，再回头钻进单个着色器。这样会更容易看清一次颜色计算到底依赖哪一版场景。</p>
+<div class="scroll"><table><tr><th>从哪个问题开始</th><th>源码入口</th></tr>
+<tr><td>流星何时离场？</td><td><a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/scene/solar/SolarEjectionSource.cpp">SolarEjectionSource</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/application/RuntimeSolarSystemUi.cpp">太阳系交互</a></td></tr>
+<tr><td>谁接收这一版场景？</td><td><a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/engine/frame/FrameTypes.h">Ticket 与 Stamp</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/renderer/scene/RenderScene.cpp">RenderScene::apply</a></td></tr>
+<tr><td>哪些岩石值得算矩阵？</td><td><a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/renderer/scene/ViewPreparation.cpp">视图准备</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/renderer/scene/InstancePreparation.cpp">实例准备</a></td></tr>
+<tr><td>尾迹为何能变圆？</td><td><a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/renderer/vfx/VfxViewBuilder.cpp">带状网格</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/shaders/vfx/ribbon.frag">尾迹片元</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/shaders/vfx/sprite.frag">核心与火星</a></td></tr>
+<tr><td>一帧如何交付？</td><td><a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/application/RuntimeProductionFrames.cpp">生产帧入口</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/engine/frame/FrameExchange.cpp">帧交换</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/renderer/rhi/gl/GlUploadPages.h">上传页</a></td></tr>
+<tr><td>如何复查计时？</td><td><a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/tools/t23/README.md">T23 采样方法</a> · <a href="https://github.com/XXTongC/LearnOpenGL/blob/45e2d4beb573e122b11363edfa034d13ee25870e/tools/t23/analyze.py">配对分析</a></td></tr></table></div>
+<h3>把自己放到调试现场</h3>
+<details><summary>一、画面外的岩石突然不投影了，先查哪里？</summary><p>固定同一帧，先看它是否还在阴影候选集合，再看实例批是否误用了相机的压缩列表。检查 castShadow 从场景加载到代理的传递，最后检查对应光源视图的绘制。不要先改阴影纹理分辨率。</p></details>
+<details><summary>二、截图已保存，为什么上传页还不能立刻复用？</summary><p>截图证明某次读回得到了图像。判断页能否重用还要检查最后一次使用该页的工作，以及对应完成标记是否已被设备所有者确认。回到图 10，把滑块停在第四格。</p></details>
+<details><summary>三、如果只看见 GT 与 RT 重叠，可以直接开启 RHIT 吗？</summary><p>还需要知道下一帧的确切发布时间、RT 内部可拆分的两段各有多长，以及有界移交的代价。图 09 只能回答 GT 和 RT 的区间关系。回到图 16，试着把移交代价加倍。</p></details>
+<h3>资料与测量边界</h3>
+<p class="meta">前篇　<a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#s04">引擎流水线</a> · <a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#s05">等待与同步</a> · <a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#s07">测量与诊断</a> · <a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#s10">固定步长与时间平滑</a>。本文图例按本项目重新绘制，不假设两套引擎的线程模型完全一致。</p>
+<p class="meta">项目记录　《PROD-16 输入延迟专项复验》与 pressure-BC-1-C 原始日志，图 09 的共同原点为 203106192000000 ns。资源预算参考《PROD-17 资源饱和与异常恢复》。架构目标和实验判据来自二期设计 v1.1 的 05、07、09 三章。历史结果仅描述对应运行，未测物理输入到屏幕出光，也未据此给独立 RHIT 打分。</p>
+<p>再按一次 9。现在可以把那道亮弧读成三件事。它的形状记录过去的位置，镜头选择了观看它的时刻，帧票据把这幅画面和那次输入连在一起。下次它突然抖了一下，我们就知道该先去找哪几段时间。</p>
+<footer><a href="{{ '/unreal/frame-lifecycle/' | relative_url }}#top">← 一帧的生命周期</a><a href="#top">返回顶部 ↑</a></footer>
+</article></main>
+<dialog id="pop" aria-label="放大图例"><button id="close">关闭 ×</button><div id="zoom"></div></dialog>
+<script>{% include opengl-frame/labs.js %}</script></body></html>
