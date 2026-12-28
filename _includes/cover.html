@@ -1,6 +1,6 @@
 {%- assign cover = include.note.cover | default: site.data.covers[include.note.title] -%}
 {%- if cover -%}
-  <img width="360" height="180" alt="" loading="lazy" src="{{ cover | relative_url | escape }}">
+  <img width="360" height="180" alt="" loading="{% if forloop.index <= 3 %}eager{% else %}lazy{% endif %}" src="{{ cover | relative_url | escape }}">
 {%- else -%}
   <span class="cover-fallback" aria-hidden="true">{{ include.note.title | escape }}</span>
 {%- endif -%}

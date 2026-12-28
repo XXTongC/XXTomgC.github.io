@@ -30,7 +30,7 @@
 ├── _includes/           # 公共片段（head、MathJax、目录等）
 ├── _sass/               # Rouge 高亮主题与原主题样式
 ├── _data/               # 导航、归档、分类名称映射
-├── assets/              # blog.css、blog.js、terrain.js 和文章封面
+├── assets/              # blog.css、blog.js、meteor.js 和文章封面
 ├── search.json          # 由 Jekyll 生成搜索索引
 ├── algorithm.md         # /algorithm/ 索引页
 ├── tags.md dates.md categories.md

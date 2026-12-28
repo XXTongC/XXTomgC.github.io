@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="{{ page.lang | default: site.lang }}">
 {% include head.html %}
-<body>
+<body{% if page.layout == 'home' %} class="home"{% endif %}>
   <a class="skip" href="#main">跳到正文</a>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/mark.svg' | relative_url }}" alt="" width="34" height="32">XXTongC</a>
+      <a class="brand" aria-label="XXTongC 的博客" href="{{ '/' | relative_url }}"><img src="{{ '/assets/mark.svg' | relative_url }}" alt="" width="44" height="32">{% unless page.layout == 'home' %}XXTongC{% endunless %}</a>
       <nav id="primary" aria-label="主导航">
         {% for item in site.data.navigation %}
           {% assign current = false %}
@@ -16,18 +16,19 @@
           <a href="{{ item.url | relative_url }}"{% if current %} aria-current="page"{% endif %}>{{ item.title }}</a>
         {% endfor %}
       </nav>
-      <div class="tools enhanced">
-        <button id="find" aria-label="搜索文章" aria-haspopup="dialog">{% include icon.html name='search' %}<span>搜索</span><kbd>Ctrl K</kbd></button>
-        <button id="theme" aria-label="切换浅色模式">{% include icon.html name='sun' %}{% include icon.html name='moon' %}</button>
-        <button id="menu" aria-label="菜单" aria-controls="primary" aria-expanded="false">{% include icon.html name='menu' %}</button>
+      <div class="tools">
+        <a href="{{ site.author.url }}" title="GitHub" aria-label="GitHub">{% include icon.html name="github" %}</a>
+        <a href="{{ '/feed.xml' | relative_url }}" title="RSS 订阅" aria-label="RSS 订阅">{% include icon.html name="rss" %}</a>
+        <button class="enhanced" id="find" title="搜索文章 (Ctrl K)" aria-label="搜索文章" aria-haspopup="dialog">{% include icon.html name='search' %}</button>
+        <button class="enhanced" id="theme" aria-label="切换浅色模式">{% include icon.html name='sun' %}{% include icon.html name='moon' %}</button>
+        <button class="enhanced" id="menu" aria-label="菜单" aria-controls="primary" aria-expanded="false">{% include icon.html name='menu' %}</button>
       </div>
     </div>
   </header>
   <main id="main" class="{% if page.layout != 'home' %}wrap inner{% endif %}">{{ content }}</main>
   <footer class="wrap footer">
     <span>© {{ site.time | date: '%Y' }} XXTongC</span>
-    <a href="{{ site.author.url }}">GitHub</a>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <button id="trail-switch" hidden>关闭流星拖尾</button>
     <a href="#">返回顶部 ↑</a>
   </footer>
   <dialog id="finder" aria-label="搜索文章" data-index="{{ '/search.json' | relative_url }}">

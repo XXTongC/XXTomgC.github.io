@@ -2,18 +2,11 @@
 layout: default
 ---
 <section class="hero">
-  <canvas id="terrain" aria-hidden="true"></canvas>
   <div class="wrap intro">
-    <div class="eyebrow"><span>&gt;_</span> HELLO, WORLD!</div>
-    <h1>XXTongC<span>'s</span> Blog<span class="cursor">_</span></h1>
-    <p>记录算法、C++ 与软件设计中的思考和实践。</p>
-    <div class="social">
-      <a href="{{ site.author.url }}">{% include icon.html name="github" %}GitHub</a>
-      <a href="{{ '/feed.xml' | relative_url }}">{% include icon.html name="rss" %}RSS 订阅</a>
-    </div>
+    <h1><img src="{{ '/assets/wordmark.svg' | relative_url }}" alt="{{ site.title | escape }}"></h1>
+    <p>从 ACM 队的训练笔记，<wbr>到自己动手写渲染引擎。</p>
   </div>
 </section>
-<script defer src="{{ '/assets/terrain.js' | relative_url }}"></script>
 
 {% assign notes = site.documents | where_exp: "d", "d.date" | sort: "date" | reverse %}
 {% assign topics = "" | split: "" %}
@@ -25,28 +18,31 @@ layout: default
     {% assign summary = site.data.summaries[note.title] | default: note.description | default: note.excerpt %}
     <article data-topic="{{ topic }}">
       <a class="entry" href="{{ note.url | prepend: site.baseurl }}">
-        {% include cover.html note=note %}
         <div class="info">
           <div class="meta">
+            <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y.%m.%d" }}</time>
             <span>{{ topic }}{% if note.collection == 'algorithm' %} / {{ site.data.algorithm_categories[group] | default: group }}{% endif %}</span>
-            <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%Y-%m-%d" }}</time>
           </div>
           <h3>{{ note.title | escape }}</h3>
           <p>{{ summary | strip_html | strip_newlines | truncate: 120 | escape }}</p>
         </div>
-        {% include icon.html name="arrow" %}
+        {% include cover.html note=note %}
       </a>
     </article>
   {% endfor %}
 {% endcapture %}
 <section class="wrap catalogue" id="posts">
   <div class="toolbar">
-    <h2>最新文章</h2>
+    <h2 class="sr">最新文章</h2>
     <div class="filters enhanced" role="group" aria-label="按分类筛选">
-      <button aria-pressed="true" data-topic="">全部</button>
+      <button aria-pressed="true" data-topic="">全部文章 <span>{{ notes.size }}</span></button>
       {% assign unique_topics = topics | uniq %}
       {% for topic in unique_topics %}<button aria-pressed="false" data-topic="{{ topic }}">{{ topic }}</button>{% endfor %}
     </div>
+    <select class="topic-select enhanced" aria-label="选择文章分类">
+      <option value="">全部文章（{{ notes.size }}）</option>
+      {% for topic in unique_topics %}<option value="{{ topic }}">{{ topic }}</option>{% endfor %}
+    </select>
     <div class="views enhanced" role="group" aria-label="文章视图">
       <button aria-label="列表视图" aria-pressed="true">{% include icon.html name="list" %}</button>
       <button aria-label="网格视图" aria-pressed="false">{% include icon.html name="grid" %}</button>

@@ -4,7 +4,7 @@ const theme = select('#theme')
 function setTheme(light) {
   root.dataset.theme = light ? 'light' : 'dark'
   theme.setAttribute('aria-label', light ? '切换深色模式' : '切换浅色模式')
-  select('meta[name="theme-color"]').content = light ? '#f9fbfc' : '#0a0e11'
+  select('meta[name="theme-color"]').content = light ? '#faf9f6' : '#0e111a'
 }
 setTheme(root.dataset.theme === 'light')
 theme.onclick = () => {
@@ -82,6 +82,7 @@ document.addEventListener('keydown', e => {
 
 if (select('.catalogue')) {
   const filters = [...document.querySelectorAll('.filters button')]
+  const topicSelect = select('.topic-select')
   const views = [...document.querySelectorAll('.views button')]
   const articles = [...document.querySelectorAll('.entries article')]
   const more = select('#more')
@@ -95,6 +96,7 @@ if (select('.catalogue')) {
       article.hidden = !matched || count > limit
     }
     filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.topic === topic))
+    topicSelect.value = topic
     views.forEach((button, i) => button.setAttribute('aria-pressed', i === Number(grid)))
     select('.entries').classList.toggle('grid', grid)
     more.hidden = count <= limit
@@ -102,13 +104,13 @@ if (select('.catalogue')) {
     history.replaceState({topic, limit, grid}, '')
   }
   more.onclick = () => { limit += batch; update() }
-  for (const button of filters) {
-    button.onclick = () => {
-      topic = button.dataset.topic
-      limit = batch
-      update()
-    }
+  function changeTopic(next) {
+    topic = next
+    limit = batch
+    update()
   }
+  topicSelect.onchange = () => changeTopic(topicSelect.value)
+  for (const button of filters) button.onclick = () => changeTopic(button.dataset.topic)
   views.forEach((button, i) => {
     button.onclick = () => { grid = i === 1; update() }
   })
