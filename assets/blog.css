@@ -57,10 +57,71 @@ img { max-width: 100% }
 .hero { position: relative; isolation: isolate; color: #fff; background: #0b1128 }
 .hero::before { content:''; position:absolute; inset:0; z-index:-1; background: url("night.png") center / cover no-repeat; image-rendering: pixelated }
 .hero::after { content:''; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 40% 50% at 21% 53%,#090e2985,transparent),linear-gradient(#080d2580,transparent 24%) }
-.intro { height:clamp(340px,28.5vw,600px); display:flex; flex-direction:column; justify-content:center; padding-top:20px; align-items:start }
+.home { --hero-height:clamp(340px,28.5vw,600px) }
+.intro { height:var(--hero-height); display:flex; flex-direction:column; justify-content:center; padding-top:20px; align-items:start }
 .hero h1 { width: min(49%,510px); filter:drop-shadow(0 4px 0 #10193795) }
 .hero h1 img { display:block; width:100% }
 .hero p { margin-top: 21px; font-size:16px; color:#eef3ff; text-shadow:0 1px 5px #090d23; letter-spacing:.04em }
+
+/* Each landscape sprite contains both shores. Keep the middle column clear. */
+.forest-edge { display:none }
+@media screen and (min-width:1101px) {
+  :root:not([data-theme=light]) .home { --bg:#0c1021 }
+  :root:not([data-theme=light]) .forest-edge { display:block }
+  .forest-edge {
+    --bank:left;
+    --fade:to right;
+    --horizon:clamp(23vh,var(--hero-height),51vh);
+    position:fixed; left:0; top:var(--horizon); z-index:-1;
+    width:max(6%,50% - 540px); height:84vh; overflow:hidden; pointer-events:none;
+    mask-image:linear-gradient(var(--fade),black 30%,transparent);
+    background-image:linear-gradient(var(--bg),transparent 13%),url("hills.png");
+  }
+  .forest-edge.right { left:auto; right:0; --bank:right; --fade:to left }
+  .forest-edge, .forest-edge::before {
+    background-size:max(200%,480px) 100%; background-position:var(--bank) top;
+    image-rendering:pixelated;
+  }
+  .forest-edge::before {
+    content:""; position:absolute; inset:0; background-image:url("pines.png");
+  }
+}
+@media screen and (min-width:1101px) and (prefers-reduced-motion:no-preference) {
+  /* Browsers without scroll timelines keep the static composition. */
+  @supports (animation-timeline:scroll()) {
+    .forest-edge { --rise:max(-23vh,23vh - var(--horizon)) }
+    .forest-edge::before { --rise:-6vh }
+    .forest-edge, .forest-edge::before {
+      animation:forest-scroll linear both;
+      animation-timeline:scroll(root);
+      animation-range:0px 90vh;
+    }
+    @keyframes forest-scroll { to { transform:translateY(var(--rise)) } }
+  }
+  .forest-edge i {
+    position:absolute; left:14%; top:33%; width:2px; height:2px; background:#ffdaa3;
+    box-shadow:0 0 7px 2px #ffb76477, 42px 81px #aacfff, 42px 81px 6px 2px #79afff66,
+      106px -98px #d1dcff, 106px -98px 6px 1px #8ba3ff88;
+    animation:fireflies 8s ease-in-out infinite alternate;
+  }
+  .forest-edge.right i { left:auto; right:21%; top:38%; scale:-1 1; animation-delay:-5s }
+  @keyframes fireflies {
+    from { opacity:.24 }
+    46% { transform:translate(9px,-16px); opacity:.94 }
+    to { transform:translate(-4px,-26px); opacity:.35 }
+  }
+  .forest-edge::after {
+    content:""; position:absolute; top:12%; left:55%; width:64px; height:2px;
+    background:linear-gradient(90deg,#fff,#92bfff77 18%,transparent);
+    animation:shooting-star 31s linear infinite 6s; opacity:0;
+  }
+  .forest-edge.right::after { left:63%; top:18%; animation-delay:21s }
+  @keyframes shooting-star {
+    0% { transform:rotate(-32deg); opacity:0 }
+    1% { opacity:.82 }
+    3%,100% { transform:translate(-142px,89px) rotate(-32deg); opacity:0 }
+  }
+}
 .toolbar { gap: 26px; border-bottom: 1px solid var(--line); padding-top: 19px }
 .filters { gap: clamp(18px,2.4vw,35px); flex-wrap:wrap }
 .topic-select { display:none; background:var(--bg);color:var(--text);border:0;font:inherit;padding:10px 0 }

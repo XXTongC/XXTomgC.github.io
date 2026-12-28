@@ -8,6 +8,9 @@ layout: default
   </div>
 </section>
 
+<div class="forest-edge" aria-hidden="true"><i></i></div>
+<div class="forest-edge right" aria-hidden="true"><i></i></div>
+
 {% assign notes = site.documents | where_exp: "d", "d.date" | sort: "date" | reverse %}
 {% assign topics = "" | split: "" %}
 {% capture entries %}

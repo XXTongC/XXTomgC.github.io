@@ -16,6 +16,35 @@ async function check(browser) {
   const trail = page.locator('canvas#meteor-trail')
   const hasInk = () => trail.evaluate(c => c.getContext('2d')
     .getImageData(80, 150, 280, 120).data.some(channel => channel !== 0))
+  await page.setViewportSize({width:1920,height:1080})
+  await open('/')
+  const woods = page.locator('.forest-edge:visible')
+  assert.equal(await woods.count(), 2, 'Wide homepage should frame the list on both sides')
+  const list = await page.locator('#posts').boundingBox()
+  const [left,right] = await woods.evaluateAll(edges => edges.map(edge => {
+    const {x,right} = edge.getBoundingClientRect()
+    return {x,right,interactive:getComputedStyle(edge).pointerEvents !== 'none'}
+  }))
+  assert.ok(left.right <= list.x && right.x >= list.x + list.width, 'Keep scenery out of the reading column')
+  assert.ok(!left.interactive && !right.interactive)
+  const motion = () => woods.first().evaluate(el => el.getAnimations({subtree:true}).length)
+  assert.ok(await motion() > 0, 'Expected motion in the night scene')
+  await page.setViewportSize({width:1200,height:1000})
+  await page.evaluate(() => scrollTo(0, 1000))
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))))
+  assert.ok(await woods.first().evaluate(el => el.getBoundingClientRect().bottom >= innerHeight),
+    'Forest should still reach the bottom after scrolling on tall displays')
+  await page.evaluate(() => scrollTo(0, 0))
+  await page.emulateMedia({reducedMotion:'reduce'})
+  assert.equal(await motion(), 0, 'Reduced motion should leave a static forest')
+  await page.emulateMedia({reducedMotion:'no-preference'})
+  await button('切换浅色').click()
+  assert.equal(await woods.count(), 0, 'Light mode should hide the night scene')
+  await button('切换深色').click()
+  await page.setViewportSize({width:375,height:812})
+  assert.equal(await woods.count(), 0, 'Narrow screens should keep the full reading area')
+  await fits()
+  await page.setViewportSize({width:1280,height:720})
   for (const path of ['/', '/categories/', '/algorithm/DSU/DSU/', '/unreal/frame-lifecycle/', '/rendering/opengl-frame/']) {
     await open(path)
     await page.waitForLoadState('load')
@@ -26,7 +55,23 @@ async function check(browser) {
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(resolve)))
     assert.ok(await hasInk(), 'Expected a visible trail at ' + path)
   }
-  await page.waitForTimeout(850)
+  // Tiny movements should still shed dust, even after the bright streak is gone.
+  await open('/')
+  await page.mouse.move(130, 195)
+  await page.mouse.move(220, 195, {steps:45})
+  const dustOpacity = () => trail.evaluate(c => {
+    const pixels = c.getContext('2d').getImageData(80, 150, 280, 120).data
+    let total = 0
+    for (let i = 3; i < pixels.length; i += 4) total += pixels[i]
+    return total
+  })
+  await page.waitForTimeout(480)
+  const early = await dustOpacity()
+  assert.ok(early > 0, 'Slow mouse motion should leave visible stardust')
+  await page.waitForTimeout(420)
+  const late = await dustOpacity()
+  assert.ok(late > 0 && late < early, 'Stardust should gradually dim after stopping')
+  await page.waitForTimeout(900)
   assert.equal(await hasInk(), false, 'Idle trail should disappear')
   await page.emulateMedia({reducedMotion:'reduce'})
   await open('/')
